@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="280" viewBox="0 0 420 280" fill="none">
+  <defs>
+    <linearGradient id="bg-web" x1="0" y1="0" x2="420" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EAF7FC"/>
+      <stop offset=".55" stop-color="#F6FAFE"/>
+      <stop offset="1" stop-color="#F1EEFF"/>
+    </linearGradient>
+    <radialGradient id="glow-web" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(215 142) rotate(12) scale(165 110)">
+      <stop stop-color="#8B7CF6" stop-opacity=".18"/>
+      <stop offset=".6" stop-color="#2596BE" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="alum-body" x1="92" y1="165" x2="328" y2="232" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset=".5" stop-color="#DCECF4"/>
+      <stop offset="1" stop-color="#B9D3E1"/>
+    </linearGradient>
+    <linearGradient id="lid-frame" x1="110" y1="42" x2="310" y2="175" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#223E52"/>
+      <stop offset="1" stop-color="#172B3A"/>
+    </linearGradient>
+    <linearGradient id="screen-bg" x1="120" y1="52" x2="298" y2="162" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EAF7FC"/>
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2596BE"/>
+      <stop offset="1" stop-color="#8B7CF6"/>
+    </linearGradient>
+    <linearGradient id="glass-card" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#FFFFFF" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#F1EEFF" stop-opacity=".75"/>
+    </linearGradient>
+    <filter id="shadow-lg" x="45" y="28" width="335" height="232" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#172B3A" flood-opacity=".16"/>
+    </filter>
+    <filter id="shadow-float" x="20" y="18" width="380" height="240" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#176B91" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <rect width="420" height="280" fill="url(#bg-web)"/>
+  <ellipse cx="215" cy="142" rx="165" ry="110" fill="url(#glow-web)"/>
+  <!-- Soft ambient geometric orbs -->
+  <circle cx="64" cy="68" r="18" fill="url(#accent-grad)" fill-opacity=".2"/>
+  <circle cx="364" cy="212" r="13" fill="#8B7CF6" fill-opacity=".28"/>
+  <!-- Laptop 3D composition -->
+  <g filter="url(#shadow-lg)" transform="translate(0,4)">
+    <!-- Base aluminum deck -->
+    <path d="M104 172h212l38 42c4 5 0 12-7 12H73c-7 0-11-7-7-12l38-42Z" fill="url(#alum-body)"/>
+    <path d="M66 218h288c0 7-6 12-14 12H80c-8 0-14-5-14-12Z" fill="#9EBECF"/>
+    <!-- Keyboard recess -->
+    <path d="M114 178h192l20 20H94l20-20Z" fill="#EDF6FA" stroke="#C7DFEC" stroke-width="1"/>
+    <path d="M174 202h72l5 12h-82l5-12Z" fill="#DCEBF2"/>
+    <!-- Lid & Display -->
+    <rect x="104" y="42" width="212" height="134" rx="14" fill="url(#lid-frame)"/>
+    <rect x="112" y="50" width="196" height="116" rx="8" fill="url(#screen-bg)"/>
+    <!-- Browser UI inside screen -->
+    <rect x="112" y="50" width="196" height="16" rx="4" fill="#F4F9FC"/>
+    <circle cx="123" cy="58" r="2.5" fill="#2596BE"/>
+    <circle cx="131" cy="58" r="2.5" fill="#8B7CF6"/>
+    <circle cx="139" cy="58" r="2.5" fill="#C4DFEC"/>
+    <rect x="152" y="55" width="76" height="6" rx="3" fill="#DCECF4"/>
+    <!-- Hero inside screen -->
+    <rect x="122" y="74" width="84" height="8" rx="4" fill="#172B3A"/>
+    <rect x="122" y="87" width="66" height="5" rx="2.5" fill="#9BB3C4"/>
+    <rect x="122" y="96" width="54" height="5" rx="2.5" fill="#B9CCD9"/>
+    <rect x="122" y="109" width="46" height="16" rx="6" fill="url(#accent-grad)"/>
+    <!-- Right visual inside screen -->
+    <rect x="218" y="74" width="78" height="52" rx="8" fill="#F1EEFF" stroke="#DCD5FD" stroke-width="1"/>
+    <path d="M228 114l16-14 12 8 18-18 12 7" stroke="url(#accent-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Bottom 3 mini cards inside screen -->
+    <rect x="122" y="135" width="52" height="22" rx="5" fill="#FFFFFF" stroke="#D8EBF4"/>
+    <rect x="182" y="135" width="52" height="22" rx="5" fill="#FFFFFF" stroke="#D8EBF4"/>
+    <rect x="242" y="135" width="54" height="22" rx="5" fill="#FFFFFF" stroke="#D8EBF4"/>
+  </g>
+  <!-- Floating frosted glass code card left -->
+  <g filter="url(#shadow-float)" transform="rotate(-7 74 115)">
+    <rect x="34" y="84" width="82" height="62" rx="14" fill="url(#glass-card)" stroke="#FFFFFF" stroke-width="2"/>
+    <path d="M58 108l-10 8 10 8M92 108l10 8-10 8M78 105l-6 22" stroke="url(#accent-grad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Floating mobile responsive frame right -->
+  <g filter="url(#shadow-float)" transform="rotate(6 348 134)">
+    <rect x="320" y="92" width="58" height="92" rx="13" fill="#172B3A"/>
+    <rect x="325" y="98" width="48" height="80" rx="9" fill="#FFFFFF"/>
+    <rect x="331" y="106" width="36" height="24" rx="5" fill="url(#accent-grad)"/>
+    <rect x="331" y="136" width="36" height="6" rx="3" fill="#DCECF4"/>
+    <rect x="331" y="146" width="26" height="5" rx="2.5" fill="#E6E0FE"/>
+    <rect x="331" y="158" width="36" height="12" rx="5" fill="#EAF7FC"/>
+  </g>
+</svg>

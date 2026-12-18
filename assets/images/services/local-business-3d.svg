@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="280" viewBox="0 0 420 280" fill="none">
+  <defs>
+    <linearGradient id="bg-gbp" x1="0" y1="0" x2="420" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EAF7FC"/>
+      <stop offset=".55" stop-color="#F6FAFE"/>
+      <stop offset="1" stop-color="#F1EEFF"/>
+    </linearGradient>
+    <linearGradient id="gbp-pin" x1="185" y1="44" x2="245" y2="148" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B7CF6"/>
+      <stop offset="1" stop-color="#2596BE"/>
+    </linearGradient>
+    <filter id="gbp-sh" x="45" y="22" width="330" height="240" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="16" stdDeviation="12" flood-color="#172B3A" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="420" height="280" fill="url(#bg-gbp)"/>
+  <!-- Isometric 3D Map Base -->
+  <g filter="url(#gbp-sh)">
+    <path d="M68 184l142-56 142 56-142 58-142-58Z" fill="#FFFFFF" stroke="#D5EAF4" stroke-width="2"/>
+    <path d="M68 184l142 58v12L68 196v-12Z" fill="#C7E2EF"/>
+    <path d="M352 184l-142 58v12l142-58v-12Z" fill="#B6D7E8"/>
+    <!-- Map roads -->
+    <path d="M112 167l142 56M156 150l142 56M108 200l142-56M166 223l142-56" stroke="#EAF7FC" stroke-width="6" stroke-linecap="round"/>
+    <path d="M135 190l75-29 66 26" stroke="#2596BE" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  </g>
+  <!-- Floating Local Listing Card -->
+  <g filter="url(#gbp-sh)" transform="rotate(-4 134 106)">
+    <rect x="52" y="64" width="164" height="92" rx="16" fill="#FFFFFF" fill-opacity=".95" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="68" y="80" width="42" height="42" rx="10" fill="#EAF7FC"/>
+    <path d="M79 102h20v12H79v-12Zm-3-6h26l-3-6H79l-3 6Z" fill="#2596BE"/>
+    <rect x="122" y="82" width="76" height="8" rx="4" fill="#172B3A"/>
+    <rect x="122" y="96" width="54" height="5" rx="2.5" fill="#9BB3C4"/>
+    <!-- 5 Stars -->
+    <g fill="#8B7CF6">
+      <circle cx="126" cy="114" r="4.5"/><circle cx="138" cy="114" r="4.5"/><circle cx="150" cy="114" r="4.5"/><circle cx="162" cy="114" r="4.5"/><circle cx="174" cy="114" r="4.5"/>
+    </g>
+    <rect x="68" y="132" width="132" height="10" rx="5" fill="#F1EEFF"/>
+  </g>
+  <!-- 3D Glossy Location Pin -->
+  <g filter="url(#gbp-sh)">
+    <ellipse cx="268" cy="186" rx="26" ry="10" fill="#2596BE" fill-opacity=".2"/>
+    <path d="M268 48c-26 0-46 20-46 46 0 34 46 84 46 84s46-50 46-84c0-26-20-46-46-46Z" fill="url(#gbp-pin)"/>
+    <circle cx="268" cy="94" r="20" fill="#FFFFFF"/>
+    <circle cx="268" cy="94" r="10" fill="#176B91"/>
+  </g>
+</svg>

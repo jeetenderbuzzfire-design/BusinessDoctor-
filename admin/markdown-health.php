@@ -48,9 +48,9 @@ $pagesInventory = [
     [
         'section' => 'Institutional',
         'title' => 'Services Hub & Disciplines',
-        'web_url' => '/services',
-        'clean_md' => '/services.md',
-        'source' => 'filesystem: services.php',
+        'web_url' => '/service/digital-marketing-company-in-india',
+        'clean_md' => '/service/digital-marketing-company-in-india.md',
+        'source' => 'filesystem: service/digital-marketing-company-in-india.php',
         'deps' => 'sitemap.xml, llms.txt',
         'repo_file' => 'md/services.md',
     ],

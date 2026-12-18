@@ -54,12 +54,12 @@ class SeoSyncEngine
                 'description' => 'BusinesDoctor delivers enterprise IT solutions, web & custom software development, digital marketing, UI/UX architecture, e-commerce, and cloud consulting.'
             ],
             [
-                'loc' => '/services',
-                'file' => 'services.php',
+                'loc' => '/service/digital-marketing-company-in-india',
+                'file' => 'service/digital-marketing-company-in-india.php',
                 'priority' => '0.9',
                 'changefreq' => 'weekly',
                 'title' => 'Digital Marketing & IT Services Delhi NCR — BusinesDoctor',
-                'description' => 'Targeted growth solutions for businesses in Delhi NCR: SMO, Google Business Profile Management, PPC / Paid Ads, Ecommerce Management, Graphic Design, SEO, Social Media Marketing, Product Photography, Video Editing, and Web Development.'
+                'description' => 'Targeted growth solutions for businesses in India: SMO, Google Business Profile Management, PPC / Paid Ads, Ecommerce Management, Graphic Design, SEO, Social Media Marketing, Product Photography, Video Editing, and Web Development.'
             ],
             [
                 'loc' => '/case-studies',
@@ -105,7 +105,7 @@ class SeoSyncEngine
     }
 
     /**
-     * Resolve canonical SEO URL slug for a service (e.g. seo -> seo-services-in-delhi, ppc-paid-ads -> ppc-company-in-delhi)
+     * Resolve canonical SEO URL slug for a service (e.g. seo -> seo-services-in-india, ppc-paid-ads -> ppc-company-in-india)
      */
     public static function getCanonicalServiceSlug(string $slug): string
     {
@@ -330,8 +330,10 @@ class SeoSyncEngine
             ['contact', 'about', 'audit', 'case-studies', 'case-studies/'],
             $md
         );
-        $md = preg_replace('#/(?:company|services)/([a-zA-Z0-9_-]+)(?!\.md)#', '/service/$1', $md);
-        $md = preg_replace('#/([a-zA-Z0-9_-]+)-company-in-delhi#', '/service/$1', $md);
+        // Legacy service links (/company/x, /services/x, /x-company-in-india) -> canonical /service/{page-name}.
+        // Already-canonical /service/... links and .md file paths are left alone.
+        $md = preg_replace_callback('#/(?:company|services)/([a-zA-Z0-9_-]+)(?![\w.-])#', static fn($m) => '/service/' . getServicePageName($m[1]), $md);
+        $md = preg_replace('#(?<!/service)/([a-zA-Z0-9_-]+-(?:company|services)-in-india)(?![\w.-])#', '/service/$1', $md);
 
         // Code blocks
         $md = preg_replace_callback('#<pre><code(?:\s+class="language-([a-zA-Z0-9_-]+)")?>(.*?)</code></pre>#is', function($m) {
@@ -628,11 +630,11 @@ class SeoSyncEngine
     public static function generateServiceMarkdown(string $slug, array $service): string
     {
         $baseUrl = self::getBaseUrl();
-        $file = ROOT_PATH . '/includes/services/' . $slug . '.php';
+        $file = getServiceContentFile($slug); // service/{page-name}.php
         
         $serviceName = $service['name'] ?? 'Practice Area';
         $serviceSlug = $slug;
-        $consultationUrl = $baseUrl . '/contact?service=' . urlencode($serviceName);
+        $consultationUrl = $baseUrl . '/contact';
         $canonicalUrl = getServiceUrl($slug);
         $cleanMdUrl = getMarkdownUrl($canonicalUrl);
         $canonicalSlug = self::getCanonicalServiceSlug($slug);
@@ -651,7 +653,7 @@ class SeoSyncEngine
 
             $bodyMd = self::htmlToMarkdown($cleanHtml);
             // Re-enforce canonical clean consultation URL so included templates don't pollute local scope
-            $consultationUrl = $baseUrl . '/contact?service=' . urlencode($serviceName);
+            $consultationUrl = $baseUrl . '/contact';
         } else {
             $desc = !empty($service['description']) ? self::htmlToMarkdown($service['description']) : ($service['summary'] ?? '');
             $bodyMd = "## Practice Overview\n\n" . $desc;
@@ -709,9 +711,9 @@ class SeoSyncEngine
         switch ($pageKey) {
             case 'about':
                 return <<<MD
-# Business Doctor - Digital Marketing company in Delhi
+# Business Doctor - Digital Marketing company in India
 
-> Business Doctor is a digital marketing company in Delhi that provides seo services in delhi , ppc services, social media marketing in Delhi, website development services and graphic design services in Delhi, which helps your business to grow and reach its full potential. We personalize every strategy according to your business needs. We aim to increase your brand visibility and get you quality leads.
+> Business Doctor is a digital marketing company in India that provides seo services in india , ppc services, social media marketing in India, website development services and graphic design services in India, which helps your business to grow and reach its full potential. We personalize every strategy according to your business needs. We aim to increase your brand visibility and get you quality leads.
 
 ## Firm Information & Digital Resources
 - **Canonical Web URL**: [{$baseUrl}/about]({$baseUrl}/about)
@@ -724,31 +726,31 @@ class SeoSyncEngine
 
 ---
 
-## The BusinessDoctor Philosophy: Why Businesses Call BusinessDoctor the Best Digital Marketing Company in Delhi
+## The BusinessDoctor Philosophy: Why Businesses Call BusinessDoctor the Best Digital Marketing Company in India
 We believe that every business has the potential to grow and we provide a full-service digital marketing company that helps your business grow.Our professional team helps you at every step from web development to lead generation. We don't make big promises and leave you in the middle, we provide you with weekly reports and updates on your business so that you can track your growth as well.
 
-### 01 // Diagnostic Identification: Challenges a Digital Marketing Company in Delhi Can Help Solve
-Does your business have low lead generation, poor website performance, poor user experience and a low conversion rate? If these challenges are limiting your growth, you need the right strategy to grow your business from Business Doctor- a trusted digital marketing company in Delhi that helps your brand to get quality customers.
+### 01 // Diagnostic Identification: Challenges a Digital Marketing Company in India Can Help Solve
+Does your business have low lead generation, poor website performance, poor user experience and a low conversion rate? If these challenges are limiting your growth, you need the right strategy to grow your business from Business Doctor- a trusted digital marketing company in India that helps your brand to get quality customers.
 
-### 02 // The Clinical Diagnosis: End-to-End Digital Marketing Services in Delhi
+### 02 // The Clinical Diagnosis: End-to-End Digital Marketing Services in India
 Business Doctor's experienced digital marketing team identifies the root cause of your low performance and makes a personalized solution plan that suits your business problem. We believe that every business needs a different approach to grow. Our professional team manages everything on-page, off-page, Website development and more.
 
-### 03 // Measurable Execution: Growth-Focused Digital Marketing Solutions in Delhi
+### 03 // Measurable Execution: Growth-Focused Digital Marketing Solutions in India
 Once we identify the problem and create the plan, we implement it and follow up till we reach the desired result. As a full-service digital marketing company, we provide everything from developing user friendly websites to improving marketing campaigns, our aim is to deliver measurable results.
 
 ---
 
 ## Four Commitments We Stand By as a Digital Marketing Company
-As a Digital Marketing company in Delhi, we believe that successful partnership is built on trust, accountability, engineering excellence and transparency. We follow our four non-negotiable commitments to make sure that every business achieves its full potential.
+As a Digital Marketing company in India, we believe that successful partnership is built on trust, accountability, engineering excellence and transparency. We follow our four non-negotiable commitments to make sure that every business achieves its full potential.
 
 ### Commitment 01: Clean, Framework-Free Code
-Business Doctor, a trusted digital marketing company in Delhi focuses on clean coding, which avoids unnecessary heavy frameworks and makes websites fast, effective and user-friendly providing users with a smooth and seamless experience and helping to make your business recognisable.
+Business Doctor, a trusted digital marketing company in India focuses on clean coding, which avoids unnecessary heavy frameworks and makes websites fast, effective and user-friendly providing users with a smooth and seamless experience and helping to make your business recognisable.
 
 ### Commitment 02: Measurable Commercial ROI
 Business Doctor is a professional digital marketing company. Our team doesn't just focus on improving website marketing,we identify the gaps of your business that are holding it back and work on them so that you get quality leads. We also track how many leads, sales, and conversions you are getting.
 
 ### Commitment 03: Integrated End-to-End Delivery
-BusinessDoctor, a digital marketing company in Delhi provides full services in digital marketing from website development to digital marketing so that you get all services on one platform.
+BusinessDoctor, a digital marketing company in India provides full services in digital marketing from website development to digital marketing so that you get all services on one platform.
 
 ### Commitment 04: Long-Term Partnership & Support
 We don't just believe in making a website we believe in building long term business relationships. We monitor your business’s regular performance, improve the strategy according to needs and support you at every step so that your business can grow continuously.
@@ -756,20 +758,20 @@ We don't just believe in making a website we believe in building long term busin
 ---
 
 ## Our Purpose & Direction: Business Growth Through Digital Marketing Solutions
-At BusinessDoctor, we help businesses grow through a strategic digital marketing plan and innovative technology. As a digital marketing expert in Delhi, we focus on improving online visibility, generating quality leads, improving user experiences and increasing conversions.
+At BusinessDoctor, we help businesses grow through a strategic digital marketing plan and innovative technology. As a digital marketing expert in India, we focus on improving online visibility, generating quality leads, improving user experiences and increasing conversions.
 
 ### Our Mission: Digital Marketing Solutions for Business Growth
 Business Doctor's mission is to overcome the challenges that your business is facing by providing the right strategy so that you get potential customers. Through transparency and technical excellence, we want to create impact and make your brand unforgettable.
 
 ### Our Vision: Trusted Digital Marketing company for Business Growth
-Business Doctors is a trusted digital marketing company in Delhi. Our vision is to be a digital marketing partner for businesses to empower businesses with innovative digital strategies, advanced technologies, lead generation and sustainable growth. We want to provide solutions for your digital challenges, so that you can build a strong online presence.
+Business Doctors is a trusted digital marketing company in India. Our vision is to be a digital marketing partner for businesses to empower businesses with innovative digital strategies, advanced technologies, lead generation and sustainable growth. We want to provide solutions for your digital challenges, so that you can build a strong online presence.
 
 ---
 
 ## Elevate Your Digital Capabilities
 Schedule an introductory discovery call with our tech leads to discuss your web development, digital marketing, or branding requirements.
 - **Direct Consultation**: [Schedule a Project Consultation]({$baseUrl}/contact)
-- **Practice Hub**: [Explore IT Services & Practice Areas]({$baseUrl}/services)
+- **Practice Hub**: [Explore IT Services & Practice Areas]({$baseUrl}/service/digital-marketing-company-in-india)
 
 ---
 *Maintained by {$appName} Corporate Communications.*
@@ -801,16 +803,16 @@ When submitting a project scope or proposal request, please prepare the followin
 1. **Primary Contact**: Full name, official corporate email, and direct telephone/WhatsApp number.
 2. **Company / Organization**: Corporate legal name and primary website domain.
 3. **Practice Area / Discipline**:
-   - SEO Services in Delhi
-   - PPC Company in Delhi (Google & Meta Ads)
-   - Web Development Company in Delhi
-   - Social Media Marketing Company in Delhi
-   - SMO Company in Delhi (Social Media Optimization)
-   - E-Commerce Management Company in Delhi (Amazon/Flipkart/Shopify)
-   - Google Business Profile Company in Delhi (Local SEO)
-   - Graphic Design Company in Delhi
-   - Video Editing Company in Delhi (Reels & Commercials)
-   - Product Photography Company in Delhi (61MP Studio Captures)
+   - SEO Services in India
+   - PPC Company in India (Google & Meta Ads)
+   - Web Development Company in India
+   - Social Media Marketing Company in India
+   - SMO Company in India (Social Media Optimization)
+   - E-Commerce Management Company in India (Amazon/Flipkart/Shopify)
+   - Google Business Profile Company in India (Local SEO)
+   - Graphic Design Company in India
+   - Video Editing Company in India (Reels & Commercials)
+   - Product Photography Company in India (61MP Studio Captures)
    - Comprehensive Technical Architecture & Digital Audit
 4. **Estimated Budget Allocation / Engagement Tier**:
    - Targeted Diagnostic / Single Service Sprint
@@ -914,7 +916,7 @@ To initiate an automated live telemetry scan and detailed manual engineering rev
 ## 04 // Next Steps
 - **Submit Audit Request**: [Request Free Digital Audit Online]({$baseUrl}/audit)
 - **Schedule Live Discovery Call**: [Contact Tech Leads]({$baseUrl}/contact)
-- **Explore All IT Disciplines**: [Services Overview]({$baseUrl}/services)
+- **Explore All IT Disciplines**: [Services Overview]({$baseUrl}/service/digital-marketing-company-in-india)
 
 ---
 *Maintained by {$appName} Diagnostic Practice.*
@@ -923,13 +925,13 @@ MD;
             case 'services':
                 $services = self::getActiveServices();
                 $sLines = [];
-                $sLines[] = "# Top Digital Marketing company in Delhi NCR";
+                $sLines[] = "# Top Digital Marketing company in India";
                 $sLines[] = "";
-                $sLines[] = "> We offer a full-suite of digital marketing and IT services in Delhi NCR. Ten specialized disciplines built to solve complex business bottlenecks, capture qualified pipeline, and deliver measurable revenue outcomes.";
+                $sLines[] = "> We offer a full-suite of digital marketing and IT services in India. Ten specialized disciplines built to solve complex business bottlenecks, capture qualified pipeline, and deliver measurable revenue outcomes.";
                 $sLines[] = "";
                 $sLines[] = "## Hub Information & Digital Resources";
-                $sLines[] = "- **Canonical Web URL**: [{$baseUrl}/services]({$baseUrl}/services)";
-                $sLines[] = "- **Clean Markdown URL**: [{$baseUrl}/services.md]({$baseUrl}/services.md)";
+                $sLines[] = "- **Canonical Web URL**: [{$baseUrl}/service/digital-marketing-company-in-india]({$baseUrl}/service/digital-marketing-company-in-india)";
+                $sLines[] = "- **Clean Markdown URL**: [{$baseUrl}/service/digital-marketing-company-in-india.md]({$baseUrl}/service/digital-marketing-company-in-india.md)";
                 $sLines[] = "- **Central Markdown URL**: [{$baseUrl}/md/services.md]({$baseUrl}/md/services.md)";
                 $sLines[] = "- **Master Markdown Index**: [{$baseUrl}/md]({$baseUrl}/md)";
                 $sLines[] = "- **Total Integrated Disciplines**: " . count($services) . " specialized practices";
@@ -949,7 +951,7 @@ MD;
                     $webUrl = getServiceUrl($slug);
                     $cleanMdUrl = getMarkdownUrl($webUrl);
                     $centralMdUrl = "{$baseUrl}/md/services/{$canonicalSlug}.md";
-                    $consultUrl = "{$baseUrl}/contact?service=" . urlencode($name);
+                    $consultUrl = "{$baseUrl}/contact";
 
                     $sLines[] = "### Discipline // {$num}: {$name}";
                     $sLines[] = "> *{$tagline}*";
@@ -1136,16 +1138,16 @@ MD;
 
 ---
 
-## 02 // Featured Capabilities (Digital Marketing Services in Delhi)
-Business Doctor is a full-service digital marketing company in Delhi NCR that provides you with the best digital marketing services, from web development, digital marketing and e-commerce management to cloud solutions. Our team provides you with suitable personalization strategies that help you to grow.
+## 02 // Featured Capabilities (Digital Marketing Services in India)
+Business Doctor is a full-service digital marketing company in India that provides you with the best digital marketing services, from web development, digital marketing and e-commerce management to cloud solutions. Our team provides you with suitable personalization strategies that help you to grow.
 
 ### 01. Web and software development services
-Business Doctor is an Affordable Digital Marketing company in Delhi that provides digital marketing services. We build every website from scratch and custom software solutions according to your needs, creating secure, fast and easy to use digital solutions. Our services reflect your brand identity and make your brand remarkable.
+Business Doctor is an Affordable Digital Marketing company in India that provides digital marketing services. We build every website from scratch and custom software solutions according to your needs, creating secure, fast and easy to use digital solutions. Our services reflect your brand identity and make your brand remarkable.
 - **Core Deliverables**: Custom Website and Software Development; User-Friendly UI/UX Design; Mobile Friendly Development; Advanced Features and API Integration; Secure and Scalable Digital Solutions.
 - **Discipline Link**: [Web Development Practice]({$baseUrl}/service/web-development)
 
 ### 02. Digital marketing, PPC and SEO services
-Better search engine optimization, digital marketing and performance ads can help your website rank and get you more leads, as we are an affordable digital marketing company in Delhi. Our team provides you with everything that makes your business recognisable, from improving Google search rankings to running targeted ad campaigns. Business Doctor’s team provides you with the best and affordable seo and digital marketing services in delhi NCR.
+Better search engine optimization, digital marketing and performance ads can help your website rank and get you more leads, as we are an affordable digital marketing company in India. Our team provides you with everything that makes your business recognisable, from improving Google search rankings to running targeted ad campaigns. Business Doctor’s team provides you with the best and affordable seo and digital marketing services in india.
 - **Core Deliverables**: Effective Keyword Research and SEO; On-Page, Off-Page and Technical SEO Optimisation; Google Ads and PPC Campaign Management; Social Media and Paid Advertising; Lead Generation and Performance Tracking.
 - **Discipline Link**: [SEO & Digital Marketing Practice]({$baseUrl}/service/seo)
 
@@ -1155,19 +1157,19 @@ Business doctors create attractive and user friendly websites and software that 
 - **Discipline Link**: [UI/UX & Graphic Design Practice]({$baseUrl}/service/graphic-design)
 
 ### 04. E-Commerce and Marketplace Management Service
-Businessdoctor is the best digital marketing company in Delhi that helps businesses manage and grow their online stores across different platforms, from product listing and inventory management to order handling and sales tracking. Our team ensures a smooth shopping experience for customers and better business growth.
+Businessdoctor is the best digital marketing company in India that helps businesses manage and grow their online stores across different platforms, from product listing and inventory management to order handling and sales tracking. Our team ensures a smooth shopping experience for customers and better business growth.
 - **Core Deliverables**: Online Store Management; Product Listing and Optimisation; Marketplace Account Management; Order and Inventory Management; Sales and Performance Tracking.
 - **Discipline Link**: [E-Commerce Management Practice]({$baseUrl}/service/ecommerce-management)
 
 ### 05. Creative Production and Video Marketing
-Businessdoctor is the best online digital marketing company in Delhi. Our team creates interesting and engaging content that grabs the audience's attention. Your engaging Instagram reels, product photography, videography and more everything is our responsibility.
+Businessdoctor is the best online digital marketing company in India. Our team creates interesting and engaging content that grabs the audience's attention. Your engaging Instagram reels, product photography, videography and more everything is our responsibility.
 - **Core Deliverables**: Promotional Video Creation; Social Media Reels and Shorts; Product Photography and Videography; UGC Video Production; Video Editing and Motion Graphics.
 - **Discipline Link**: [Creative Video Editing Practice]({$baseUrl}/service/video-editing)
 
 ### 06. Cloud Solutions and IT Consulting
-We are the Affordable Digital Marketing company in Delhi that provides IT solutions and cloud services to your business that make your data safe and daily operations smooth. We are the Best digital marketing company in Delhi, helping with cloud setup, data management, security and technical support so that you can manage your business technology easily.
+We are the Affordable Digital Marketing company in India that provides IT solutions and cloud services to your business that make your data safe and daily operations smooth. We are the Best digital marketing company in India, helping with cloud setup, data management, security and technical support so that you can manage your business technology easily.
 - **Core Deliverables**: Cloud Storage and Data Management; Cloud Setup and Migration; Data Security and Backup Solutions; IT Infrastructure Management; Technical Support and System Monitoring.
-- **Discipline Link**: [All Services Overview]({$baseUrl}/services)
+- **Discipline Link**: [All Services Overview]({$baseUrl}/service/digital-marketing-company-in-india)
 
 ---
 
@@ -1223,10 +1225,10 @@ Our 5-phase delivery lifecycle ensures predictable, high-impact results:
 ---
 
 ## 07 // Proven Outcomes: Real Business Growth with the Right Digital Marketing Strategy
-At Business Doctor, a trusted digital marketing company in Delhi, we provide everything from generating quality leads to increasing online visibility which helps your business grow.
+At Business Doctor, a trusted digital marketing company in India, we provide everything from generating quality leads to increasing online visibility which helps your business grow.
 
-- **01. Faster Website Performance**: Business Doctor is a digital marketing company in Delhi. We design user friendly websites with faster performance. This makes the user experience better.
-- **02. Stronger Online Visibility**: We provide the best seo service in delhi that improve your business's online visibility. Good online visibility will help you to get more leads and quality customers.
+- **01. Faster Website Performance**: Business Doctor is a digital marketing company in India. We design user friendly websites with faster performance. This makes the user experience better.
+- **02. Stronger Online Visibility**: We provide the best seo service in india that improve your business's online visibility. Good online visibility will help you to get more leads and quality customers.
 - **03. Better Lead Generation**: Our team helps you to get quality leads that help your business to grow and turn enquiries into real potential customers. Our goal is to help you build a strong customer base and achieve long term success.
 - **04. Zero Ad Waste Guarantee**: Our goal is maximum utilisation of your advertising budget and to reduce unnecessary ad spending. We make sure that your ad reaches the right audience through smart, data driven strategies and continuous campaigns.
 
@@ -1276,7 +1278,7 @@ The amount of time that it takes to deliver results will depend on your goals. P
 
 ## 12 // Ready to Move Your Business Beyond Limitations?
 - **Schedule Discovery Consultation**: [Contact Practice Leads]({$baseUrl}/contact)
-- **Review Service Disciplines**: [Explore All Practices]({$baseUrl}/services)
+- **Review Service Disciplines**: [Explore All Practices]({$baseUrl}/service/digital-marketing-company-in-india)
 
 ---
 *Maintained by {$appName} Enterprise Engineering.*
@@ -1316,7 +1318,7 @@ MD;
         $lines[] = "";
         $lines[] = "- [Homepage Overview]({$baseUrl}/): Enterprise digital practice overview.";
         $lines[] = "- [Firm Profile & Practice]({$baseUrl}/md/about.md) ([Clean URL]({$baseUrl}/about.md) | [Web Page]({$baseUrl}/about)): Digital marketing practice and engineering ethos.";
-        $lines[] = "- [Services Overview Hub]({$baseUrl}/md/services.md) ([Clean URL]({$baseUrl}/services.md) | [Web Page]({$baseUrl}/services)): Multi-disciplinary capability catalog.";
+        $lines[] = "- [Services Overview Hub]({$baseUrl}/md/services.md) ([Clean URL]({$baseUrl}/service/digital-marketing-company-in-india.md) | [Web Page]({$baseUrl}/service/digital-marketing-company-in-india)): Multi-disciplinary capability catalog.";
         $lines[] = "- [Executive Advisory & Inquiries]({$baseUrl}/md/contact.md) ([Clean URL]({$baseUrl}/contact.md) | [Web Page]({$baseUrl}/contact)): Direct engagement and consulting channels.";
         $lines[] = "- [Technical Blog & Perspectives Catalog]({$baseUrl}/md/insights.md) ([Clean URL]({$baseUrl}/blog.md) | [Web Page]({$baseUrl}/blog)): Index of published technical essays.";
         $lines[] = "- [Enterprise Case Studies Catalog]({$baseUrl}/md/case-studies.md) ([Clean URL]({$baseUrl}/case-studies.md) | [Web Page]({$baseUrl}/case-studies)): Index of verified client turnarounds.";

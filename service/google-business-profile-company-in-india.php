@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 $serviceName = 'Google Business Profile Management';
 $serviceSlug = 'google-business-profile';
-$consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
+$consultationUrl = appUrl('contact');
 ?>
 
 <!-- ============================================================
@@ -21,13 +21,13 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
       <div class="srv-col-12 srv-col-lg-6">
         <div class="srv-eyebrow">
           <span class="srv-eyebrow-dot"></span>
-          <span>GOOGLE BUSINESS PROFILE MANAGEMENT COMPANY IN DELHI</span>
+          <span>GOOGLE BUSINESS PROFILE MANAGEMENT COMPANY IN INDIA</span>
         </div>
         <h1 class="srv-hero-title">
-          Google Business Profile Management Company in Delhi <span class="text-brand">for More Calls, Directions and Local Leads</span>
+          Google Business Profile Management Company in India <span class="text-brand">for More Calls, Directions and Local Leads</span>
         </h1>
         <p class="srv-hero-desc">
-          We manage your Google Business Profile including setting up your profile, managing your reviews, posts and monthly reports. We work with local retailers, clinics, restaurants and multi-branch brands throughout Delhi NCR. If you're looking for a Google Business Profile management company in Delhi that can track genuine calls and visits, simply send us your profile link and we'll provide a free audit.
+          We manage your Google Business Profile including setting up your profile, managing your reviews, posts and monthly reports. We work with local retailers, clinics, restaurants and multi-branch brands throughout Delhi NCR. If you're looking for a Google Business Profile management company in India that can track genuine calls and visits, simply send us your profile link and we'll provide a free audit.
         </p>
 
         <div class="srv-hero-actions">
@@ -129,7 +129,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
       <div class="srv-takeaways-header">
         <div class="srv-takeaways-kicker">
           <svg class="srv-takeaways-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          <span>Why Brands Hire BusinessDoctor as Their Google Business Profile Management Company in Delhi</span>
+          <span>Why Brands Hire BusinessDoctor as Their Google Business Profile Management Company in India</span>
         </div>
         <span class="srv-takeaways-pill">Core Execution Highlights</span>
       </div>
@@ -191,13 +191,13 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <span>DIRECT LOCAL IMPACT</span>
         </div>
         <h2 class="srv-section-title">
-          Hire a Google Business Profile Management Company in Delhi <span class="text-brand">Built for Direct Local Impact</span>
+          Hire a Google Business Profile Management Company in India <span class="text-brand">Built for Direct Local Impact</span>
         </h2>
         <p class="srv-section-subtitle mb-4">
-          By hiring us as your Google Business Profile management company in Delhi, you receive a single dedicated manager. Your profile will be fully cleaned up, you'll have regular posts, responses to reviews and a monthly report. We begin by doing a free audit.
+          By hiring us as your Google Business Profile management company in India, you receive a single dedicated manager. Your profile will be fully cleaned up, you'll have regular posts, responses to reviews and a monthly report. We begin by doing a free audit.
         </p>
         <p class="srv-card-desc mb-4">
-          We link your profile to your website, review system and call tracking so that those finding you on the map will actually call or visit. This is what a good Google Maps ranking company in Delhi should offer.
+          We link your profile to your website, review system and call tracking so that those finding you on the map will actually call or visit. This is what a good Google Maps ranking company in India should offer.
         </p>
 
         <div class="srv-feature-list mb-4">
@@ -296,7 +296,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>WHAT WE OFFER</span>
       </div>
       <h2 class="srv-section-title">
-        Google Business Profile Management Services <span class="text-brand">From a Professional Company in Delhi</span>
+        Google Business Profile Management Services <span class="text-brand">From a Professional Company in India</span>
       </h2>
       <p class="srv-section-subtitle">
         Comprehensive local optimization designed to drive real calls, store visits, and local map-pack dominance.
@@ -309,7 +309,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <div class="srv-card-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
         </div>
-        <h3 class="srv-card-title">Google Business Profile Setup and Verification Company in Delhi</h3>
+        <h3 class="srv-card-title">Google Business Profile Setup and Verification Company in India</h3>
         <p class="srv-card-desc">We create your profile, or take over your old one, and get it verified without the usual back and forth. Everything is set up cleanly from day one.</p>
         <ul class="srv-card-list">
           <li>Profile creation</li>
@@ -532,7 +532,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>WHY CHOOSE US</span>
       </div>
       <h2 class="srv-section-title">
-        Why Leading Brands Choose BusinessDoctor as Their <span class="text-brand">Google Business Profile Management Company in Delhi</span>
+        Why Leading Brands Choose BusinessDoctor as Their <span class="text-brand">Google Business Profile Management Company in India</span>
       </h2>
       <p class="srv-section-subtitle">
         Dedicated profile management focused on phone calls, direction requests, and local customer acquisition.
@@ -543,7 +543,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
       <div class="srv-benefit-card">
         <div class="srv-benefit-badge">Calls &amp; Directions | Dedicated Manager</div>
         <h3 class="srv-benefit-title">Call-First Account Managers</h3>
-        <p class="srv-benefit-desc">Your manager tracks calls, directions and website clicks. As a Google Business Profile management company in Delhi, we care about your phone ringing, not just views.</p>
+        <p class="srv-benefit-desc">Your manager tracks calls, directions and website clicks. As a Google Business Profile management company in India, we care about your phone ringing, not just views.</p>
       </div>
 
       <div class="srv-benefit-card">
@@ -590,7 +590,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>TOOL STACK</span>
       </div>
       <h2 class="srv-section-title">
-        Professional Tools Our Google Business Profile <span class="text-brand">Management Company in Delhi Uses</span>
+        Professional Tools Our Google Business Profile <span class="text-brand">Management Company in India Uses</span>
       </h2>
       <p class="srv-section-subtitle">
         We use these tools to fix your listings, track your rankings and report your numbers.
@@ -652,7 +652,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>LOCAL SECTORS</span>
       </div>
       <h2 class="srv-section-title">
-        Google Business Profile Management Company in Delhi for <span class="text-brand">Local-Intent Sectors</span>
+        Google Business Profile Management Company in India for <span class="text-brand">Local-Intent Sectors</span>
       </h2>
       <p class="srv-section-subtitle">
         Tailored local visibility systems engineered for multi-location and local-service businesses.
@@ -728,7 +728,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>QUESTIONS &amp; ANSWERS</span>
       </div>
       <h2 class="srv-section-title">
-        Hiring a Google Business Profile Management Company in Delhi: <span class="text-brand">Your Questions Answered</span>
+        Hiring a Google Business Profile Management Company in India: <span class="text-brand">Your Questions Answered</span>
       </h2>
       <p class="srv-section-subtitle">
         Everything you need to know about our GBP management, multi-location support, verification, and monthly reporting.
@@ -738,7 +738,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
     <div class="srv-faq-container">
       <div class="srv-faq-item">
         <button type="button" class="srv-faq-btn" aria-expanded="false" aria-controls="faq-ans-1">
-          <span class="srv-faq-question">How much does a Google Business Profile management company in Delhi charge?</span>
+          <span class="srv-faq-question">How much does a Google Business Profile management company in India charge?</span>
           <span class="srv-faq-icon" aria-hidden="true">+</span>
         </button>
         <div id="faq-ans-1" class="srv-faq-panel">
@@ -750,12 +750,12 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
 
       <div class="srv-faq-item">
         <button type="button" class="srv-faq-btn" aria-expanded="false" aria-controls="faq-ans-2">
-          <span class="srv-faq-question">How do I hire BusinessDoctor as my Google Business Profile management company in delhi?</span>
+          <span class="srv-faq-question">How do I hire BusinessDoctor as my Google Business Profile management company in india?</span>
           <span class="srv-faq-icon" aria-hidden="true">+</span>
         </button>
         <div id="faq-ans-2" class="srv-faq-panel">
           <div class="srv-faq-content">
-            <p>Send us your profile link and your goal. We do a free audit and share a quote, so a Google Business Profile management company in Delhi starts with facts. Share your requirement for a quote.</p>
+            <p>Send us your profile link and your goal. We do a free audit and share a quote, so a Google Business Profile management company in India starts with facts. Share your requirement for a quote.</p>
           </div>
         </div>
       </div>
@@ -767,7 +767,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         </button>
         <div id="faq-ans-3" class="srv-faq-panel">
           <div class="srv-faq-content">
-            <p>Our Google Business Profile management company in Delhi covers profile optimization, weekly posts, review replies, listing fixes, a monthly report and a regular call. Share your requirement for a quote.</p>
+            <p>Our Google Business Profile management company in India covers profile optimization, weekly posts, review replies, listing fixes, a monthly report and a regular call. Share your requirement for a quote.</p>
           </div>
         </div>
       </div>
@@ -791,7 +791,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         </button>
         <div id="faq-ans-5" class="srv-faq-panel">
           <div class="srv-faq-content">
-            <p>Yes. As a Google Business Profile management company in Delhi, we manage all your branches from one plan and one dashboard. Share your requirement for a quote.</p>
+            <p>Yes. As a Google Business Profile management company in India, we manage all your branches from one plan and one dashboard. Share your requirement for a quote.</p>
           </div>
         </div>
       </div>
@@ -827,7 +827,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         </button>
         <div id="faq-ans-8" class="srv-faq-panel">
           <div class="srv-faq-content">
-            <p>Yes, always. Even with a Google Business Profile management company in Delhi like us, the profile stays in your name and you remain the owner. Share your requirement for a quote.</p>
+            <p>Yes, always. Even with a Google Business Profile management company in India like us, the profile stays in your name and you remain the owner. Share your requirement for a quote.</p>
           </div>
         </div>
       </div>
@@ -853,7 +853,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               Ready for More Local Calls, Directions and <span class="text-brand">Walk-In Customers?</span>
             </h2>
             <p class="srv-cta-lead">
-              If you're looking for a Google Business Profile management company in Delhi that can track genuine calls and visits, simply send us your profile link and we'll provide a free audit.
+              If you're looking for a Google Business Profile management company in India that can track genuine calls and visits, simply send us your profile link and we'll provide a free audit.
             </p>
             <div class="srv-cta-actions" style="justify-content: flex-start; margin-bottom: 2rem;">
               <a href="<?= e($consultationUrl) ?>" class="btn-srv-primary btn-srv-lg">

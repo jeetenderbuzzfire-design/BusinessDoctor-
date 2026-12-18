@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="280" viewBox="0 0 420 280" fill="none">
+  <defs>
+    <linearGradient id="bg-smo" x1="0" y1="0" x2="420" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F1EEFF"/>
+      <stop offset=".5" stop-color="#F7FAFE"/>
+      <stop offset="1" stop-color="#EAF7FC"/>
+    </linearGradient>
+    <linearGradient id="smo-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#8B7CF6"/>
+      <stop offset="1" stop-color="#2596BE"/>
+    </linearGradient>
+    <linearGradient id="smo-bar" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#8B7CF6"/>
+      <stop offset="1" stop-color="#2596BE"/>
+    </linearGradient>
+    <filter id="smo-sh" x="45" y="22" width="330" height="240" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="15" stdDeviation="12" flood-color="#172B3A" flood-opacity=".15"/>
+    </filter>
+  </defs>
+  <rect width="420" height="280" fill="url(#bg-smo)"/>
+  <!-- Orbit rings -->
+  <ellipse cx="210" cy="142" rx="146" ry="62" transform="rotate(-14 210 142)" stroke="#2596BE" stroke-opacity=".28" stroke-width="2"/>
+  <ellipse cx="210" cy="142" rx="116" ry="48" transform="rotate(18 210 142)" stroke="#8B7CF6" stroke-opacity=".35" stroke-width="2"/>
+  <!-- 3D Pedestal platform -->
+  <g filter="url(#smo-sh)">
+    <rect x="86" y="64" width="248" height="158" rx="22" fill="#FFFFFF" fill-opacity=".92" stroke="#FFFFFF" stroke-width="2"/>
+    <!-- Rising 3D pillars -->
+    <rect x="116" y="148" width="26" height="46" rx="8" fill="#DCEFF7"/>
+    <rect x="154" y="130" width="26" height="64" rx="8" fill="#B5E0F0"/>
+    <rect x="192" y="108" width="26" height="86" rx="8" fill="#2596BE"/>
+    <rect x="230" y="92" width="26" height="102" rx="8" fill="url(#smo-bar)"/>
+    <rect x="268" y="76" width="26" height="118" rx="8" fill="#8B7CF6"/>
+    <!-- Trend line -->
+    <path d="M126 138c28-18 52-24 78-40s46-24 78-34" stroke="#172B3A" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 5"/>
+  </g>
+  <!-- Interconnected 3D audience spheres -->
+  <g filter="url(#smo-sh)">
+    <circle cx="88" cy="108" r="24" fill="#FFFFFF"/>
+    <circle cx="88" cy="108" r="17" fill="#2596BE"/>
+    <circle cx="88" cy="103" r="5.5" fill="#FFFFFF"/>
+    <path d="M78 117c2-4 18-4 20 0" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+
+    <circle cx="334" cy="116" r="26" fill="#FFFFFF"/>
+    <circle cx="334" cy="116" r="19" fill="#8B7CF6"/>
+    <circle cx="334" cy="110" r="6" fill="#FFFFFF"/>
+    <path d="M323 126c2-4.5 20-4.5 22 0" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+
+    <circle cx="292" cy="212" r="22" fill="#FFFFFF"/>
+    <circle cx="292" cy="212" r="15" fill="url(#smo-grad)"/>
+    <path d="M286 212l4 4 8-8" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

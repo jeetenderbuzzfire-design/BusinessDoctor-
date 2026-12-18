@@ -138,7 +138,7 @@ $requiredMatrix = [
     ],
     'service-detail' => [
         'name' => 'Individual Service',
-        'url' => '/seo-services-in-delhi | /{slug}-company-in-delhi',
+        'url' => '/service/seo-services-in-india | /service/{slug}-company-in-india',
         'required' => ['Organization', 'BreadcrumbList', 'Review', 'Service'],
         'notes' => ['Review' => 'DRAFT — CONTENT REQUIRED: Pending collection & verification of authentic client reviews']
     ]

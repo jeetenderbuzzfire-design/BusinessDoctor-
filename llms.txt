@@ -12,22 +12,22 @@ This index links to Markdown versions intended for AI/LLM consumption. Listed UR
 
 ## Company
 
-- [About BusinesDoctor](https://demo.businesdoctor.com/about.php): Learn about BusinesDoctor's philosophy, operating standards, mission, vision, leadership, and integrated approach to technology and digital growth.
+- [About BusinesDoctor](https://demo.businesdoctor.com/about): Learn about BusinesDoctor's philosophy, operating standards, mission, vision, leadership, and integrated approach to technology and digital growth.
 - [Contact BusinesDoctor](https://demo.businesdoctor.com/contact): Contact the team for project proposals, technical consultations, digital growth requirements, and enterprise enquiries.
 
 ## Services
 
-- [IT Services — BusinesDoctor](https://demo.businesdoctor.com/services): Overview of BusinesDoctor's digital marketing and technology services for businesses, including social media optimization, local search, paid advertising, e-commerce, design, SEO, creative production, and web development.
-- [SMO — Social Media Optimization](https://demo.businesdoctor.com/smo-company-in-delhi): Social profile and bio optimization, content planning, brand consistency, community engagement, and organic social reach.
-- [Google Business Profile Management](https://demo.businesdoctor.com/google-business-profile-company-in-delhi): Google Business Profile setup, verification, local search visibility, Maps optimization, review management, and local lead generation.
-- [PPC / Paid Ads](https://demo.businesdoctor.com/ppc-company-in-delhi): Paid advertising campaigns across Google Search, Performance Max, Meta, YouTube, and LinkedIn, with conversion tracking and campaign optimization.
-- [Ecommerce Management](https://demo.businesdoctor.com/ecommerce-management-company-in-delhi): Amazon, Flipkart, and Shopify marketplace operations, catalogue optimization, A+ content, sponsored campaigns, and Buy Box management.
-- [Graphic Design](https://demo.businesdoctor.com/graphic-design-company-in-delhi): Corporate identity, logo systems, brand guidelines, marketing creatives, pitch decks, brochures, and visual communication.
-- [SEO Services in Delhi](https://demo.businesdoctor.com/seo-services-in-delhi): Technical SEO, on-page optimization, Core Web Vitals, content architecture, link building, and structured data implementation.
-- [Social Media Marketing](https://demo.businesdoctor.com/social-media-marketing-company-in-delhi): Social media strategy, editorial calendars, community management, influencer coordination, paid social campaigns, and audience engagement.
-- [Product Photography](https://demo.businesdoctor.com/product-photography-company-in-delhi): Commercial and e-commerce product photography, lifestyle shoots, 360-degree product imagery, retouching, and marketplace-ready visuals.
-- [Video Editing](https://demo.businesdoctor.com/video-editing-company-in-delhi): Reels and Shorts editing, corporate videos, product videos, motion graphics, colour grading, and performance-focused video creatives.
-- [Web Development](https://demo.businesdoctor.com/web-development-company-in-delhi): Custom business websites, web applications, client portals, secure database solutions, and performance-focused web development.
+- [IT Services — BusinesDoctor](https://demo.businesdoctor.com/service/digital-marketing-company-in-india): Overview of BusinesDoctor's digital marketing and technology services for businesses, including social media optimization, local search, paid advertising, e-commerce, design, SEO, creative production, and web development.
+- [SMO — Social Media Optimization](https://demo.businesdoctor.com/service/smo-company-in-india): Social profile and bio optimization, content planning, brand consistency, community engagement, and organic social reach.
+- [Google Business Profile Management](https://demo.businesdoctor.com/service/google-business-profile-company-in-india): Google Business Profile setup, verification, local search visibility, Maps optimization, review management, and local lead generation.
+- [PPC / Paid Ads](https://demo.businesdoctor.com/service/ppc-company-in-india): Paid advertising campaigns across Google Search, Performance Max, Meta, YouTube, and LinkedIn, with conversion tracking and campaign optimization.
+- [Ecommerce Management](https://demo.businesdoctor.com/service/ecommerce-management-company-in-india): Amazon, Flipkart, and Shopify marketplace operations, catalogue optimization, A+ content, sponsored campaigns, and Buy Box management.
+- [Graphic Design](https://demo.businesdoctor.com/service/graphic-design-company-in-india): Corporate identity, logo systems, brand guidelines, marketing creatives, pitch decks, brochures, and visual communication.
+- [SEO Services in India](https://demo.businesdoctor.com/service/seo-services-in-india): Technical SEO, on-page optimization, Core Web Vitals, content architecture, link building, and structured data implementation.
+- [Social Media Marketing](https://demo.businesdoctor.com/service/social-media-marketing-company-in-india): Social media strategy, editorial calendars, community management, influencer coordination, paid social campaigns, and audience engagement.
+- [Product Photography](https://demo.businesdoctor.com/service/product-photography-company-in-india): Commercial and e-commerce product photography, lifestyle shoots, 360-degree product imagery, retouching, and marketplace-ready visuals.
+- [Video Editing](https://demo.businesdoctor.com/service/video-editing-company-in-india): Reels and Shorts editing, corporate videos, product videos, motion graphics, colour grading, and performance-focused video creatives.
+- [Web Development](https://demo.businesdoctor.com/service/web-development-company-in-india): Custom business websites, web applications, client portals, secure database solutions, and performance-focused web development.
 
 ## Blog
 
@@ -44,7 +44,7 @@ This index links to Markdown versions intended for AI/LLM consumption. Listed UR
 
 ## Important Website Links
 
-- [Services](https://demo.businesdoctor.com/services)
+- [Services](https://demo.businesdoctor.com/service/digital-marketing-company-in-india)
 - [Blog listing](https://demo.businesdoctor.com/blog)
 - [Case studies listing](https://demo.businesdoctor.com/case-studies)
 - [Contact](https://demo.businesdoctor.com/contact)

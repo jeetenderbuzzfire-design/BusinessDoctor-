@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 $serviceName = 'Graphic Design';
 $serviceSlug = 'graphic-design';
-$consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
+$consultationUrl = appUrl('contact');
 ?>
 
 <!-- ============================================================
@@ -24,10 +24,10 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <span>Creative Design and Branding Agency</span>
         </div>
         <h1 class="srv-hero-title">
-          Graphic Design Company in Delhi <span class="text-brand">That Turns Visuals Into Customers</span>
+          Graphic Design Company in India <span class="text-brand">That Turns Visuals Into Customers</span>
         </h1>
         <p class="srv-hero-desc">
-          BusinessDoctor is a graphic design company in Delhi for businesses that want more than a nice-looking logo. We build brand identities, packaging, print material and social media creatives that earn trust at first glance and push buyers towards one action: contacting you.
+          BusinessDoctor is a graphic design company in India for businesses that want more than a nice-looking logo. We build brand identities, packaging, print material and social media creatives that earn trust at first glance and push buyers towards one action: contacting you.
         </p>
 
         <div class="srv-hero-actions">
@@ -106,7 +106,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
             </div>
           </div>
           <span class="srv-takeaway-label">Full Service</span>
-          <p class="srv-takeaway-desc">Logo, branding, print, packaging, social media and UI/UX from one experienced graphic design company in Delhi.</p>
+          <p class="srv-takeaway-desc">Logo, branding, print, packaging, social media and UI/UX from one experienced graphic design company in India.</p>
         </div>
         <div class="srv-takeaway-card">
           <div class="srv-takeaway-top">
@@ -161,7 +161,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           Most businesses spend on ads, SEO and printing, yet lose customers at the first look. A mismatched logo, a crowded brochure or an untidy Instagram feed makes buyers hesitate, and hesitation costs sales.
         </p>
         <p class="srv-card-desc mb-4">
-          Choosing the right graphic design company in Delhi fixes this at the root. When your visuals are consistent and professional, every rupee you spend on marketing performs better, and your sales team spends less time convincing people that you are the right choice.
+          Choosing the right graphic design company in India fixes this at the root. When your visuals are consistent and professional, every rupee you spend on marketing performs better, and your sales team spends less time convincing people that you are the right choice.
         </p>
 
         <div class="srv-feature-list mb-4">
@@ -253,10 +253,10 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>SERVICES</span>
       </div>
       <h2 class="srv-section-title">
-        Graphic Design Services in Delhi <span class="text-brand">Built for Growing Businesses</span>
+        Graphic Design Services in India <span class="text-brand">Built for Growing Businesses</span>
       </h2>
       <p class="srv-section-subtitle">
-        Whether you are launching a new brand or refreshing an old one, our graphic design services in Delhi cover everything under one roof. Every service is handled by one team, so your brand looks the same on a signboard, a catalogue and a social media post, and you never have to chase separate freelancers.
+        Whether you are launching a new brand or refreshing an old one, our graphic design services in India cover everything under one roof. Every service is handled by one team, so your brand looks the same on a signboard, a catalogue and a social media post, and you never have to chase separate freelancers.
       </p>
     </div>
 
@@ -267,7 +267,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
         </div>
         <h3 class="srv-card-title">Logo Design</h3>
-        <p class="srv-card-desc">As a logo design company in Delhi, we create simple, memorable marks that stay sharp from a visiting card to a shop signboard.</p>
+        <p class="srv-card-desc">As a logo design company in India, we create simple, memorable marks that stay sharp from a visiting card to a shop signboard.</p>
         <ul class="srv-card-list">
           <li>Multiple concepts with clear reasoning</li>
           <li>Scalable vector files</li>
@@ -288,7 +288,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
         </div>
         <h3 class="srv-card-title">Brand Identity Design</h3>
-        <p class="srv-card-desc">Colours, typography, icons and usage rules in one guide. As a branding agency in Delhi, we keep your business consistent everywhere customers see it.</p>
+        <p class="srv-card-desc">Colours, typography, icons and usage rules in one guide. As a branding agency in India, we keep your business consistent everywhere customers see it.</p>
         <ul class="srv-card-list">
           <li>Colour palette and typography</li>
           <li>Brand guidelines document</li>
@@ -404,7 +404,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         The 6-Phase Design and <span class="text-brand">Delivery Framework</span>
       </h2>
       <p class="srv-section-subtitle">
-        Clear milestones, honest timelines and approvals at every stage. This is how our creative design agency in Delhi keeps every project on track.
+        Clear milestones, honest timelines and approvals at every stage. This is how our creative design agency in India keeps every project on track.
       </p>
     </div>
 
@@ -501,7 +501,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>WHY CHOOSE US</span>
       </div>
       <h2 class="srv-section-title">
-        Why Growing Brands Choose BusinessDoctor as Their <span class="text-brand">Graphic Design Company in Delhi</span>
+        Why Growing Brands Choose BusinessDoctor as Their <span class="text-brand">Graphic Design Company in India</span>
       </h2>
       <p class="srv-section-subtitle">
         Plenty of designers can make something pretty, but pretty alone does not fill your enquiry inbox. We combine creative skill with business thinking and clear communication, which is why clients return for their next project.
@@ -562,7 +562,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         Tools We Use <span class="text-brand">to Design</span>
       </h2>
       <p class="srv-section-subtitle">
-        Every designer at our graphic design company in Delhi works with industry-standard software, so you get sharp, flexible files that any printer or platform can use.
+        Every designer at our graphic design company in India works with industry-standard software, so you get sharp, flexible files that any printer or platform can use.
       </p>
     </div>
 
@@ -620,7 +620,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         Tailored Graphic Design for <span class="text-brand">High-Growth Sectors</span>
       </h2>
       <p class="srv-section-subtitle">
-        Different industries need different visual language. A clinic should look calm and trustworthy, while a restaurant should look warm and tempting. As a graphic design company in Delhi that works across sectors, we study how your buyers think before we open any software.
+        Different industries need different visual language. A clinic should look calm and trustworthy, while a restaurant should look warm and tempting. As a graphic design company in India that works across sectors, we study how your buyers think before we open any software.
       </p>
     </div>
 
@@ -672,7 +672,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>QUESTIONS &amp; ANSWERS</span>
       </div>
       <h2 class="srv-section-title">
-        Common Questions About <span class="text-brand">Graphic Design in Delhi</span>
+        Common Questions About <span class="text-brand">Graphic Design in India</span>
       </h2>
       <p class="srv-section-subtitle">
         Everything you need to know about our graphic design services, pricing, timelines, and deliverables.
@@ -682,19 +682,19 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
     <div class="srv-faq-container">
       <div class="srv-faq-item">
         <button type="button" class="srv-faq-btn" aria-expanded="false" aria-controls="faq-ans-1">
-          <span class="srv-faq-question">1. What does a graphic design company in Delhi do?</span>
+          <span class="srv-faq-question">1. What does a graphic design company in India do?</span>
           <span class="srv-faq-icon" aria-hidden="true">+</span>
         </button>
         <div id="faq-ans-1" class="srv-faq-panel">
           <div class="srv-faq-content">
-            <p>A graphic design company in Delhi creates visual material for businesses, including logos, brand identities, brochures, packaging, social media creatives and website graphics.</p>
+            <p>A graphic design company in India creates visual material for businesses, including logos, brand identities, brochures, packaging, social media creatives and website graphics.</p>
           </div>
         </div>
       </div>
 
       <div class="srv-faq-item">
         <button type="button" class="srv-faq-btn" aria-expanded="false" aria-controls="faq-ans-2">
-          <span class="srv-faq-question">2. How much do graphic design services in Delhi cost?</span>
+          <span class="srv-faq-question">2. How much do graphic design services in India cost?</span>
           <span class="srv-faq-icon" aria-hidden="true">+</span>
         </button>
         <div id="faq-ans-2" class="srv-faq-panel">
@@ -747,7 +747,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         </button>
         <div id="faq-ans-6" class="srv-faq-panel">
           <div class="srv-faq-content">
-            <p>Yes. Our graphic design services in Delhi cover both. We prepare every file in the right size, resolution and colour mode for print, websites and social media.</p>
+            <p>Yes. Our graphic design services in India cover both. We prepare every file in the right size, resolution and colour mode for print, websites and social media.</p>
           </div>
         </div>
       </div>
@@ -794,7 +794,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <span>TAKE THE NEXT STEP</span>
             </div>
             <h2 class="srv-cta-title">
-              Ready to Hire a Graphic Design Company in Delhi <span class="text-brand">You Can Trust?</span>
+              Ready to Hire a Graphic Design Company in India <span class="text-brand">You Can Trust?</span>
             </h2>
             <p class="srv-cta-lead">
               Tell us about your business and we will suggest the right design approach, timeline and budget, with no obligation. Whether you need a logo, a full brand identity or a year of social media creatives, let BusinessDoctor make your brand look as good as your work deserves. Your competitors are already improving how they look, so the best time to start is today.

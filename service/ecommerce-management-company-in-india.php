@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 $serviceName = 'Ecommerce Management';
 $serviceSlug = 'ecommerce-management';
-$consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
+$consultationUrl = appUrl('contact');
 ?>
 
 <!-- ============================================================
@@ -21,13 +21,13 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
       <div class="srv-col-12 srv-col-lg-6">
         <div class="srv-eyebrow">
           <span class="srv-eyebrow-dot"></span>
-          <span>ECOMMERCE MANAGEMENT COMPANY IN DELHI</span>
+          <span>ECOMMERCE MANAGEMENT COMPANY IN INDIA</span>
         </div>
         <h1 class="srv-hero-title">
-          Ecommerce Management Company in Delhi <span class="text-brand">That Treats Your Store Like Its Own</span>
+          Ecommerce Management Company in India <span class="text-brand">That Treats Your Store Like Its Own</span>
         </h1>
         <p class="srv-hero-desc">
-          Running an online store takes more hours than most owners expect. BusinessDoctor is an ecommerce management company in Delhi that takes over the daily work like your website, listings, ads, orders and marketplace accounts. You focus on your product. We focus on making every sale count. No big promises, just steady work, clear reports and real profit at the end of the month.
+          Running an online store takes more hours than most owners expect. BusinessDoctor is an ecommerce management company in India that takes over the daily work like your website, listings, ads, orders and marketplace accounts. You focus on your product. We focus on making every sale count. No big promises, just steady work, clear reports and real profit at the end of the month.
         </p>
 
         <div class="srv-hero-actions">
@@ -158,7 +158,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           Online stores fail not for having a bad product but because of neglecting the little things. Weak product titles mean they can't be found by customers. Wasteful ads target the wrong products. When you try to purchase there's no stock even though the product says it's available, meaning you lose out on your order. You're getting lots of returns but no one is asking why. All of these factors are affecting your margins.
         </p>
         <p class="srv-card-desc mb-4">
-          As an ecommerce management agency based in Delhi we will identify the issue causing you to lose money. We will look at your sales, ad spend, returns and shipping costs to pinpoint the main issue and sort it out. As an ecommerce management company in Delhi we measure our success by asking one question: have you made more profit this month?
+          As an ecommerce management agency based in Delhi we will identify the issue causing you to lose money. We will look at your sales, ad spend, returns and shipping costs to pinpoint the main issue and sort it out. As an ecommerce management company in India we measure our success by asking one question: have you made more profit this month?
         </p>
         <p class="srv-card-desc mb-4">
           We won't use any complex terms or confusing charts. You will always understand exactly what we have done, why and what has changed.
@@ -229,10 +229,10 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>WHAT WE OFFER</span>
       </div>
       <h2 class="srv-section-title">
-        Ecommerce Management Services <span class="text-brand">in Delhi</span>
+        Ecommerce Management Services <span class="text-brand">in India</span>
       </h2>
       <p class="srv-section-subtitle">
-        As an ecommerce management company in Delhi, we cover everything from your first product upload to your thousand orders. Here is what we handle for you.
+        As an ecommerce management company in India, we cover everything from your first product upload to your thousand orders. Here is what we handle for you.
       </p>
     </div>
 
@@ -333,7 +333,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </div>
         <h3 class="srv-card-title">Ecommerce SEO</h3>
-        <p class="srv-card-desc">Our ecommerce SEO services in Delhi will help you improve your category pages, product pages and blogs so that you gain more customers via Google without paying per click.</p>
+        <p class="srv-card-desc">Our ecommerce SEO services in India will help you improve your category pages, product pages and blogs so that you gain more customers via Google without paying per click.</p>
         <ul class="srv-card-list">
           <li>Category and product page fixes</li>
           <li>Keyword-based blog content</li>
@@ -362,7 +362,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         How We <span class="text-brand">Work</span>
       </h2>
       <p class="srv-section-subtitle">
-        Here is how our ecommerce management company in Delhi takes your store from confused to consistent.
+        Here is how our ecommerce management company in India takes your store from confused to consistent.
       </p>
     </div>
 
@@ -459,7 +459,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>WHY CHOOSE US</span>
       </div>
       <h2 class="srv-section-title">
-        Why Brands Pick BusinessDoctor as Their <span class="text-brand">Ecommerce Growth Agency in Delhi NCR</span>
+        Why Brands Pick BusinessDoctor as Their <span class="text-brand">Ecommerce Growth Agency in India</span>
       </h2>
       <p class="srv-section-subtitle">
         A dedicated team focused on your profit, margins, and steady daily store growth.
@@ -470,7 +470,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
       <div class="srv-benefit-card">
         <div class="srv-benefit-badge">Local Market Knowledge Same-Day Support</div>
         <h3 class="srv-benefit-title">We Are Based in Delhi</h3>
-        <p class="srv-benefit-desc">A proper ecommerce management company in Delhi should know the local market. We know how Indian buyers shop, how the festive rush hits and how local delivery works. You can also visit us and get quick answers.</p>
+        <p class="srv-benefit-desc">A proper ecommerce management company in India should know the local market. We know how Indian buyers shop, how the festive rush hits and how local delivery works. You can also visit us and get quick answers.</p>
       </div>
 
       <div class="srv-benefit-card">
@@ -482,7 +482,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
       <div class="srv-benefit-card">
         <div class="srv-benefit-badge">Full Transparency Real ROI Data</div>
         <h3 class="srv-benefit-title">Honest Numbers</h3>
-        <p class="srv-benefit-desc">Our ecommerce management company in Delhi shows you real figures for sales, returns, ad spend and ROI. We never hide behind vague updates.</p>
+        <p class="srv-benefit-desc">Our ecommerce management company in India shows you real figures for sales, returns, ad spend and ROI. We never hide behind vague updates.</p>
       </div>
 
       <div class="srv-benefit-card">
@@ -494,13 +494,13 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
       <div class="srv-benefit-card">
         <div class="srv-benefit-badge">Dedicated Support Single Point of Contact</div>
         <h3 class="srv-benefit-title">One Account Manager</h3>
-        <p class="srv-benefit-desc">At our ecommerce management company in Delhi, one person learns your business well and picks up your calls. You don’t have to explain the same thing twice.</p>
+        <p class="srv-benefit-desc">At our ecommerce management company in India, one person learns your business well and picks up your calls. You don’t have to explain the same thing twice.</p>
       </div>
 
       <div class="srv-benefit-card">
         <div class="srv-benefit-badge">Scalable Packages Start Small</div>
         <h3 class="srv-benefit-title">Flexible Plans</h3>
-        <p class="srv-benefit-desc">New D2C brand or an old seller, our ecommerce management company in Delhi has a plan you can start small with and grow later when you see results.</p>
+        <p class="srv-benefit-desc">New D2C brand or an old seller, our ecommerce management company in India has a plan you can start small with and grow later when you see results.</p>
       </div>
     </div>
   </div>
@@ -520,7 +520,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         Tools <span class="text-brand">We Use</span>
       </h2>
       <p class="srv-section-subtitle">
-        Good decisions need clean data. That’s why our ecommerce management company in Delhi works with proven tools for every part of your store.
+        Good decisions need clean data. That’s why our ecommerce management company in India works with proven tools for every part of your store.
       </p>
     </div>
 
@@ -580,7 +580,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         Industries <span class="text-brand">We Manage</span>
       </h2>
       <p class="srv-section-subtitle">
-        Our ecommerce management company in Delhi has worked with online stores in these areas:
+        Our ecommerce management company in India has worked with online stores in these areas:
       </p>
     </div>
 
@@ -677,7 +677,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>QUESTIONS &amp; ANSWERS</span>
       </div>
       <h2 class="srv-section-title">
-        Questions People Ask About an <span class="text-brand">Ecommerce Management Company in Delhi</span>
+        Questions People Ask About an <span class="text-brand">Ecommerce Management Company in India</span>
       </h2>
       <p class="srv-section-subtitle">
         Everything you need to know about our ecommerce operations, marketplace management, and pricing.
@@ -692,19 +692,19 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         </button>
         <div id="faq-ans-1" class="srv-faq-panel">
           <div class="srv-faq-content">
-            <p>It runs your online selling work for you. At BusinessDoctor, an ecommerce management company in Delhi, we handle your listings, catalogue, ads, orders, stock, marketplaces and reports. You get your time back to focus on your products.</p>
+            <p>It runs your online selling work for you. At BusinessDoctor, an ecommerce management company in India, we handle your listings, catalogue, ads, orders, stock, marketplaces and reports. You get your time back to focus on your products.</p>
           </div>
         </div>
       </div>
 
       <div class="srv-faq-item">
         <button type="button" class="srv-faq-btn" aria-expanded="false" aria-controls="faq-ans-2">
-          <span class="srv-faq-question">Why should I hire an ecommerce management company in Delhi?</span>
+          <span class="srv-faq-question">Why should I hire an ecommerce management company in India?</span>
           <span class="srv-faq-icon" aria-hidden="true">+</span>
         </button>
         <div id="faq-ans-2" class="srv-faq-panel">
           <div class="srv-faq-content">
-            <p>Because local knowledge saves money. An ecommerce management company in Delhi knows how Indian buyers behave, how marketplace rules work and where deliveries usually go wrong. You can also sit across the table with your team whenever you need.</p>
+            <p>Because local knowledge saves money. An ecommerce management company in India knows how Indian buyers behave, how marketplace rules work and where deliveries usually go wrong. You can also sit across the table with your team whenever you need.</p>
           </div>
         </div>
       </div>
@@ -716,7 +716,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         </button>
         <div id="faq-ans-3" class="srv-faq-panel">
           <div class="srv-faq-content">
-            <p>As a marketplace management company in Delhi, we work with Shopify, WooCommerce, Amazon, Flipkart, Myntra and Meesho. We can manage your own website too.</p>
+            <p>As a marketplace management company in India, we work with Shopify, WooCommerce, Amazon, Flipkart, Myntra and Meesho. We can manage your own website too.</p>
           </div>
         </div>
       </div>
@@ -740,7 +740,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         </button>
         <div id="faq-ans-5" class="srv-faq-panel">
           <div class="srv-faq-content">
-            <p>With our ecommerce management company in Delhi, catalogue and listing fixes often show results within a few weeks. Ads and SEO build stronger and steadier growth over two to three months.</p>
+            <p>With our ecommerce management company in India, catalogue and listing fixes often show results within a few weeks. Ads and SEO build stronger and steadier growth over two to three months.</p>
           </div>
         </div>
       </div>
@@ -752,7 +752,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         </button>
         <div id="faq-ans-6" class="srv-faq-panel">
           <div class="srv-faq-content">
-            <p>Yes. Share your store or marketplace link and our ecommerce management company in Delhi will show you where you can sell more and spend less.</p>
+            <p>Yes. Share your store or marketplace link and our ecommerce management company in India will show you where you can sell more and spend less.</p>
           </div>
         </div>
       </div>
@@ -778,7 +778,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               Want One Team to Handle <span class="text-brand">All of This?</span>
             </h2>
             <p class="srv-cta-lead">
-              Talk to an ecommerce management company in Delhi that does the work, not just the planning. Pick an ecommerce management company in Delhi NCR and you can call us or meet us the same day.
+              Talk to an ecommerce management company in India that does the work, not just the planning. Pick an ecommerce management company in India and you can call us or meet us the same day.
             </p>
             <div class="srv-cta-actions" style="justify-content: flex-start; margin-bottom: 2rem;">
               <a href="<?= e($consultationUrl) ?>" class="btn-srv-primary btn-srv-lg">

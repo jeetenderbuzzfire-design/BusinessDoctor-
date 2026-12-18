@@ -383,7 +383,7 @@ function isActivePage(string ...$pages): string
     }
 
     // Clean routes for services overview or individual service detail
-    if (str_contains($reqUri, '/service') || str_contains($reqUri, 'company-in-delhi') || str_contains($reqUri, '/services') || str_contains($reqUri, '/company')) {
+    if (str_contains($reqUri, '/service') || str_contains($reqUri, 'company-in-india') || str_contains($reqUri, '/services') || str_contains($reqUri, '/company')) {
         if (in_array('services.php', $pages, true) || in_array('service-detail.php', $pages, true) || in_array('services', $pages, true) || in_array('service', $pages, true)) {
             return 'active';
         }
@@ -462,16 +462,18 @@ function getBaseUrl(): string
 
 /**
  * Return clean SEO-friendly URL for main services overview
- * Canonical: https://demo.businesdoctor.com/services
+ * Canonical: https://demo.businesdoctor.com/service/digital-marketing-company-in-india
+ * Page file: service/digital-marketing-company-in-india.php
+ * (old /services, /services.php, /company, /company-in-india, /digital-marketing-company-in-india 301-redirect here)
  */
 function getServicesOverviewUrl(): string
 {
-    return appUrl('services');
+    return appUrl('service/digital-marketing-company-in-india');
 }
 
 /**
  * Return clean SEO-friendly canonical URL for an individual service
- * Pattern: https://demo.businesdoctor.com/{keyword-slug}
+ * Pattern: https://demo.businesdoctor.com/service/{keyword-slug}
  */
 function getServiceUrl(string $slug): string
 {
@@ -483,69 +485,86 @@ function getServiceUrl(string $slug): string
     } elseif (str_starts_with($clean, 'services/')) {
         $clean = substr($clean, 9);
     }
-    if (str_ends_with($clean, '-company-in-delhi')) {
+    if (str_ends_with($clean, '-company-in-india')) {
         $clean = substr($clean, 0, -17);
-    } elseif (str_ends_with($clean, '-services-in-delhi')) {
+    } elseif (str_ends_with($clean, '-services-in-india')) {
         $clean = substr($clean, 0, -18);
-    } elseif (str_ends_with($clean, '-services-in-delhi')) {
+    } elseif (str_ends_with($clean, '-services-in-india')) {
         $clean = substr($clean, 0, -18);
     }
     $clean = trim($clean, '/');
 
     // Canonical slug mappings for the 10 services to targeted local SEO URLs:
     $canonicalMap = [
-        // 1. SEO -> seo-services-in-delhi
-        'seo' => 'seo-services-in-delhi',
-        'seo-services' => 'seo-services-in-delhi',
-        'digital-marketing-seo' => 'seo-services-in-delhi',
-        'digital-marketing' => 'seo-services-in-delhi',
+        // 1. SEO -> seo-services-in-india
+        'seo' => 'seo-services-in-india',
+        'seo-services' => 'seo-services-in-india',
+        'digital-marketing-seo' => 'seo-services-in-india',
+        'digital-marketing' => 'seo-services-in-india',
 
-        // 2. PPC -> ppc-company-in-delhi
-        'ppc' => 'ppc-company-in-delhi',
-        'ppc-paid-ads' => 'ppc-company-in-delhi',
-        'performance-marketing' => 'ppc-company-in-delhi',
+        // 2. PPC -> ppc-company-in-india
+        'ppc' => 'ppc-company-in-india',
+        'ppc-paid-ads' => 'ppc-company-in-india',
+        'performance-marketing' => 'ppc-company-in-india',
 
-        // 3. Web Development -> web-development-company-in-delhi
-        'web-development' => 'web-development-company-in-delhi',
-        'web-software-development' => 'web-development-company-in-delhi',
-        'strategic-consulting' => 'web-development-company-in-delhi',
-        'digital-engineering' => 'web-development-company-in-delhi',
-        'ai-automation-workflows' => 'web-development-company-in-delhi',
-        'cloud-it-consulting' => 'web-development-company-in-delhi',
+        // 3. Web Development -> web-development-company-in-india
+        'web-development' => 'web-development-company-in-india',
+        'web-software-development' => 'web-development-company-in-india',
+        'strategic-consulting' => 'web-development-company-in-india',
+        'digital-engineering' => 'web-development-company-in-india',
+        'ai-automation-workflows' => 'web-development-company-in-india',
+        'cloud-it-consulting' => 'web-development-company-in-india',
 
-        // 4. SMO -> smo-company-in-delhi
-        'smo' => 'smo-company-in-delhi',
-        'smo-services' => 'smo-company-in-delhi',
+        // 4. SMO -> smo-company-in-india
+        'smo' => 'smo-company-in-india',
+        'smo-services' => 'smo-company-in-india',
 
-        // 5. Google Business Profile -> google-business-profile-company-in-delhi
-        'google-business-profile' => 'google-business-profile-company-in-delhi',
-        'google-business-profile-management' => 'google-business-profile-company-in-delhi',
+        // 5. Google Business Profile -> google-business-profile-company-in-india
+        'google-business-profile' => 'google-business-profile-company-in-india',
+        'google-business-profile-management' => 'google-business-profile-company-in-india',
 
-        // 6. Ecommerce Management -> ecommerce-management-company-in-delhi
-        'ecommerce-management' => 'ecommerce-management-company-in-delhi',
-        'ecommerce-marketplaces' => 'ecommerce-management-company-in-delhi',
-        'ecommerce-acceleration' => 'ecommerce-management-company-in-delhi',
+        // 6. Ecommerce Management -> ecommerce-management-company-in-india
+        'ecommerce-management' => 'ecommerce-management-company-in-india',
+        'ecommerce-marketplaces' => 'ecommerce-management-company-in-india',
+        'ecommerce-acceleration' => 'ecommerce-management-company-in-india',
 
-        // 7. Graphic Design -> graphic-design-company-in-delhi
-        'graphic-design' => 'graphic-design-company-in-delhi',
-        'ui-ux-branding' => 'graphic-design-company-in-delhi',
-        'brand-architecture' => 'graphic-design-company-in-delhi',
-        'brand-creative-direction' => 'graphic-design-company-in-delhi',
+        // 7. Graphic Design -> graphic-design-company-in-india
+        'graphic-design' => 'graphic-design-company-in-india',
+        'ui-ux-branding' => 'graphic-design-company-in-india',
+        'brand-architecture' => 'graphic-design-company-in-india',
+        'brand-creative-direction' => 'graphic-design-company-in-india',
 
-        // 8. Social Media Marketing -> social-media-marketing-company-in-delhi
-        'social-media-marketing' => 'social-media-marketing-company-in-delhi',
+        // 8. Social Media Marketing -> social-media-marketing-company-in-india
+        'social-media-marketing' => 'social-media-marketing-company-in-india',
 
-        // 9. Video Editing -> video-editing-company-in-delhi
-        'video-editing' => 'video-editing-company-in-delhi',
-        'creative-video-production' => 'video-editing-company-in-delhi',
-        'creative-production' => 'video-editing-company-in-delhi',
+        // 9. Video Editing -> video-editing-company-in-india
+        'video-editing' => 'video-editing-company-in-india',
+        'creative-video-production' => 'video-editing-company-in-india',
+        'creative-production' => 'video-editing-company-in-india',
 
-        // 10. Product Photography -> product-photography-company-in-delhi
-        'product-photography' => 'product-photography-company-in-delhi',
+        // 10. Product Photography -> product-photography-company-in-india
+        'product-photography' => 'product-photography-company-in-india',
     ];
 
-    $targetSlug = $canonicalMap[$clean] ?? ($clean . '-company-in-delhi');
-    return appUrl($targetSlug);
+    $targetSlug = $canonicalMap[$clean] ?? ($clean . '-company-in-india');
+    return appUrl('service/' . $targetSlug);
+}
+
+/**
+ * Page name of a service = last part of its URL, e.g. "seo" -> "seo-services-in-india".
+ * The page content lives in service/{page-name}.php (same name as the URL).
+ */
+function getServicePageName(string $slug): string
+{
+    return basename((string) parse_url(getServiceUrl($slug), PHP_URL_PATH));
+}
+
+/**
+ * Absolute path of a service page's content file: service/{page-name}.php
+ */
+function getServiceContentFile(string $slug): string
+{
+    return ROOT_PATH . '/service/' . getServicePageName($slug) . '.php';
 }
 
 /**
@@ -1251,9 +1270,9 @@ function getPracticeBySlug(string $slug): ?array
     } elseif (str_starts_with($clean, 'services/')) {
         $clean = substr($clean, 9);
     }
-    if (str_ends_with($clean, '-company-in-delhi')) {
+    if (str_ends_with($clean, '-company-in-india')) {
         $clean = substr($clean, 0, -17);
-    } elseif (str_ends_with($clean, '-services-in-delhi')) {
+    } elseif (str_ends_with($clean, '-services-in-india')) {
         $clean = substr($clean, 0, -18);
     }
     $clean = trim($clean, '/');

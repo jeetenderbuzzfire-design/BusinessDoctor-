@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 $serviceName = 'Social Media Marketing';
 $serviceSlug = 'social-media-marketing';
-$consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
+$consultationUrl = appUrl('contact');
 ?>
 
 <!-- ============================================================
@@ -24,10 +24,10 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <span>Performance-Driven Social Media Marketing</span>
         </div>
         <h1 class="srv-hero-title">
-          Leading Social Media Marketing Company in Delhi <span class="text-brand">for High-ROI Social Media Growth</span>
+          Leading Social Media Marketing Company in India <span class="text-brand">for High-ROI Social Media Growth</span>
         </h1>
         <p class="srv-hero-desc">
-          BusinessDoctor is a results-focused social media marketing company in Delhi that turns social media into a measurable revenue channel. Our team combines data-led strategy, scroll-stopping creative and precision paid campaigns to bring you qualified leads, not vanity likes.
+          BusinessDoctor is a results-focused social media marketing company in India that turns social media into a measurable revenue channel. Our team combines data-led strategy, scroll-stopping creative and precision paid campaigns to bring you qualified leads, not vanity likes.
         </p>
 
         <div class="srv-hero-actions">
@@ -94,7 +94,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span class="srv-takeaways-pill">Core Execution Highlights</span>
       </div>
       <p style="color: var(--color-text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">
-        Here is why growing brands choose the best social media marketing company in Delhi for their social media growth:
+        Here is why growing brands choose the best social media marketing company in India for their social media growth:
       </p>
       <div class="srv-takeaways-grid">
         <div class="srv-takeaway-card">
@@ -157,10 +157,10 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           Transforming Social Media Spend into <span class="text-brand">Predictable Revenue</span>
         </h2>
         <p class="srv-section-subtitle mb-4">
-          Most agencies report likes, followers and impressions. These numbers look good but rarely pay the bills. As a social media marketing company in Delhi built around performance, BusinessDoctor treats every post, reel and ad as part of a revenue system with clear targets for leads, sales and customer lifetime value.
+          Most agencies report likes, followers and impressions. These numbers look good but rarely pay the bills. As a social media marketing company in India built around performance, BusinessDoctor treats every post, reel and ad as part of a revenue system with clear targets for leads, sales and customer lifetime value.
         </p>
         <p class="srv-card-desc mb-4">
-          Whether you serve customers in Connaught Place, Nehru Place or across India, our social media marketing agency in Delhi aligns content, paid media and community management into one funnel. Your audience moves from first scroll to booked call without friction.
+          Whether you serve customers in Connaught Place, Nehru Place or across India, our social media marketing agency in India aligns content, paid media and community management into one funnel. Your audience moves from first scroll to booked call without friction.
         </p>
 
         <div class="srv-feature-list mb-4">
@@ -195,7 +195,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         </div>
 
         <p class="srv-card-desc mb-4">
-          Choosing the right social media marketing company in Delhi means finding a team that is accountable for revenue. Our strategists, designers and ad specialists work as one unit with a single plan and a single report.
+          Choosing the right social media marketing company in India means finding a team that is accountable for revenue. Our strategists, designers and ad specialists work as one unit with a single plan and a single report.
         </p>
 
         <div class="pt-2">
@@ -263,10 +263,10 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>WHAT WE OFFER</span>
       </div>
       <h2 class="srv-section-title">
-        Social Media Marketing Services in Delhi <span class="text-brand">Built to Scale Your Brand</span>
+        Social Media Marketing Services in India <span class="text-brand">Built to Scale Your Brand</span>
       </h2>
       <p class="srv-section-subtitle">
-        Every service from our social media marketing company in Delhi is led by senior specialists and tied to clear targets for leads and revenue.
+        Every service from our social media marketing company in India is led by senior specialists and tied to clear targets for leads and revenue.
       </p>
     </div>
 
@@ -299,7 +299,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
         </div>
         <h3 class="srv-card-title">2. Content Creation &amp; Reels Production</h3>
-        <p class="srv-card-desc">As an Instagram marketing agency in Delhi, we produce posts, carousels and Reels in your brand voice.</p>
+        <p class="srv-card-desc">As an Instagram marketing agency in India, we produce posts, carousels and Reels in your brand voice.</p>
         <ul class="srv-card-list">
           <li>Reels and Short Video</li>
           <li>Carousel Design</li>
@@ -321,7 +321,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
         </div>
         <h3 class="srv-card-title">3. Paid Social Advertising</h3>
-        <p class="srv-card-desc">Our Facebook ads agency in Delhi plans and optimizes campaigns on Meta, LinkedIn and YouTube for paid social media marketing in Delhi NCR.</p>
+        <p class="srv-card-desc">Our Facebook ads agency in India plans and optimizes campaigns on Meta, LinkedIn and YouTube for paid social media marketing in India.</p>
         <ul class="srv-card-list">
           <li>Meta Ads</li>
           <li>LinkedIn Lead Generation</li>
@@ -365,7 +365,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
         </div>
         <h3 class="srv-card-title">5. Community Management &amp; Reputation</h3>
-        <p class="srv-card-desc">As a social media management company in Delhi, we reply to comments and messages and monitor brand mentions.</p>
+        <p class="srv-card-desc">As a social media management company in India, we reply to comments and messages and monitor brand mentions.</p>
         <ul class="srv-card-list">
           <li>Comment and DM Replies</li>
           <li>Social Listening</li>
@@ -417,7 +417,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>DELIVERY FRAMEWORK</span>
       </div>
       <h2 class="srv-section-title">
-        The 6-Phase Framework Our Social Media <span class="text-brand">Marketing Company in Delhi Follows</span>
+        The 6-Phase Framework Our Social Media <span class="text-brand">Marketing Company in India Follows</span>
       </h2>
       <p class="srv-section-subtitle">
         Clear milestones and full visibility at every stage.
@@ -517,10 +517,10 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>WHY PARTNER WITH US</span>
       </div>
       <h2 class="srv-section-title">
-        Why Leading Brands Choose BusinessDoctor as Their <span class="text-brand">Social Media Marketing Company in Delhi</span>
+        Why Leading Brands Choose BusinessDoctor as Their <span class="text-brand">Social Media Marketing Company in India</span>
       </h2>
       <p class="srv-section-subtitle">
-        Every brand has different goals, and a good social media marketing company in Delhi proves its value with numbers. Here is what sets our social media marketing company in Delhi apart from typical agencies.
+        Every brand has different goals, and a good social media marketing company in India proves its value with numbers. Here is what sets our social media marketing company in India apart from typical agencies.
       </p>
     </div>
 
@@ -713,7 +713,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>QUESTIONS &amp; ANSWERS</span>
       </div>
       <h2 class="srv-section-title">
-        Common Questions About <span class="text-brand">Social Media Marketing in Delhi</span>
+        Common Questions About <span class="text-brand">Social Media Marketing in India</span>
       </h2>
       <p class="srv-section-subtitle">
         Everything you need to know about our social media management, paid campaigns, and reporting.
@@ -723,7 +723,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
     <div class="srv-faq-container">
       <div class="srv-faq-item">
         <button type="button" class="srv-faq-btn" aria-expanded="false" aria-controls="faq-ans-1">
-          <span class="srv-faq-question">How quickly can a social media marketing company in Delhi deliver results?</span>
+          <span class="srv-faq-question">How quickly can a social media marketing company in India deliver results?</span>
           <span class="srv-faq-icon" aria-hidden="true">+</span>
         </button>
         <div id="faq-ans-1" class="srv-faq-panel">
@@ -771,7 +771,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
 
       <div class="srv-faq-item">
         <button type="button" class="srv-faq-btn" aria-expanded="false" aria-controls="faq-ans-5">
-          <span class="srv-faq-question">What budget do I need to start with a social media marketing company in Delhi?</span>
+          <span class="srv-faq-question">What budget do I need to start with a social media marketing company in India?</span>
           <span class="srv-faq-icon" aria-hidden="true">+</span>
         </button>
         <div id="faq-ans-5" class="srv-faq-panel">
@@ -811,10 +811,10 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <span>TAKE THE NEXT STEP</span>
             </div>
             <h2 class="srv-cta-title">
-              Ready to Grow with the <span class="text-brand">Best Social Media Marketing Company in Delhi?</span>
+              Ready to Grow with the <span class="text-brand">Best Social Media Marketing Company in India?</span>
             </h2>
             <p class="srv-cta-lead">
-              Share your goals and our team will send a free social media audit within 24 hours. As a trusted social media marketing company in Delhi, we keep every promise simple: clear targets, honest reporting and campaigns that grow your business month after month.
+              Share your goals and our team will send a free social media audit within 24 hours. As a trusted social media marketing company in India, we keep every promise simple: clear targets, honest reporting and campaigns that grow your business month after month.
             </p>
             <div class="srv-cta-actions" style="justify-content: flex-start; margin-bottom: 2rem;">
               <a href="<?= e($consultationUrl) ?>" class="btn-srv-primary btn-srv-lg">

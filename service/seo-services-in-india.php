@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 $serviceName = 'SEO — Search Engine Optimization';
 $serviceSlug = 'seo';
-$consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
+$consultationUrl = appUrl('contact');
 ?>
 
 <!-- ============================================================
@@ -21,13 +21,13 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
       <div class="srv-col-12 srv-col-lg-6">
         <div class="srv-eyebrow">
           <span class="srv-eyebrow-dot"></span>
-          <span>SEO COMPANY IN DELHI</span>
+          <span>SEO COMPANY IN INDIA</span>
         </div>
         <h1 class="srv-hero-title">
-          SEO Company in Delhi <span class="text-brand">- Smarter Strategies, Stronger Results</span>
+          SEO Company in India <span class="text-brand">- Smarter Strategies, Stronger Results</span>
         </h1>
         <p class="srv-hero-desc">
-          Boost your online presence and improve the search visibility of your business with a reliable SEO company in Delhi. At Business Doctor, we deliver skilled seo services in Delhi that help your business achieve consistent growth and attract suitable traffic. We build our seo strategy according to your business goals and the specific audience you want to target, and generate organic traffic. At Business Doctor, we offer a complete Seo solution for your business, including technical seo, on page seo, off page seo, local seo service, keyword strategy, and quality link building that help your business grow and build a strong online presence.
+          Boost your online presence and improve the search visibility of your business with a reliable SEO company in India. At Business Doctor, we deliver skilled seo services in India that help your business achieve consistent growth and attract suitable traffic. We build our seo strategy according to your business goals and the specific audience you want to target, and generate organic traffic. At Business Doctor, we offer a complete Seo solution for your business, including technical seo, on page seo, off page seo, local seo service, keyword strategy, and quality link building that help your business grow and build a strong online presence.
         </p>
 
         <div class="srv-hero-actions">
@@ -209,10 +209,10 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           Convert your Search Visibility <span class="text-brand">into Real Revenue</span>
         </h2>
         <p class="srv-section-subtitle mb-4">
-          Many companies will invest in an SEO company in Delhi however often the results are reports based around impressions and traffic only, with little real enquiry. With our focus on helping your business grow, we’ll identify your revenue goals and create a strategy that targets the right keywords, landing pages and authority signals.
+          Many companies will invest in an SEO company in India however often the results are reports based around impressions and traffic only, with little real enquiry. With our focus on helping your business grow, we’ll identify your revenue goals and create a strategy that targets the right keywords, landing pages and authority signals.
         </p>
         <p class="srv-card-desc mb-4">
-          The Digital landscape is very competitive in Delhi, with many businesses competing for positions across hundreds of search terms. In order to rank well in search engines you need
+          The Digital landscape is very competitive in India, with many businesses competing for positions across hundreds of search terms. In order to rank well in search engines you need
         </p>
 
         <div class="srv-feature-list mb-4">
@@ -313,10 +313,10 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>COMPREHENSIVE CAPABILITIES</span>
       </div>
       <h2 class="srv-section-title">
-        Specialized SEO Services in Delhi <span class="text-brand">Built to Grow Your Business</span>
+        Specialized SEO Services in India <span class="text-brand">Built to Grow Your Business</span>
       </h2>
       <p class="srv-section-subtitle">
-        Every SEO solution is designed by a professional SEO company in Delhi helps to improve your website search visibility, attract qualified traffic, and drive measurable business growth.
+        Every SEO solution is designed by a professional SEO company in India helps to improve your website search visibility, attract qualified traffic, and drive measurable business growth.
       </p>
     </div>
 
@@ -356,7 +356,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <strong class="text-white">A faster, crawlable site that ranks more pages.</strong>
         </div>
         <div class="pt-3">
-          <a href="<?= appUrl('contact?service=' . urlencode($serviceName) . '&capability=' . urlencode('Technical SEO & Site Audit')) ?>"
+          <a href="<?= appUrl('contact') ?>"
             class="srv-link-action">
             <span>Inquire About This Service</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -376,7 +376,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <circle cx="12" cy="12" r="2" />
             </svg></div>
         </div>
-        <h3 class="srv-card-title">Local SEO Services in Delhi</h3>
+        <h3 class="srv-card-title">Local SEO Services in India</h3>
         <p class="srv-card-desc">Your next customer could be just down the road, searching on their phone. We optimise your Google Business Profile, use local keywords, and manage your business listings.</p>
         <div class="srv-feature-list mb-3">
           <div class="srv-feature-item">
@@ -403,7 +403,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <strong class="text-white">More calls, walk-ins, and direction requests.</strong>
         </div>
         <div class="pt-3">
-          <a href="<?= appUrl('contact?service=' . urlencode($serviceName) . '&capability=' . urlencode('Local SEO Services in Delhi')) ?>"
+          <a href="<?= appUrl('contact') ?>"
             class="srv-link-action">
             <span>Inquire About This Service</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -450,7 +450,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <strong class="text-white">Improve website visibility in search engine</strong>
         </div>
         <div class="pt-3">
-          <a href="<?= appUrl('contact?service=' . urlencode($serviceName) . '&capability=' . urlencode('On-Page SEO Services')) ?>"
+          <a href="<?= appUrl('contact') ?>"
             class="srv-link-action">
             <span>Inquire About This Service</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -495,7 +495,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <strong class="text-white">Revenue growth without adding ad spend.</strong>
         </div>
         <div class="pt-3">
-          <a href="<?= appUrl('contact?service=' . urlencode($serviceName) . '&capability=' . urlencode('E-commerce & Enterprise SEO')) ?>"
+          <a href="<?= appUrl('contact') ?>"
             class="srv-link-action">
             <span>Inquire About This Service</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -541,7 +541,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <strong class="text-white">Building high domain authority of website</strong>
         </div>
         <div class="pt-3">
-          <a href="<?= appUrl('contact?service=' . urlencode($serviceName) . '&capability=' . urlencode('Off-Page SEO Services')) ?>"
+          <a href="<?= appUrl('contact') ?>"
             class="srv-link-action">
             <span>Inquire About This Service</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -588,7 +588,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <strong class="text-white">Relevant content for users</strong>
         </div>
         <div class="pt-3">
-          <a href="<?= appUrl('contact?service=' . urlencode($serviceName) . '&capability=' . urlencode('SEO Content Optimisation')) ?>"
+          <a href="<?= appUrl('contact') ?>"
             class="srv-link-action">
             <span>Inquire About This Service</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -613,7 +613,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>STRUCTURED EXECUTION TIMELINE</span>
       </div>
       <h2 class="srv-section-title">
-        How Our SEO Company in Delhi <span class="text-brand">Delivers Results in 6 Phases</span>
+        How Our SEO Company in India <span class="text-brand">Delivers Results in 6 Phases</span>
       </h2>
       <p class="srv-section-subtitle">
         A clear process so you always know what happens next.
@@ -633,7 +633,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
       <div class="srv-process-card" data-step="01">
         <div class="srv-phase-badge">PHASE 01 &bull; TIMELINE: WEEK 1–2</div>
         <h3 class="srv-process-title">01. Audit &amp; Discovery</h3>
-        <p class="srv-card-desc mb-3">As a seo company in delhi, We build our strategy by auditing your website current SEO performance, technical health, existing rankings, and your business competitor gaps. This helps us to identify improvement areas and opportunities for your business growth.</p>
+        <p class="srv-card-desc mb-3">As a seo company in india, We build our strategy by auditing your website current SEO performance, technical health, existing rankings, and your business competitor gaps. This helps us to identify improvement areas and opportunities for your business growth.</p>
         <div class="srv-process-deliverable">
           <span class="srv-deliverable-lbl">DELIVERABLES:</span>
           <ul class="srv-bullet-list">
@@ -722,10 +722,10 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>COMPETITIVE ADVANTAGE</span>
       </div>
       <h2 class="srv-section-title">
-        Why Businesses Choose BusinessDoctor <span class="text-brand">As Their SEO Company In Delhi</span>
+        Why Businesses Choose BusinessDoctor <span class="text-brand">As Their SEO Company In India</span>
       </h2>
       <p class="srv-section-subtitle">
-        Choosing an SEO company in delhi can sometimes be confusing but at Business Doctor, we provide services that focus on delivering results based around your business.
+        Choosing an SEO company in india can sometimes be confusing but at Business Doctor, we provide services that focus on delivering results based around your business.
       </p>
     </div>
 
@@ -781,7 +781,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
             <line x1="6" y1="20" x2="6" y2="14" />
           </svg></div>
         <h3 class="srv-card-title">05. Local Expertise</h3>
-        <p class="srv-card-desc">Being a professional seo company in delhi,With our knowledge of the competitive market in Delhi we can identify opportunities to improve your search presence within the area.</p>
+        <p class="srv-card-desc">Being a professional seo company in india,With our knowledge of the competitive market in India we can identify opportunities to improve your search presence within the area.</p>
         <div class="srv-metric-highlight mt-2">
           <span class="text-brand font-mono font-bold">Focus On Delhi NCR</span>
         </div>
@@ -791,7 +791,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
             <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
           </svg></div>
         <h3 class="srv-card-title">06. Flexible &amp; Affordable</h3>
-        <p class="srv-card-desc">As an seo company in delhi,We will create affordable SEO packages to fit around your business needs with no long term commitments.</p>
+        <p class="srv-card-desc">As an seo company in india,We will create affordable SEO packages to fit around your business needs with no long term commitments.</p>
         <div class="srv-metric-highlight mt-2">
           <span class="text-brand font-mono font-bold">No Long Term Commitments</span>
         </div>
@@ -814,7 +814,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         Tools We Use to <span class="text-brand">Win Rankings</span>
       </h2>
       <p class="srv-section-subtitle">
-        As a leading seo company in Delhi,We use advanced SEO tools to analyse websites, track performance, identify opportunities and build strategies backed by accurate data.
+        As a leading seo company in India,We use advanced SEO tools to analyse websites, track performance, identify opportunities and build strategies backed by accurate data.
       </p>
     </div>
 
@@ -1004,7 +1004,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
             <span class="srv-industry-tag">EDUCATION &amp; COACHING</span>
           </div>
           <h3 class="srv-card-title">Admission-Focused Search Visibility</h3>
-          <p class="srv-card-desc">Dominate course, coaching and college searches in Delhi with intent-mapped content that fills seats during admission season.</p>
+          <p class="srv-card-desc">Dominate course, coaching and college searches in India with intent-mapped content that fills seats during admission season.</p>
           <div class="srv-industry-outcome">
             <span class="srv-deliverable-lbl">PRIMARY BUSINESS OUTCOME:</span>
             <strong class="text-brand">2.8x Increase in Admission Enquiries</strong>
@@ -1059,7 +1059,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>FREQUENTLY ASKED QUESTIONS</span>
       </div>
       <h2 class="srv-section-title">
-        Frequently Asked Questions <span class="text-brand">About SEO in Delhi</span>
+        Frequently Asked Questions <span class="text-brand">About SEO in India</span>
       </h2>
       <p class="srv-section-subtitle">
         Everything you need to know about our scope, timeline, engineering standards, communication, and ongoing support.
@@ -1081,12 +1081,12 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
 
       <div class="srv-faq-item">
         <button type="button" class="srv-faq-btn" aria-expanded="false" aria-controls="faq-ans-1">
-          <span class="srv-faq-question">2. How much does an SEO company in Delhi cost?</span>
+          <span class="srv-faq-question">2. How much does an SEO company in India cost?</span>
           <span class="srv-faq-icon" aria-hidden="true">+</span>
         </button>
         <div id="faq-ans-1" class="srv-faq-panel">
           <div class="srv-faq-content">
-            <p>The price will depend on your goals, competition and how many pages your website has. As a transparent SEO company in Delhi we provide bespoke packages to help grow your business organically.</p>
+            <p>The price will depend on your goals, competition and how many pages your website has. As a transparent SEO company in India we provide bespoke packages to help grow your business organically.</p>
           </div>
         </div>
       </div>
@@ -1098,7 +1098,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         </button>
         <div id="faq-ans-2" class="srv-faq-panel">
           <div class="srv-faq-content">
-            <p>No SEO company in Delhi can guarantee rankings as Google Algorithm updates directly affect your website rankings. We can guarantee to provide you with a clear strategy, transparent reports and measurable progress.</p>
+            <p>No SEO company in India can guarantee rankings as Google Algorithm updates directly affect your website rankings. We can guarantee to provide you with a clear strategy, transparent reports and measurable progress.</p>
           </div>
         </div>
       </div>
@@ -1110,7 +1110,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         </button>
         <div id="faq-ans-3" class="srv-faq-panel">
           <div class="srv-faq-content">
-            <p>Yes! As a full service SEO company in Delhi, we optimise your Google Business Profile, Local SEO and location pages to help boost your visibility in Delhi, Gurugram, Noida and surrounding areas.</p>
+            <p>Yes! As a full service SEO company in India, we optimise your Google Business Profile, Local SEO and location pages to help boost your visibility in Delhi, Gurugram, Noida and surrounding areas.</p>
           </div>
         </div>
       </div>
@@ -1122,7 +1122,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         </button>
         <div id="faq-ans-4" class="srv-faq-panel">
           <div class="srv-faq-content">
-            <p>SEO provides you with long term organic traffic whereas Google Ads will provide you with instant rankings (but you will be paying for them). Often our SEO company in Delhi will include both to provide you with instant leads and long term growth.</p>
+            <p>SEO provides you with long term organic traffic whereas Google Ads will provide you with instant rankings (but you will be paying for them). Often our SEO company in India will include both to provide you with instant leads and long term growth.</p>
           </div>
         </div>
       </div>

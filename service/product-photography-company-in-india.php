@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 $serviceName = 'Product Photography';
 $serviceSlug = 'product-photography';
-$consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
+$consultationUrl = appUrl('contact');
 ?>
 
 <!-- ============================================================
@@ -21,13 +21,13 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
       <div class="srv-col-12 srv-col-lg-6">
         <div class="srv-eyebrow">
           <span class="srv-eyebrow-dot"></span>
-          <span>PRODUCT PHOTOGRAPHY COMPANY IN DELHI</span>
+          <span>PRODUCT PHOTOGRAPHY COMPANY IN INDIA</span>
         </div>
         <h1 class="srv-hero-title">
-          Product Photography Company in Delhi That Turns <span class="text-brand">Browsers Into Buyers</span>
+          Product Photography Company in India That Turns <span class="text-brand">Browsers Into Buyers</span>
         </h1>
         <p class="srv-hero-desc">
-          Product photography is not just about clicking pictures of your product, it is more about having the right angle, right lighting, right background and more, which makes your product more premium. Business Doctor is a product photography company in Delhi that provides product photography services. Our professional team manages everything from the background to the camera angle that makes your product more realistic.
+          Product photography is not just about clicking pictures of your product, it is more about having the right angle, right lighting, right background and more, which makes your product more premium. Business Doctor is a product photography company in India that provides product photography services. Our professional team manages everything from the background to the camera angle that makes your product more realistic.
         </p>
 
         <div class="srv-hero-actions">
@@ -255,10 +255,10 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>COMPREHENSIVE SCOPE</span>
       </div>
       <h2 class="srv-section-title">
-        Product Photography Company in Delhi That <span class="text-brand">Helps Your Products Sell</span>
+        Product Photography Company in India That <span class="text-brand">Helps Your Products Sell</span>
       </h2>
       <p class="srv-section-subtitle">
-        As a professional product photography company in delhi. we focus on providing high quality, creative and attractive product photography. Our services include clean studio shots, lifestyle photography, macro detailing, market place rady and more, which help your brand build trust.
+        As a professional product photography company in india. we focus on providing high quality, creative and attractive product photography. Our services include clean studio shots, lifestyle photography, macro detailing, market place rady and more, which help your brand build trust.
       </p>
     </div>
 
@@ -343,7 +343,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>COMPETITIVE ADVANTAGE</span>
       </div>
       <h2 class="srv-section-title">
-        Why Brands Choose Us for <span class="text-brand">Product Photography in Delhi NCR</span>
+        Why Brands Choose Us for <span class="text-brand">Product Photography in India</span>
       </h2>
       <p class="srv-section-subtitle">
         Six reasons brands trust us with their product images
@@ -460,7 +460,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>PRACTICAL APPLICATIONS</span>
       </div>
       <h2 class="srv-section-title">
-        Industries Served by the Best Product Photography <span class="text-brand">Company in Delhi NCR</span>
+        Industries Served by the Best Product Photography <span class="text-brand">Company in India</span>
       </h2>
       <p class="srv-section-subtitle">
         Tailored commercial photography solutions across key retail and manufacturing sectors.

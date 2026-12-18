@@ -111,8 +111,19 @@ try {
     $organization = 'Website Lead';
     $serviceInterest = !empty($_POST['service_interest']) ? trim((string)$_POST['service_interest']) : 'Free Consultation';
     $sourceType = trim((string)($_POST['source'] ?? ''));
-    $leadSource = ($sourceType === 'blog_detail_sidebar') ? 'Blog Detail Sidebar' : 'Website Popup';
+    $leadSourceLabels = [
+        'blog_detail_sidebar' => 'Blog Detail Sidebar',
+        'case_study_detail_sidebar' => 'Case Study Sidebar',
+        'service_detail_sidebar' => 'Service Page Sidebar',
+        'service_hero_form' => 'Service Page Hero Form',
+    ];
+    $leadSource = $leadSourceLabels[$sourceType] ?? 'Website Popup';
     $message = "Lead captured via " . $leadSource . "\nPage: " . $sourceUrl . "\nSubmitted: " . date('Y-m-d H:i:s');
+    // Optional free-text requirements from forms that collect them (e.g. service page hero form).
+    $userMessage = trim((string) ($_POST['message'] ?? ''));
+    if ($userMessage !== '') {
+        $message .= "\n\nProject Requirements:\n" . mb_substr($userMessage, 0, 3000);
+    }
 
     if ($hasExtendedCols) {
         $stmt = $pdo->prepare("

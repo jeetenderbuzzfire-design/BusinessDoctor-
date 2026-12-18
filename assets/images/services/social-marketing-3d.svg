@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="280" viewBox="0 0 420 280" fill="none">
+  <defs>
+    <linearGradient id="bg-soc" x1="0" y1="0" x2="420" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EAF7FC"/>
+      <stop offset=".55" stop-color="#F7FAFE"/>
+      <stop offset="1" stop-color="#F1EEFF"/>
+    </linearGradient>
+    <linearGradient id="soc-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2596BE"/>
+      <stop offset="1" stop-color="#8B7CF6"/>
+    </linearGradient>
+    <linearGradient id="soc-cone" x1="78" y1="116" x2="165" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D7EFF8"/>
+    </linearGradient>
+    <filter id="soc-sh" x="45" y="24" width="330" height="236" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="16" stdDeviation="13" flood-color="#172B3A" flood-opacity=".16"/>
+    </filter>
+    <filter id="soc-sm" x="20" y="18" width="380" height="245" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#176B91" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <rect width="420" height="280" fill="url(#bg-soc)"/>
+  <ellipse cx="215" cy="144" rx="150" ry="96" fill="#8B7CF6" fill-opacity=".1"/>
+  <!-- Tilted frosted social feed slab -->
+  <g filter="url(#soc-sh)" transform="rotate(-5 215 142)">
+    <rect x="116" y="42" width="198" height="196" rx="22" fill="#DCECF5"/>
+    <rect x="110" y="34" width="198" height="196" rx="22" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2"/>
+    <!-- Post header -->
+    <circle cx="138" cy="62" r="12" fill="url(#soc-grad)"/>
+    <rect x="158" y="55" width="76" height="6" rx="3" fill="#172B3A"/>
+    <rect x="158" y="65" width="48" height="4.5" rx="2.25" fill="#9FB6C7"/>
+    <!-- Post media stage -->
+    <rect x="128" y="84" width="162" height="92" rx="14" fill="url(#bg-soc)"/>
+    <circle cx="209" cy="130" r="28" fill="url(#soc-grad)" fill-opacity=".85"/>
+    <path d="M202 120l20 10-20 10v-20Z" fill="#FFFFFF"/>
+    <!-- Engagement bar -->
+    <rect x="128" y="188" width="42" height="22" rx="11" fill="#F1EEFF"/>
+    <circle cx="141" cy="199" r="5" fill="#8B7CF6"/>
+    <rect x="178" y="188" width="50" height="22" rx="11" fill="#EAF7FC"/>
+    <rect x="190" y="196" width="26" height="6" rx="3" fill="#2596BE"/>
+    <rect x="236" y="188" width="54" height="22" rx="11" fill="#F4F8FB"/>
+  </g>
+  <!-- 3D Megaphone left -->
+  <g filter="url(#soc-sm)" transform="rotate(-14 94 148)">
+    <path d="M56 144l62-28v62l-62-22a8 8 0 0 1 0-12Z" fill="url(#soc-cone)"/>
+    <ellipse cx="118" cy="147" rx="10" ry="31" fill="url(#soc-grad)"/>
+    <rect x="74" y="160" width="14" height="32" rx="7" fill="#176B91"/>
+    <path d="M134 134c7 6 7 20 0 26M145 126c11 10 11 32 0 42" stroke="#8B7CF6" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+  <!-- Floating 3D Heart Badge top-right -->
+  <g filter="url(#soc-sm)">
+    <circle cx="332" cy="84" r="30" fill="#FFFFFF"/>
+    <circle cx="332" cy="84" r="24" fill="url(#soc-grad)"/>
+    <path d="M332 95s-11-7.2-11-14.2a6.2 6.2 0 0 1 11-3.8 6.2 6.2 0 0 1 11 3.8c0 7-11 14.2-11 14.2Z" fill="#FFFFFF"/>
+  </g>
+  <!-- Floating 3D Growth Pill bottom-right -->
+  <g filter="url(#soc-sm)">
+    <rect x="284" y="184" width="96" height="46" rx="14" fill="#FFFFFF" fill-opacity=".94" stroke="#E2DCF9" stroke-width="1.5"/>
+    <path d="M298 214l14-12 10 6 16-14" stroke="#2596BE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="358" cy="207" r="10" fill="#8B7CF6"/>
+    <path d="M354 207l3 3 5-6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

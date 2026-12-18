@@ -1,6 +1,6 @@
 # Product Photography
 
-* Original page: https://demo.businesdoctor.com/product-photography-company-in-delhi
+* Original page: https://demo.businesdoctor.com/service/product-photography-company-in-india
 * Page type: Frequently asked questions
 
 ## Summary
@@ -9,13 +9,13 @@ High-resolution studio photography, pure white background e-commerce packs, 360-
 
 ## Content
 
-PRODUCT PHOTOGRAPHY COMPANY IN DELHI
+PRODUCT PHOTOGRAPHY COMPANY IN INDIA
 
-# Product Photography Company in Delhi That Turns Browsers Into Buyers
+# Product Photography Company in India That Turns Browsers Into Buyers
 
-Product photography is not just about clicking pictures of your product, it is more about having the right angle, right lighting, right background and more, which makes your product more premium. Business Doctor is a product photography company in Delhi that provides product photography services. Our professional team manages everything from the background to the camera angle that makes your product more realistic.
+Product photography is not just about clicking pictures of your product, it is more about having the right angle, right lighting, right background and more, which makes your product more premium. Business Doctor is a product photography company in India that provides product photography services. Our professional team manages everything from the background to the camera angle that makes your product more realistic.
 
-[Schedule Diagnostic Call](https://demo.businesdoctor.com/contact?service=Product+Photography) [Explore Scope](https://demo.businesdoctor.com/product-photography-company-in-delhi#services-list)
+[Schedule Diagnostic Call](https://demo.businesdoctor.com/contact) [Explore Scope](https://demo.businesdoctor.com/service/product-photography-company-in-india#services-list)
 
 VISUAL CONVERSION STANDARDS
 
@@ -33,7 +33,7 @@ A well-equipped studio setup is required for professional photography. We use a 
 
 **Macro Detailing:** Taking close-up shots - highlighting small details, finish, texture and product quality
 
-[Schedule Diagnostic Call](https://demo.businesdoctor.com/contact?service=Product+Photography)
+[Schedule Diagnostic Call](https://demo.businesdoctor.com/contact)
 
 STUDIO CALIBRATION TELEMETRY SYSTEM STATUS: OPTIMAL
 
@@ -101,9 +101,9 @@ Waiting weeks for your product photos delays inventory launches and wastes preci
 
 COMPREHENSIVE SCOPE
 
-## Product Photography Company in Delhi That Helps Your Products Sell
+## Product Photography Company in India That Helps Your Products Sell
 
-As a professional product photography company in delhi. we focus on providing high quality, creative and attractive product photography. Our services include clean studio shots, lifestyle photography, macro detailing, market place rady and more, which help your brand build trust.
+As a professional product photography company in india. we focus on providing high quality, creative and attractive product photography. Our services include clean studio shots, lifestyle photography, macro detailing, market place rady and more, which help your brand build trust.
 
 ### White Background Product Photography
 
@@ -155,7 +155,7 @@ Delivery of web-optimized WebP, high-res JPEG, transparent PNG and print-ready T
 
 COMPETITIVE ADVANTAGE
 
-## Why Brands Choose Us for Product Photography in Delhi NCR
+## Why Brands Choose Us for Product Photography in India
 
 Six reasons brands trust us with their product images
 
@@ -219,7 +219,7 @@ We use professional cameras and lighting and editing that make your product look
 
 PRACTICAL APPLICATIONS
 
-## Industries Served by the Best Product Photography Company in Delhi NCR
+## Industries Served by the Best Product Photography Company in India
 
 Tailored commercial photography solutions across key retail and manufacturing sectors.
 
@@ -299,7 +299,7 @@ TAKE THE NEXT STEP
 
 Book a studio consultation. Send us your sample details and shot list requirements, and our photography leads will deliver a customized shoot plan and proposal.
 
-[Schedule Diagnostic Call](https://demo.businesdoctor.com/contact?service=Product+Photography) [Request Digital Audit](https://demo.businesdoctor.com/audit)
+[Schedule Diagnostic Call](https://demo.businesdoctor.com/contact) [Request Digital Audit](https://demo.businesdoctor.com/audit)
 
 +91 99994 48988
 
@@ -325,4 +325,4 @@ Send Consultation Request
 
 ## Canonical URL
 
-https://demo.businesdoctor.com/product-photography-company-in-delhi
+https://demo.businesdoctor.com/service/product-photography-company-in-india

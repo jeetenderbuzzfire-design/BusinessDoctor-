@@ -30,7 +30,7 @@ function getSupportedSchemaPages(): array
         ],
         'services' => [
             'name' => 'IT Services Portfolio',
-            'url' => '/services',
+            'url' => '/service/digital-marketing-company-in-india',
             'recommended_types' => ['ProfessionalService', 'BreadcrumbList', 'Organization'],
             'is_dynamic' => false
         ],
@@ -81,10 +81,10 @@ function detectCurrentPageKey(): string
     // Check clean route paths first
     $reqPath = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
     if ($reqPath !== null) {
-        if ($reqPath === '/services' || $reqPath === '/services/' || $reqPath === '/company' || $reqPath === '/company/' || $reqPath === '/company-in-delhi' || $reqPath === '/company-in-delhi/' || $reqPath === '/digital-marketing-company-in-delhi' || $reqPath === '/digital-marketing-company-in-delhi/') {
+        if ($reqPath === '/services' || $reqPath === '/services/' || $reqPath === '/company' || $reqPath === '/company/' || $reqPath === '/company-in-india' || $reqPath === '/company-in-india/' || $reqPath === '/service/digital-marketing-company-in-india' || $reqPath === '/service/digital-marketing-company-in-india/') {
             return 'services';
         }
-        if (preg_match('#^/service/([a-zA-Z0-9_-]+)#', $reqPath) || preg_match('#^/company/([a-zA-Z0-9_-]+)#', $reqPath) || preg_match('#^/([a-zA-Z0-9_-]+)-company-in-delhi#', $reqPath) || preg_match('#^/services/([a-zA-Z0-9_-]+)#', $reqPath)) {
+        if (preg_match('#^/service/([a-zA-Z0-9_-]+)#', $reqPath) || preg_match('#^/company/([a-zA-Z0-9_-]+)#', $reqPath) || preg_match('#^/([a-zA-Z0-9_-]+)-company-in-india#', $reqPath) || preg_match('#^/services/([a-zA-Z0-9_-]+)#', $reqPath)) {
             return 'service-detail';
         }
         if ($reqPath === '/blog' || $reqPath === '/blog/' || $reqPath === '/insights' || $reqPath === '/insights/') {
@@ -182,8 +182,24 @@ function extractFaqsFromContent(string $html): array
         }
     }
 
-    // Pattern 2: Headings (H2, H3, H4) ending in '?' followed by a paragraph
-    if (preg_match_all('/<(h[2-4])[^>]*>(.*?\?.*?)<\/\1>\s*<p[^>]*>(.*?)<\/p>/is', $html, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+    // A page with an explicit FAQ block (patterns 1/1b) uses only those items: the generic patterns
+    // below would otherwise also pick up ordinary content sections as "questions".
+    if (!empty($candidates)) {
+        $seenOnly = [];
+        foreach ($candidates as $item) {
+            $normKey = mb_strtolower($item['question'], 'UTF-8');
+            if (isset($seenOnly[$normKey])) {
+                continue;
+            }
+            $seenOnly[$normKey] = true;
+            $faqs[] = ['question' => $item['question'], 'answer' => $item['answer']];
+        }
+        return $faqs;
+    }
+
+    // Pattern 2: a single H2/H3/H4 whose own text ends in '?' followed by a paragraph.
+    // The question may not cross another heading tag (the old /s pattern could span several sections).
+    if (preg_match_all('/<(h[2-4])[^>]*>((?:(?!<\/?h[1-6]\b)[^?])*\?)\s*<\/\1>\s*<p[^>]*>(.*?)<\/p>/is', $html, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
         foreach ($matches as $m) {
             $addCandidate($m[2][0], $m[3][0], (int)$m[0][1]);
         }
@@ -339,7 +355,8 @@ function generateArticleSchemaGraph(array $article, string $baseUrl = ''): array
     $featuredImg = !empty($article['featured_image']) ? $article['featured_image'] : '';
     if (!empty($featuredImg)) {
         if (!preg_match('/^https?:\/\//i', $featuredImg)) {
-            $featuredImg = $baseUrl . '/' . ltrim($featuredImg, '/');
+            // encode each path segment (file names with spaces/commas are not valid URLs otherwise)
+            $featuredImg = $baseUrl . '/' . implode('/', array_map(static fn($seg) => rawurlencode(rawurldecode($seg)), explode('/', ltrim($featuredImg, '/'))));
         } else {
             $featuredImg = preg_replace('#^https?://[^/]+#i', $baseUrl, $featuredImg);
         }
@@ -417,7 +434,9 @@ function generateArticleSchemaGraph(array $article, string $baseUrl = ''): array
             '@type' => 'Person',
             'name' => $authorName,
             'jobTitle' => $authorTitle
-        ]
+        ],
+        // Required by Google for Article rich results; points to the page's Organization entity
+        'publisher' => ['@id' => $baseUrl . '/#organization']
     ];
     if (!empty($authorBio)) {
         $blogPosting['author']['description'] = $authorBio;
@@ -563,7 +582,8 @@ function renderPageSchemas(?string $pageKey = null, array $contextData = []): st
         $featuredImg = $contextData['featured_image'] ?? $contextData['hero_image'] ?? $contextData['thumbnail_url'] ?? '';
         if (!empty($featuredImg)) {
             if (!preg_match('/^https?:\/\//i', $featuredImg)) {
-                $featuredImg = $baseUrl . '/' . ltrim($featuredImg, '/');
+                // encode each path segment (file names with spaces/commas are not valid URLs otherwise)
+            $featuredImg = $baseUrl . '/' . implode('/', array_map(static fn($seg) => rawurlencode(rawurldecode($seg)), explode('/', ltrim($featuredImg, '/'))));
             } else {
                 $featuredImg = preg_replace('#^https?://[^/]+#i', $baseUrl, $featuredImg);
             }
@@ -573,22 +593,33 @@ function renderPageSchemas(?string $pageKey = null, array $contextData = []): st
 
         $category = $contextData['category'] ?? $contextData['industry'] ?? 'Enterprise Solutions';
 
+        // Escape a value for insertion inside a JSON string literal.
+        // (addslashes() turned ' into \' which is invalid JSON, so any title/description with an
+        // apostrophe made the whole schema block fail json_decode() and silently disappear.)
+        $jsonEsc = static function ($value): string {
+            $encoded = json_encode((string) $value, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+            return is_string($encoded) ? substr($encoded, 1, -1) : '';
+        };
+
+        // On service pages the schema "name" must be the service name, not the long <title> text.
+        $schemaPageTitle = ($pageKey === 'service-detail' && !empty($contextData['title'])) ? $articleTitle : $pageTitle;
+
         $replacements = [
             '{{BASE_URL}}' => $baseUrl,
             '{{ORGANIZATION_NAME}}' => 'BusinesDoctor',
             '{{ORGANIZATION_EMAIL}}' => 'sales@businesdoctor.com',
             '{{ORGANIZATION_ID}}' => $baseUrl . '/#organization',
-            '{{PAGE_TITLE}}' => addslashes($pageTitle),
-            '{{PAGE_DESCRIPTION}}' => addslashes($pageDescription),
+            '{{PAGE_TITLE}}' => $jsonEsc($schemaPageTitle),
+            '{{PAGE_DESCRIPTION}}' => $jsonEsc($pageDescription),
             '{{CANONICAL_URL}}' => $canonicalUrl,
-            '{{ARTICLE_TITLE}}' => addslashes($articleTitle),
-            '{{ARTICLE_DESCRIPTION}}' => addslashes($articleExcerpt),
-            '{{AUTHOR_NAME}}' => addslashes($authorName),
+            '{{ARTICLE_TITLE}}' => $jsonEsc($articleTitle),
+            '{{ARTICLE_DESCRIPTION}}' => $jsonEsc($articleExcerpt),
+            '{{AUTHOR_NAME}}' => $jsonEsc($authorName),
             '{{DATE_PUBLISHED}}' => $pubDateIso,
             '{{DATE_MODIFIED}}' => $modDateIso,
             '{{FEATURED_IMAGE}}' => $featuredImg,
-            '{{CATEGORY}}' => addslashes($category),
-            '{{SERVICES_URL}}' => $baseUrl . '/services',
+            '{{CATEGORY}}' => $jsonEsc($category),
+            '{{SERVICES_URL}}' => $baseUrl . '/service/digital-marketing-company-in-india',
             '{{BLOG_URL}}' => $baseUrl . '/blog',
             'http://127.0.0.1:8000' => $baseUrl,
             'http://localhost:8000' => $baseUrl,
@@ -596,14 +627,14 @@ function renderPageSchemas(?string $pageKey = null, array $contextData = []): st
             'http://businessdoctor.com' => $baseUrl,
             'https://demo.businessdoctor.com' => $baseUrl,
             'http://demo.businessdoctor.com' => $baseUrl,
-            '/services.php' => '/services',
+            '/services.php' => '/service/digital-marketing-company-in-india',
             '/insights.php' => '/blog',
             '/about.php' => '/about',
             '/contact.php' => '/contact',
             '/case-studies.php' => '/case-studies',
-            'services.php' => 'services',
+            'services.php' => 'service/digital-marketing-company-in-india',
             'insights.php' => 'blog',
-            '/digital-marketing-company-in-delhi' => '/services'
+            '/company-in-india' => '/service/digital-marketing-company-in-india'
         ];
 
         $hasBreadcrumbs = false;
@@ -670,8 +701,16 @@ function renderPageSchemas(?string $pageKey = null, array $contextData = []): st
                 } catch (Throwable $e) {}
             }
 
-            // Guarantee Organization is completely independent and never nested inside Service or other entities
+            // Organization stays an independent entity (rendered once at the top); other entities only
+            // point to it by @id, so Article/BlogPosting get their required publisher and Services a provider.
             unset($decoded['provider'], $decoded['publisher']);
+            $orgRef = ['@id' => $baseUrl . '/#organization'];
+            $decodedType = $decoded['@type'] ?? '';
+            if (in_array($decodedType, ['Article', 'BlogPosting', 'NewsArticle'], true)) {
+                $decoded['publisher'] = $orgRef;
+            } elseif (in_array($decodedType, ['Service', 'ProfessionalService'], true)) {
+                $decoded['provider'] = $orgRef;
+            }
 
             // Deduplicate by signature
             $signature = md5(json_encode($decoded));
@@ -702,7 +741,7 @@ function renderPageSchemas(?string $pageKey = null, array $contextData = []): st
                     '@type' => 'ListItem',
                     'position' => 2,
                     'name' => 'Services Portfolio',
-                    'item' => $baseUrl . '/services'
+                    'item' => $baseUrl . '/service/digital-marketing-company-in-india'
                 ];
                 $breadcrumbItems[] = [
                     '@type' => 'ListItem',
@@ -728,7 +767,7 @@ function renderPageSchemas(?string $pageKey = null, array $contextData = []): st
                     '@type' => 'ListItem',
                     'position' => 2,
                     'name' => 'Services Portfolio',
-                    'item' => $baseUrl . '/services'
+                    'item' => $baseUrl . '/service/digital-marketing-company-in-india'
                 ];
             } elseif ($pageKey === 'case-studies') {
                 $breadcrumbItems[] = [
@@ -779,7 +818,7 @@ function renderPageSchemas(?string $pageKey = null, array $contextData = []): st
         // Auto-inject FAQPage schema if HTML contains FAQs (e.g. Service Detail pages or other inner pages)
         $rawHtmlToCheck = $contextData['html_content'] ?? '';
         if (empty($rawHtmlToCheck) && $pageKey === 'service-detail' && !empty($contextData['slug'])) {
-            $candidateFile = __DIR__ . '/services/' . $contextData['slug'] . '.php';
+            $candidateFile = getServiceContentFile((string) $contextData['slug']);
             if (file_exists($candidateFile)) {
                 $rawHtmlToCheck = (string)file_get_contents($candidateFile);
             }

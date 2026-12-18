@@ -13,8 +13,8 @@ $sidebarDefaultInterest = $sidebarDefaultInterest ?? 'Technical Architecture Aud
 
 $serviceOptions = [
     'Web Development & Engineering' => 'Web Development',
-    'SEO Services in Delhi' => 'SEO Services in Delhi',
-    'PPC Company in Delhi' => 'PPC Company in Delhi',
+    'SEO Services in India' => 'SEO Services in India',
+    'PPC Company in India' => 'PPC Company in India',
     'UI/UX & Brand Design' => 'UI/UX & Brand Design',
     'Technical Architecture Audit' => 'Architecture Consultation',
 ];

@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 $serviceName = 'Video Editing';
 $serviceSlug = 'video-editing';
-$consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
+$consultationUrl = appUrl('contact');
 ?>
 
 <!-- ============================================================
@@ -21,13 +21,13 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
       <div class="srv-col-12 srv-col-lg-6">
         <div class="srv-eyebrow">
           <span class="srv-eyebrow-dot"></span>
-          <span>VIDEO EDITING COMPANY IN DELHI</span>
+          <span>VIDEO EDITING COMPANY IN INDIA</span>
         </div>
         <h1 class="srv-hero-title">
-          Video Editing Company in Delhi <span class="text-brand">for High-Impact Brand and Ad Videos</span>
+          Video Editing Company in India <span class="text-brand">for High-Impact Brand and Ad Videos</span>
         </h1>
         <p class="srv-hero-desc">
-          Get the footage but no time to edit it? BusinessDoctor is a video editing company in Delhi that turns raw clips into clean, sharp videos for your ads, reels, products and brand. Send your files, tell us the goal, and get a video ready to post.
+          Get the footage but no time to edit it? BusinessDoctor is a video editing company in India that turns raw clips into clean, sharp videos for your ads, reels, products and brand. Send your files, tell us the goal, and get a video ready to post.
         </p>
 
         <div class="srv-hero-actions">
@@ -176,10 +176,10 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <span>HIRE A PROFESSIONAL VIDEO EDITING COMPANY</span>
         </div>
         <h2 class="srv-section-title">
-          Hire a Professional Video Editing Company in Delhi <span class="text-brand">That Brings Real Results</span>
+          Hire a Professional Video Editing Company in India <span class="text-brand">That Brings Real Results</span>
         </h2>
         <p class="srv-section-subtitle mb-4">
-          When you hire our video editing company in Delhi, one editor learns your brand and handles your videos from start to finish. You always know who to call and when your video will land.
+          When you hire our video editing company in India, one editor learns your brand and handles your videos from start to finish. You always know who to call and when your video will land.
         </p>
         <p class="srv-card-desc mb-4">
           Our editors work with our marketing team, so every hook and call to action is placed to get you enquiries, not just views.
@@ -281,7 +281,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>WHAT WE OFFER</span>
       </div>
       <h2 class="srv-section-title">
-        Video Editing Solutions From a Professional <span class="text-brand">Video Editing Company in Delhi</span>
+        Video Editing Solutions From a Professional <span class="text-brand">Video Editing Company in India</span>
       </h2>
       <p class="srv-section-subtitle">
         Every video is cut by a real editor who cares how it performs. No templates, no copy-paste edits.
@@ -370,7 +370,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         </div>
         <h3 class="srv-card-title">Monthly Video Editing Packages</h3>
-        <p class="srv-card-desc">Posting every week? Our video editing company in Delhi gives you a fixed number of edits per month with one editor who learns your style. We keep pricing simple and affordable, so you know the cost from day one.</p>
+        <p class="srv-card-desc">Posting every week? Our video editing company in India gives you a fixed number of edits per month with one editor who learns your style. We keep pricing simple and affordable, so you know the cost from day one.</p>
         <ul class="srv-card-list">
           <li>Fixed videos every month</li>
           <li>One dedicated editor</li>
@@ -493,7 +493,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>WHY CHOOSE US</span>
       </div>
       <h2 class="srv-section-title">
-        Why Leading Brands Choose BusinessDoctor as Their <span class="text-brand">Video Editing Company in Delhi</span>
+        Why Leading Brands Choose BusinessDoctor as Their <span class="text-brand">Video Editing Company in India</span>
       </h2>
       <p class="srv-section-subtitle">
         Experienced editors, simple pricing and one team that handles it all.
@@ -613,10 +613,10 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>SECTOR EXPERTISE</span>
       </div>
       <h2 class="srv-section-title">
-        Video Editing Company in Delhi for <span class="text-brand">High-Growth Sectors</span>
+        Video Editing Company in India for <span class="text-brand">High-Growth Sectors</span>
       </h2>
       <p class="srv-section-subtitle">
-        As a video editing company in Delhi, we edit for brands across India. These are the fields we work with most.
+        As a video editing company in India, we edit for brands across India. These are the fields we work with most.
       </p>
     </div>
 
@@ -689,7 +689,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>QUESTIONS &amp; ANSWERS</span>
       </div>
       <h2 class="srv-section-title">
-        Hiring a Video Editing Company in Delhi: <span class="text-brand">Your Questions Answered</span>
+        Hiring a Video Editing Company in India: <span class="text-brand">Your Questions Answered</span>
       </h2>
       <p class="srv-section-subtitle">
         Everything you need to know about our video editing process, pricing, timelines, and deliverables.
@@ -699,7 +699,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
     <div class="srv-faq-container">
       <div class="srv-faq-item">
         <button type="button" class="srv-faq-btn" aria-expanded="false" aria-controls="faq-ans-1">
-          <span class="srv-faq-question">How much does a video editing company in Delhi charge?</span>
+          <span class="srv-faq-question">How much does a video editing company in India charge?</span>
           <span class="srv-faq-icon" aria-hidden="true">+</span>
         </button>
         <div id="faq-ans-1" class="srv-faq-panel">
@@ -711,12 +711,12 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
 
       <div class="srv-faq-item">
         <button type="button" class="srv-faq-btn" aria-expanded="false" aria-controls="faq-ans-2">
-          <span class="srv-faq-question">How do I hire BusinessDoctor as my video editing company in Delhi?</span>
+          <span class="srv-faq-question">How do I hire BusinessDoctor as my video editing company in India?</span>
           <span class="srv-faq-icon" aria-hidden="true">+</span>
         </button>
         <div id="faq-ans-2" class="srv-faq-panel">
           <div class="srv-faq-content">
-            <p>Fill the form or call us. Share your footage and goal, and we confirm the scope, price and delivery date before we start. We work with brands in Delhi and across Delhi NCR, and online with clients across India.</p>
+            <p>Fill the form or call us. Share your footage and goal, and we confirm the scope, price and delivery date before we start. We work with brands in India and across Delhi NCR, and online with clients across India.</p>
           </div>
         </div>
       </div>
@@ -759,7 +759,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
 
       <div class="srv-faq-item">
         <button type="button" class="srv-faq-btn" aria-expanded="false" aria-controls="faq-ans-6">
-          <span class="srv-faq-question">Does your video editing company in Delhi offer monthly plans?</span>
+          <span class="srv-faq-question">Does your video editing company in India offer monthly plans?</span>
           <span class="srv-faq-icon" aria-hidden="true">+</span>
         </button>
         <div id="faq-ans-6" class="srv-faq-panel">
@@ -811,10 +811,10 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <span>TAKE THE NEXT STEP</span>
             </div>
             <h2 class="srv-cta-title">
-              Ready to Hire a <span class="text-brand">Video Editing Company in Delhi That Delivers?</span>
+              Ready to Hire a <span class="text-brand">Video Editing Company in India That Delivers?</span>
             </h2>
             <p class="srv-cta-lead">
-              Looking for a video editing company in Delhi? We work with brands in Noida, Delhi and across Delhi NCR, and online with clients all over India. Send your footage, tell us what you want, and we will send you a quote.
+              Looking for a video editing company in India? We work with brands in Noida, Delhi and across Delhi NCR, and online with clients all over India. Send your footage, tell us what you want, and we will send you a quote.
             </p>
             <div class="srv-cta-actions" style="justify-content: flex-start; margin-bottom: 2rem;">
               <a href="<?= e($consultationUrl) ?>" class="btn-srv-primary btn-srv-lg">

@@ -581,7 +581,7 @@ const starterTemplates = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "BusinessDoctor IT Services",
-    "url": "{{BASE_URL}}/company-in-delhi",
+    "url": "{{BASE_URL}}/company-in-india",
     "priceRange": "$$$",
     "hasOfferCatalog": {
       "@type": "OfferCatalog",

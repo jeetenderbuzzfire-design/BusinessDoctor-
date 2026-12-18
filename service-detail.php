@@ -20,9 +20,9 @@ $baseRawSlug = $rawSlug;
 if (str_starts_with($baseRawSlug, 'service/')) {
     $baseRawSlug = substr($baseRawSlug, 8);
 }
-if (str_ends_with($baseRawSlug, '-company-in-delhi')) {
+if (str_ends_with($baseRawSlug, '-company-in-india')) {
     $baseRawSlug = substr($baseRawSlug, 0, -17);
-} elseif (str_ends_with($baseRawSlug, '-services-in-delhi')) {
+} elseif (str_ends_with($baseRawSlug, '-services-in-india')) {
     $baseRawSlug = substr($baseRawSlug, 0, -18);
 }
 if (str_starts_with($baseRawSlug, 'company/')) {
@@ -60,32 +60,21 @@ if (!$practice) {
     $pageTitle = 'Service Not Found — BusinessDoctor';
     $pageDescription = 'The requested practice area could not be found. Explore our enterprise IT and digital capabilities.';
     $canonicalUrl = getServicesOverviewUrl();
+    $bodyPage = 'services';
     require_once __DIR__ . '/includes/header.php';
     ?>
-    <section class="section hero-enterprise" style="padding-top: 6rem; padding-bottom: 6rem; text-align: center;">
-      <div class="container" style="max-width: 760px;">
-        <span class="eyebrow-badge" style="margin-bottom: 1.25rem;">
-          <span class="pill-dot" style="background-color: var(--color-error, #ef4444);"></span>
-          <span>HTTP 404 &mdash; PRACTICE AREA NOT FOUND</span>
-        </span>
-        <h1 class="hero-headline-oversized" style="font-size: clamp(2.2rem, 4vw, 3.2rem); margin-bottom: 1.25rem;">
-          Capability Not Recognized
-        </h1>
-        <p class="hero-lead-text" style="margin-bottom: 2.5rem;">
-          The service discipline <code><?= e($slug) ?></code> is not part of our enterprise roadmap, or the URL has changed.
-        </p>
-        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-          <a href="<?= getServicesOverviewUrl() ?>" class="btn btn-primary btn-lg">
-            <span>Explore All Capabilities</span>
-            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="5" y1="12" x2="19" y2="12"/>
-              <polyline points="12 5 19 12 12 19"/>
-            </svg>
-          </a>
-          <a href="<?= appUrl('contact') ?>" class="btn btn-secondary btn-lg">
-            <span>Inquire About Custom Engineering</span>
-          </a>
-        </div>
+    <section class="page-hero services-page-hero">
+      <div class="hero-atmosphere hero-atmosphere-subtle" aria-hidden="true">
+        <span class="hero-particles"></span>
+        <span class="hero-glow-blue"></span>
+        <span class="hero-glow-lavender"></span>
+      </div>
+      <div class="section-kicker"><span>HTTP 404 &mdash; PRACTICE AREA NOT FOUND</span></div>
+      <h1 class="page-title">Capability Not Recognized</h1>
+      <p class="page-lede">The service discipline <code><?= e($slug) ?></code> is not part of our enterprise roadmap, or the URL has changed.</p>
+      <div class="service-hero-actions">
+        <a href="<?= getServicesOverviewUrl() ?>" class="bd-cta-btn magnetic">Explore All Capabilities <span class="btn-arrow" aria-hidden="true">&nearr;</span></a>
+        <a href="<?= appUrl('contact') ?>" class="bd-cta-secondary magnetic">Inquire About Custom Engineering <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </section>
     <?php
@@ -110,8 +99,12 @@ try {
     }
 } catch (Exception $e) {}
 
-$servicePartial = __DIR__ . '/includes/services/' . $practice['slug'] . '.php';
+// Page content file has the same name as the URL: service/{page-name}.php
+$servicePartial = getServiceContentFile($practice['slug']);
 $serviceHtml = file_exists($servicePartial) ? (string)file_get_contents($servicePartial) : '';
+
+$bodyPage = 'services';
+$bodyServiceSlug = file_exists($servicePartial) ? $practice['slug'] : '';
 
 $schemaPageKey = 'service-detail';
 $schemaContextData = [
@@ -125,65 +118,79 @@ $schemaContextData = [
 require_once __DIR__ . '/includes/header.php';
 
 if (file_exists($servicePartial)) {
-    echo '<div class="srv-wrapper">';
+    // Render the service content and place the lead form in the hero, in place of the hero visual.
+    ob_start();
     require $servicePartial;
-    echo '</div>';
+    $servicePageHtml = (string) ob_get_clean();
+
+    ob_start();
+    require __DIR__ . '/includes/partials/service-hero-form.php';
+    $heroFormHtml = (string) ob_get_clean();
+
+    // Hero layout: lead form takes the right column in place of the hero visual.
+    $visualPos = strpos($servicePageHtml, '<div class="srv-hero-visual"');
+    if ($visualPos !== false) {
+        // Find the balanced end of the visual block (count nested <div> / </div>).
+        $depth = 0;
+        $visualEnd = false;
+        $offset = $visualPos;
+        while (preg_match('#<div\b|</div>#i', $servicePageHtml, $m, PREG_OFFSET_CAPTURE, $offset)) {
+            $tagPos = $m[0][1];
+            $depth += (strtolower($m[0][0]) === '</div>') ? -1 : 1;
+            $offset = $tagPos + strlen($m[0][0]);
+            if ($depth === 0) {
+                $visualEnd = $offset;
+                break;
+            }
+        }
+
+        if ($visualEnd !== false) {
+            // Right column: the form replaces the hero visual (the visual is not shown anywhere).
+            $servicePageHtml = substr($servicePageHtml, 0, $visualPos) . $heroFormHtml . substr($servicePageHtml, $visualEnd);
+        } else {
+            $servicePageHtml = substr($servicePageHtml, 0, $visualPos) . $heroFormHtml . substr($servicePageHtml, $visualPos);
+        }
+    } else {
+        $servicePageHtml = $heroFormHtml . $servicePageHtml;
+    }
+
+    echo '<div class="srv-wrapper">' . $servicePageHtml . '</div>';
 } else {
 ?>
 <!-- Practice Hero Banner -->
-<section class="section hero-enterprise" style="padding-top: 5rem; padding-bottom: 4rem;">
-  <div class="container">
-    <div style="max-width: 880px;">
-      <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.25rem;">
-        <span class="eyebrow-badge" style="margin-bottom: 0;"><?= e($practice['tagline']) ?></span>
-      </div>
-      <h1 class="hero-headline-oversized" style="font-size: clamp(1.85rem, 2.75vw, 2.75rem); line-height: 1.18; margin-bottom: 1.15rem; text-wrap: balance;">
-        <?= e($practice['name']) ?>
-      </h1>
-      <p class="hero-lead-text"><?= e($practice['description']) ?></p>
-
-      <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem;">
-        <a href="<?= appUrl('contact.php?service=' . urlencode($practice['name'])) ?>" class="btn btn-accent btn-lg">
-          <span>Request a Project Proposal</span>
-          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="5" y1="12" x2="19" y2="12"/>
-            <polyline points="12 5 19 12 12 19"/>
-          </svg>
-        </a>
-      </div>
-    </div>
+<section class="page-hero service-detail-hero">
+  <div class="hero-atmosphere hero-atmosphere-subtle" aria-hidden="true">
+    <span class="hero-particles"></span>
+    <span class="hero-glow-blue"></span>
+    <span class="hero-glow-lavender"></span>
+  </div>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="<?= appUrl() ?>">Home</a><span aria-hidden="true">›</span>
+    <a href="<?= getServicesOverviewUrl() ?>">Services</a><span aria-hidden="true">›</span>
+    <span aria-current="page"><?= e($practice['short_title'] ?? $practice['name']) ?></span>
+  </nav>
+  <div class="section-kicker"><span><?= e($practice['tagline']) ?></span></div>
+  <h1 class="page-title"><?= e($practice['name']) ?></h1>
+  <p class="page-lede"><?= e($practice['description']) ?></p>
+  <div class="service-hero-actions">
+    <a href="<?= appUrl('contact') ?>" class="bd-cta-btn magnetic">Request a Project Proposal <span class="btn-arrow" aria-hidden="true">&nearr;</span></a>
   </div>
 </section>
 
 <!-- Practice Scope & Deliverables (Default Fallback) -->
-<section class="section" style="background-color: var(--color-surface); border-top: 1px solid var(--color-slate-200); border-bottom: 1px solid var(--color-slate-200);">
-  <div class="container">
-    <div class="hero-grid" style="align-items: flex-start; gap: 4rem;">
-      <div>
-        <div class="eyebrow-badge" style="margin-bottom: 1rem;">
-          <span class="pill-dot"></span>
-          <span>COMPREHENSIVE CAPABILITIES</span>
-        </div>
-        <h2 style="font-size: 2.1rem; color: var(--color-text); font-weight: 800; margin-bottom: 1.25rem;">
-          Service Deliverables &amp; Execution Scope
-        </h2>
-        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-          <?php foreach ($practice['deliverables'] as $idx => $deliv): ?>
-            <div class="card" style="padding: 1.75rem 2rem; display: flex; align-items: flex-start; gap: 1.25rem;">
-              <div style="width: 36px; height: 36px; border-radius: var(--radius-sm); background: rgba(6, 181, 249, 0.12); color: #06B5F9; border: 1px solid rgba(6, 181, 249, 0.25); font-family: var(--font-mono); font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.85rem;">
-                0<?= $idx + 1 ?>
-              </div>
-              <div>
-                <h3 style="font-size: 1.2rem; margin-bottom: 0.35rem; color: var(--color-text);"><?= e($deliv) ?></h3>
-                <p style="font-size: 0.9rem; color: var(--color-text-muted); margin: 0; line-height: 1.55;">
-                  Delivered by specialized engineers and digital strategists adhering to modern web and marketing best practices.
-                </p>
-              </div>
-            </div>
-          <?php endforeach; ?>
-        </div>
-      </div>
-    </div>
+<section class="section section-tint">
+  <div class="section-header">
+    <p class="section-kicker reveal-up">COMPREHENSIVE CAPABILITIES</p>
+    <h2 class="display-heading heading-gradient reveal-up">Service Deliverables &amp; Execution Scope</h2>
+  </div>
+  <div class="service-features-grid">
+    <?php foreach ($practice['deliverables'] as $idx => $deliv): ?>
+      <article class="service-box-item reveal-up">
+        <div class="card-badge-row"><span class="service-box-num">0<?= $idx + 1 ?></span></div>
+        <h3><?= e($deliv) ?></h3>
+        <p>Delivered by specialized engineers and digital strategists adhering to modern web and marketing best practices.</p>
+      </article>
+    <?php endforeach; ?>
   </div>
 </section>
 <?php } ?>

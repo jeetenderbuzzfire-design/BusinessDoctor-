@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="280" viewBox="0 0 420 280" fill="none">
+  <defs>
+    <linearGradient id="bg-vid" x1="0" y1="0" x2="420" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EAF7FC"/>
+      <stop offset=".5" stop-color="#F6FAFE"/>
+      <stop offset="1" stop-color="#F1EEFF"/>
+    </linearGradient>
+    <linearGradient id="vid-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2596BE"/>
+      <stop offset="1" stop-color="#8B7CF6"/>
+    </linearGradient>
+    <filter id="vid-sh" x="45" y="22" width="330" height="240" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="16" stdDeviation="13" flood-color="#172B3A" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="420" height="280" fill="url(#bg-vid)"/>
+  <!-- Floating 3D Video Editing Timeline Panel -->
+  <g filter="url(#vid-sh)">
+    <rect x="56" y="48" width="308" height="184" rx="22" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2"/>
+    <!-- Viewport preview -->
+    <rect x="74" y="64" width="272" height="82" rx="14" fill="#172B3A"/>
+    <rect x="86" y="74" width="120" height="62" rx="9" fill="url(#vid-grad)" fill-opacity=".28"/>
+    <!-- Play button prism -->
+    <circle cx="210" cy="105" r="24" fill="url(#vid-grad)"/>
+    <path d="M204 95l18 10-18 10V95Z" fill="#FFFFFF"/>
+    <!-- Timeline tracks -->
+    <rect x="74" y="158" width="272" height="16" rx="6" fill="#EAF7FC"/>
+    <rect x="84" y="161" width="96" height="10" rx="4" fill="#2596BE"/>
+    <rect x="188" y="161" width="112" height="10" rx="4" fill="#8B7CF6"/>
+    <rect x="74" y="182" width="272" height="16" rx="6" fill="#F1EEFF"/>
+    <rect x="116" y="185" width="142" height="10" rx="4" fill="url(#vid-grad)"/>
+    <!-- Playhead scrubber -->
+    <path d="M224 152v54" stroke="#172B3A" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="224" cy="152" r="5" fill="#172B3A"/>
+  </g>
+  <!-- 3D Cinema Camera Lens Accent -->
+  <g filter="url(#vid-sh)">
+    <circle cx="332" cy="86" r="34" fill="#FFFFFF"/>
+    <circle cx="332" cy="86" r="26" fill="#172B3A" stroke="#8B7CF6" stroke-width="3"/>
+    <circle cx="332" cy="86" r="14" fill="url(#vid-grad)"/>
+    <circle cx="326" cy="80" r="4" fill="#FFFFFF" fill-opacity=".8"/>
+  </g>
+</svg>

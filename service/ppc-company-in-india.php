@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 $serviceName = 'PPC / Paid Ads';
 $serviceSlug = 'ppc-paid-ads';
-$consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
+$consultationUrl = appUrl('contact');
 ?>
 
 <!-- ============================================================
@@ -21,13 +21,13 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
       <div class="srv-col-12 srv-col-lg-6">
         <div class="srv-eyebrow">
           <span class="srv-eyebrow-dot"></span>
-          <span>PPC COMPANY IN DELHI</span>
+          <span>PPC COMPANY IN INDIA</span>
         </div>
         <h1 class="srv-hero-title">
-          PPC Company in Delhi for <span class="text-brand">High-ROAS Google, Meta and LinkedIn Ad Campaigns</span>
+          PPC Company in India for <span class="text-brand">High-ROAS Google, Meta and LinkedIn Ad Campaigns</span>
         </h1>
         <p class="srv-hero-desc">
-          We are a PPC company in Delhi that runs Google, Meta and LinkedIn ads for brands that want leads and sales, not just clicks. Our team is based in Delhi NCR. We set up your campaigns, fix your tracking and send you a clear report every week. Share your ad account and we will do a free audit and send you a quote.
+          We are a PPC company in India that runs Google, Meta and LinkedIn ads for brands that want leads and sales, not just clicks. Our team is based in Delhi NCR. We set up your campaigns, fix your tracking and send you a clear report every week. Share your ad account and we will do a free audit and send you a quote.
         </p>
 
         <div class="srv-hero-actions">
@@ -129,7 +129,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
       <div class="srv-takeaways-header">
         <div class="srv-takeaways-kicker">
           <svg class="srv-takeaways-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          <span>Why Brands Hire BusinessDoctor as Their PPC Company in Delhi</span>
+          <span>Why Brands Hire BusinessDoctor as Their PPC Company in India</span>
         </div>
         <span class="srv-takeaways-pill">Core Execution Highlights</span>
       </div>
@@ -191,13 +191,13 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <span>DIRECT COMMERCIAL IMPACT</span>
         </div>
         <h2 class="srv-section-title">
-          Hire a PPC Agency in Delhi Built for <span class="text-brand">Direct Commercial Impact</span>
+          Hire a PPC Agency in India Built for <span class="text-brand">Direct Commercial Impact</span>
         </h2>
         <p class="srv-section-subtitle mb-4">
-          When you hire us as your PPC company in Delhi, one ad manager owns your account. We set up the campaigns, write the ads, fix the tracking and send a weekly report. Before you pay anything, you get a free audit of your account.
+          When you hire us as your PPC company in India, one ad manager owns your account. We set up the campaigns, write the ads, fix the tracking and send a weekly report. Before you pay anything, you get a free audit of your account.
         </p>
         <p class="srv-card-desc mb-4">
-          As a Google Ads company in Delhi, we do not stop at the ad. We connect every campaign to a landing page and proper conversion tracking, so you know which ad brought which enquiry and which sale.
+          As a Google Ads company in India, we do not stop at the ad. We connect every campaign to a landing page and proper conversion tracking, so you know which ad brought which enquiry and which sale.
         </p>
 
         <div class="srv-feature-list mb-4">
@@ -296,7 +296,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>WHAT WE OFFER</span>
       </div>
       <h2 class="srv-section-title">
-        PPC Management Services From a <span class="text-brand">Professional PPC Company in Delhi</span>
+        PPC Management Services From a <span class="text-brand">Professional PPC Company in India</span>
       </h2>
       <p class="srv-section-subtitle">
         Performance-engineered ad management designed to turn ad clicks into confirmed buyers and high-intent commercial enquiries.
@@ -309,7 +309,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <div class="srv-card-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </div>
-        <h3 class="srv-card-title">Google Ads Company in Delhi for Search and Lead Generation</h3>
+        <h3 class="srv-card-title">Google Ads Company in India for Search and Lead Generation</h3>
         <p class="srv-card-desc">We build search campaigns around people who are ready to buy or call. Your money goes to keywords that bring real enquiries.</p>
         <ul class="srv-card-list">
           <li>Keyword research and match type plan</li>
@@ -435,7 +435,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         Our 6-Phase PPC Process, <span class="text-brand">From Audit to Scale</span>
       </h2>
       <p class="srv-section-subtitle">
-        Here is how our PPC company in Delhi takes your account from audit to scale.
+        Here is how our PPC company in India takes your account from audit to scale.
       </p>
     </div>
 
@@ -532,7 +532,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>WHY CHOOSE US</span>
       </div>
       <h2 class="srv-section-title">
-        Why Leading Brands Choose BusinessDoctor as Their <span class="text-brand">PPC Company in Delhi</span>
+        Why Leading Brands Choose BusinessDoctor as Their <span class="text-brand">PPC Company in India</span>
       </h2>
       <p class="srv-section-subtitle">
         A dedicated advertising team committed to lowering customer acquisition costs and driving real business revenue.
@@ -543,7 +543,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
       <div class="srv-benefit-card">
         <div class="srv-benefit-badge">ROAS Focused - Dedicated Manager</div>
         <h3 class="srv-benefit-title">Revenue First Account Managers</h3>
-        <p class="srv-benefit-desc">Your manager at our PPC company in Delhi talks about sales and cost per lead, not clicks and impressions.</p>
+        <p class="srv-benefit-desc">Your manager at our PPC company in India talks about sales and cost per lead, not clicks and impressions.</p>
       </div>
 
       <div class="srv-benefit-card">
@@ -590,7 +590,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>TOOL STACK</span>
       </div>
       <h2 class="srv-section-title">
-        Professional Tools <span class="text-brand">Our PPC Company in Delhi Uses</span>
+        Professional Tools <span class="text-brand">Our PPC Company in India Uses</span>
       </h2>
       <p class="srv-section-subtitle">
         We use these tools to build, track and report on every campaign.
@@ -652,7 +652,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>SECTOR EXPERTISE</span>
       </div>
       <h2 class="srv-section-title">
-        PPC Company in Delhi for <span class="text-brand">High-Growth Sectors</span>
+        PPC Company in India for <span class="text-brand">High-Growth Sectors</span>
       </h2>
       <p class="srv-section-subtitle">
         Specialized performance paid advertising tailored to sector economics and high-intent buyer journeys.
@@ -728,7 +728,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>QUESTIONS &amp; ANSWERS</span>
       </div>
       <h2 class="srv-section-title">
-        Hiring a PPC Company in Delhi: <span class="text-brand">Your Questions Answered</span>
+        Hiring a PPC Company in India: <span class="text-brand">Your Questions Answered</span>
       </h2>
       <p class="srv-section-subtitle">
         Everything you need to know about our paid advertising management, fee models, tracking, and campaign launch.
@@ -738,7 +738,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
     <div class="srv-faq-container">
       <div class="srv-faq-item">
         <button type="button" class="srv-faq-btn" aria-expanded="false" aria-controls="faq-ans-1">
-          <span class="srv-faq-question">How much does a PPC company in Delhi charge?</span>
+          <span class="srv-faq-question">How much does a PPC company in India charge?</span>
           <span class="srv-faq-icon" aria-hidden="true">+</span>
         </button>
         <div id="faq-ans-1" class="srv-faq-panel">
@@ -755,7 +755,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         </button>
         <div id="faq-ans-2" class="srv-faq-panel">
           <div class="srv-faq-content">
-            <p>Fill out the form, share your ad account for a free audit, and we will send a quote. That is the simplest way to hire a PPC company in Delhi.</p>
+            <p>Fill out the form, share your ad account for a free audit, and we will send a quote. That is the simplest way to hire a PPC company in India.</p>
           </div>
         </div>
       </div>
@@ -850,7 +850,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <span>TAKE THE NEXT STEP</span>
             </div>
             <h2 class="srv-cta-title">
-              Ready to Scale with a High-ROAS <span class="text-brand">PPC Company in Delhi?</span>
+              Ready to Scale with a High-ROAS <span class="text-brand">PPC Company in India?</span>
             </h2>
             <p class="srv-cta-lead">
               Share your ad account and we will do a free audit and send you a quote. Our team is based in Delhi NCR and ready to scale your campaigns.

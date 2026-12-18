@@ -17,8 +17,8 @@ $parsedUri = parse_url($requestUri);
 $cleanPath = $parsedUri['path'] ?? '/';
 $canonicalParams = '';
 
-if ($cleanPath === '/services.php' || $cleanPath === '/company' || $cleanPath === '/company-in-delhi' || $cleanPath === '/digital-marketing-company-in-delhi') {
-    $cleanPath = '/services';
+if ($cleanPath === '/services.php' || $cleanPath === '/services' || $cleanPath === '/company' || $cleanPath === '/company-in-india' || $cleanPath === '/digital-marketing-company-in-india') {
+    $cleanPath = '/service/digital-marketing-company-in-india';
 }
 if ($cleanPath === '/insights.php' || $cleanPath === '/insights') {
     $cleanPath = '/blog';
@@ -49,8 +49,9 @@ if (!empty($canonicalUrl)) {
     $canonicalUrl = $canonicalBase . '/' . ltrim($cleanPath, '/') . $canonicalParams;
 }
 // Ensure canonicalUrl uses clean URL without .php
-$canonicalUrl = preg_replace('/(?<!admin|api)\/(about|contact|audit|diagnostic|case-studies|services|insights|blog)\.php(\b|\?|$)/', '/$1$2', $canonicalUrl);
-$canonicalUrl = str_replace('/digital-marketing-company-in-delhi', '/services', $canonicalUrl);
+$canonicalUrl = preg_replace('/(?<!admin|api)\/(about|contact|audit|diagnostic|case-studies|insights|blog)\.php(\b|\?|$)/', '/$1$2', $canonicalUrl);
+// Old services overview URLs -> canonical /service/digital-marketing-company-in-india
+$canonicalUrl = preg_replace('#(?<!/service)/(?:services(?:\.php)?|digital-marketing-company-in-india)(?=$|\?)#', '/service/digital-marketing-company-in-india', $canonicalUrl);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -59,7 +60,7 @@ $canonicalUrl = str_replace('/digital-marketing-company-in-delhi', '/services', 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($pageTitle) ?></title>
   <meta name="description" content="<?= e($pageDescription) ?>">
-  <meta name="theme-color" content="#061326">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="canonical" href="<?= e($canonicalUrl) ?>">
 
   <!-- Open Graph Protocol -->
@@ -83,23 +84,65 @@ $canonicalUrl = str_replace('/digital-marketing-company-in-delhi', '/services', 
   echo renderPageSchemas($schemaPageKey ?? null, $schemaContextData ?? []);
   ?>
 
-  <!-- Typography: Plus Jakarta Sans, Inter, JetBrains Mono -->
+  <!-- Typography: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Core Stylesheets -->
-  <link rel="stylesheet" href="<?= getAssetUrl('assets/css/variables.css') ?>?v=<?= filemtime(__DIR__ . '/../assets/css/variables.css') ?>">
-  <link rel="stylesheet" href="<?= getAssetUrl('assets/css/base.css') ?>?v=<?= filemtime(__DIR__ . '/../assets/css/base.css') ?>">
-  <link rel="stylesheet" href="<?= getAssetUrl('assets/css/components.css') ?>?v=<?= filemtime(__DIR__ . '/../assets/css/components.css') ?>">
-  <link rel="stylesheet" href="<?= getAssetUrl('assets/css/responsive.css') ?>?v=<?= filemtime(__DIR__ . '/../assets/css/responsive.css') ?>">
-  <link rel="stylesheet" href="<?= getAssetUrl('assets/css/services-redesign.css') ?>?v=<?= filemtime(__DIR__ . '/../assets/css/services-redesign.css') ?>">
-  <link rel="stylesheet" href="<?= getAssetUrl('assets/css/lead-popup.css') ?>?v=<?= filemtime(__DIR__ . '/../assets/css/lead-popup.css') ?>">
+  <?php
+  $bodyPage = $bodyPage ?? 'home';
+  $bodyServiceSlug = $bodyServiceSlug ?? '';
+  if (!function_exists('bdImg')) {
+      /** URL for a design-system image in assets/images. */
+      function bdImg(string $file): string
+      {
+          return getAssetUrl('assets/images/' . ltrim($file, '/'));
+      }
+  }
+  if (!function_exists('bdServiceImage')) {
+      /** Design-system illustration for a service slug. */
+      function bdServiceImage(string $slug): string
+      {
+          $map = [
+              'seo' => 'seo-3d.jpg',
+              'ppc-paid-ads' => 'ppc-3d.jpg',
+              'web-development' => 'web-development-3d.jpg',
+              'social-media-marketing' => 'social-marketing-3d.jpg',
+              'smo' => 'smo-3d.jpg',
+              'ecommerce-management' => 'ecommerce-3d.jpg',
+              'google-business-profile' => 'local-business-3d.jpg',
+              'graphic-design' => 'graphic-design-3d.jpg',
+              'video-editing' => 'video-editing-3d.jpg',
+              'product-photography' => 'product-photography-3d.jpg',
+          ];
+          return bdImg('services/' . ($map[$slug] ?? 'web-development-3d.jpg'));
+      }
+  }
+  $bdCss = static fn(string $file): string => getAssetUrl('assets/css/' . $file) . '?v=' . (string) @filemtime(__DIR__ . '/../assets/css/' . $file);
+  ?>
+  <!-- Core Design System -->
+  <link rel="stylesheet" href="<?= $bdCss('site.css') ?>">
+  <?php if ($bodyPage === 'home'): ?>
+  <link rel="stylesheet" href="<?= $bdCss('home.css') ?>">
+  <?php endif; ?>
+  <?php if ($bodyServiceSlug !== ''): ?>
+  <link rel="stylesheet" href="<?= $bdCss('bd-service-light.css') ?>">
+  <?php endif; ?>
+  <link rel="stylesheet" href="<?= $bdCss('lead-popup.css') ?>">
+  <link rel="stylesheet" href="<?= $bdCss('bd-theme.css') ?>">
+  <script defer src="<?= getAssetUrl('assets/js/site.js') ?>?v=<?= (string) @filemtime(__DIR__ . '/../assets/js/site.js') ?>"></script>
 
   <!-- Favicon SVG (Code brackets / IT tech icon) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d9488' stroke-width='2.5'><polyline points='16 18 22 12 16 6'/><polyline points='8 6 2 12 8 18'/></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232596be' stroke-width='2.5'><polyline points='16 18 22 12 16 6'/><polyline points='8 6 2 12 8 18'/></svg>">
 </head>
-<body>
+<body id="top" data-page="<?= e($bodyPage) ?>"<?= $bodyServiceSlug !== '' ? ' data-service-slug="' . e($bodyServiceSlug) . '"' : '' ?>>
 <a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="preloader" aria-hidden="true"><span class="brand brand-loader"><img class="bd-logo-img" src="<?= getAssetUrl('assets/img/bdr_logo_dark.png') ?>" alt="" width="1970" height="1173"></span><span class="loader-track"><i></i></span></div>
+<div class="scroll-progress" aria-hidden="true"></div>
+<div class="site-ambient-bg" aria-hidden="true">
+  <span class="site-ambient-dots"></span>
+  <span class="site-ambient-orb site-ambient-orb-a"></span>
+  <span class="site-ambient-orb site-ambient-orb-b"></span>
+</div>
 <?php require_once __DIR__ . '/navbar.php'; ?>
 <main id="main-content">

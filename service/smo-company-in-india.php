@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 $serviceName = 'SMO — Social Media Optimization';
 $serviceSlug = 'smo';
-$consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
+$consultationUrl = appUrl('contact');
 ?>
 
 <!-- ============================================================
@@ -24,7 +24,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <span>SOCIAL MEDIA OPTIMIZATION &bull; DELHI</span>
         </div>
         <h1 class="srv-hero-title">
-          SMO Company in Delhi <span class="text-brand">That Turns Social Reach into Qualified Leads</span>
+          SMO Company in India <span class="text-brand">That Turns Social Reach into Qualified Leads</span>
         </h1>
         <p class="srv-hero-desc">
           We optimize your profiles, content and community so the right customers find you, trust you and enquire. BusinessDoctor is a Delhi-based SMO company built around measurable engagement, not vanity followers.
@@ -95,7 +95,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span class="srv-takeaways-pill">Core Execution Highlights</span>
       </div>
       <p style="color: var(--color-text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">
-        A good SMO company in Delhi improves profile quality, content relevance and community response together, so social traffic converts into enquiries.
+        A good SMO company in India improves profile quality, content relevance and community response together, so social traffic converts into enquiries.
       </p>
       <div class="srv-takeaways-grid">
         <div class="srv-takeaway-card">
@@ -158,7 +158,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           From Scattered Posting to a <span class="text-brand">Predictable Social Lead Engine</span>
         </h2>
         <p class="srv-section-subtitle mb-4">
-          Many Delhi businesses post daily and still get no enquiries. The reason is rarely effort. Profiles are half-complete, content ignores what the audience searches for, and comments go unanswered. A specialist SMO company in Delhi fixes these gaps in order, so every post supports a business goal.
+          Many Delhi businesses post daily and still get no enquiries. The reason is rarely effort. Profiles are half-complete, content ignores what the audience searches for, and comments go unanswered. A specialist SMO company in India fixes these gaps in order, so every post supports a business goal.
         </p>
 
         <div class="srv-feature-list mb-4">
@@ -250,7 +250,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>OUR SERVICES</span>
       </div>
       <h2 class="srv-section-title">
-        Social Media Optimization Services in Delhi <span class="text-brand">Built for Business Growth</span>
+        Social Media Optimization Services in India <span class="text-brand">Built for Business Growth</span>
       </h2>
       <p class="srv-section-subtitle">
         Every service is planned around enquiries and sales, not likes alone.
@@ -404,10 +404,10 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>PREDICTABLE EXECUTION TIMELINE</span>
       </div>
       <h2 class="srv-section-title">
-        The 6-Phase Framework Behind Our <span class="text-brand">SMO Services in Delhi</span>
+        The 6-Phase Framework Behind Our <span class="text-brand">SMO Services in India</span>
       </h2>
       <p class="srv-section-subtitle">
-        Our SMO company in Delhi works to this plan so you always know what happens next.
+        Our SMO company in India works to this plan so you always know what happens next.
       </p>
     </div>
 
@@ -504,7 +504,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>COMPETITIVE ADVANTAGE</span>
       </div>
       <h2 class="srv-section-title">
-        Why Brands Choose BusinessDoctor as Their <span class="text-brand">SMO Company in Delhi</span>
+        Why Brands Choose BusinessDoctor as Their <span class="text-brand">SMO Company in India</span>
       </h2>
       <p class="srv-section-subtitle">
         We connect social media activity with business goals and report honestly on both.
@@ -681,7 +681,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>FREQUENTLY ASKED QUESTIONS</span>
       </div>
       <h2 class="srv-section-title">
-        Common Questions About Hiring an <span class="text-brand">SMO Company in Delhi</span>
+        Common Questions About Hiring an <span class="text-brand">SMO Company in India</span>
       </h2>
       <p class="srv-section-subtitle">
         Straight answers on timelines, budgets, platforms and reporting.
@@ -708,14 +708,14 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         </button>
         <div id="faq-ans-2" class="srv-faq-panel">
           <div class="srv-faq-content">
-            <p>SMO improves your organic presence: profiles, content, hashtags and engagement. A social media marketing company in Delhi also runs paid campaigns. We offer both, and SMO is the right base before you spend on ads.</p>
+            <p>SMO improves your organic presence: profiles, content, hashtags and engagement. A social media marketing company in India also runs paid campaigns. We offer both, and SMO is the right base before you spend on ads.</p>
           </div>
         </div>
       </div>
 
       <div class="srv-faq-item">
         <button type="button" class="srv-faq-btn" aria-expanded="false" aria-controls="faq-ans-3">
-          <span class="srv-faq-question">Which platforms does your SMO company in Delhi manage?</span>
+          <span class="srv-faq-question">Which platforms does your SMO company in India manage?</span>
           <span class="srv-faq-icon" aria-hidden="true">+</span>
         </button>
         <div id="faq-ans-3" class="srv-faq-panel">
@@ -739,7 +739,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
 
       <div class="srv-faq-item">
         <button type="button" class="srv-faq-btn" aria-expanded="false" aria-controls="faq-ans-5">
-          <span class="srv-faq-question">What monthly budget do I need for SMO services in Delhi?</span>
+          <span class="srv-faq-question">What monthly budget do I need for SMO services in India?</span>
           <span class="srv-faq-icon" aria-hidden="true">+</span>
         </button>
         <div id="faq-ans-5" class="srv-faq-panel">
@@ -779,7 +779,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <span>TAKE THE NEXT STEP</span>
             </div>
             <h2 class="srv-cta-title">
-              Ready to Work with a Result-Driven <span class="text-brand">SMO Company in Delhi?</span>
+              Ready to Work with a Result-Driven <span class="text-brand">SMO Company in India?</span>
             </h2>
             <p class="srv-cta-lead">
               Share your brand details and goals. We will send a free social media audit with clear next steps within 24 hours.

@@ -29,8 +29,9 @@ AddType text/markdown .md
     RewriteCond %{THE_REQUEST} \s/+index\.php[\s\?] [NC]
     RewriteRule ^index\.php$ / [R=301,L]
 
-    RewriteCond %{THE_REQUEST} \s/+(about|contact|case-studies|services)\.php[\s\?] [NC]
-    RewriteRule ^(about|contact|case-studies|services)\.php$ /$1 [R=301,L]
+    RewriteCond %{THE_REQUEST} \s/+(about|contact|case-studies)\.php[\s\?] [NC]
+    RewriteRule ^(about|contact|case-studies)\.php$ /$1 [R=301,L]
+    # (/services.php is handled by service/digital-marketing-company-in-india.php, which 301-redirects to the clean URL)
 
     RewriteCond %{THE_REQUEST} \s/+(insights|blog)\.php[\s\?] [NC]
     RewriteRule ^(insights|blog)\.php$ /blog [R=301,L]
@@ -39,7 +40,7 @@ AddType text/markdown .md
     RewriteRule ^ /service/%1? [R=301,L]
 
     RewriteCond %{THE_REQUEST} \s/+service-detail(?:\.php)?(\s|\?) [NC]
-    RewriteRule ^ /services? [R=301,L]
+    RewriteRule ^ /service/digital-marketing-company-in-india? [R=301,L]
 
     RewriteCond %{THE_REQUEST} \s/+insight-detail(?:\.php)?\?slug=([a-zA-Z0-9_-]+) [NC]
     RewriteRule ^ /blog/%1? [R=301,L]
@@ -52,6 +53,17 @@ AddType text/markdown .md
 
     RewriteCond %{THE_REQUEST} \s/+case-study-detail(?:\.php)?(\s|\?) [NC]
     RewriteRule ^ /case-studies? [R=301,L]
+
+    # 301 Redirect old "-in-delhi" URLs (HTML + .md) straight to the new /service/...-in-india URLs
+    RewriteRule ^(?:service/)?seo-company-in-delhi(\.md)?/?$ /service/seo-services-in-india$1 [R=301,L]
+    RewriteRule ^(?:service/)?(?:digital-marketing-company-in-delhi|company-in-delhi)/?$ /service/digital-marketing-company-in-india [R=301,L]
+    RewriteRule ^(?:service/)?([a-zA-Z0-9_-]+)-in-delhi(\.md)?/?$ /service/$1-in-india$2 [R=301,L]
+
+    # The files in service/ are page content files: never serve them directly as /service/xxx.php
+    # (the overview file redirects itself to its clean URL, so it is allowed through)
+    RewriteCond %{THE_REQUEST} \s/+[^?\s]*service/[^/?\s]+\.php[\s?] [NC]
+    RewriteRule ^service/(?!digital-marketing-company-in-india\.php)[^/]+\.php$ - [R=404,L]
+    RewriteRule ^service/(?!digital-marketing-company-in-india\.php)[^/]+\.php$ - [R=404,L]
 
     # ============================================================
     # Universal Markdown Document Routes (*.md & /md gateway)
@@ -71,27 +83,29 @@ AddType text/markdown .md
     RewriteCond %{REQUEST_URI} !^/markdown-router\.php
     RewriteRule (\.md$|^md/|^llms\.txt$|^sitemap\.xml$) markdown-router.php [L,QSA]
 
-    # 301 Redirect legacy service aliases to canonical root URLs
-    RewriteRule ^(?:services|company|service)/ppc(?:-paid-ads)?/?$ /ppc-company-in-delhi [R=301,L]
-    RewriteRule ^(?:services|company|service)/smo(?:-services)?/?$ /smo-company-in-delhi [R=301,L]
-    RewriteRule ^(?:services|company|service)/google-business-profile(?:-management)?/?$ /google-business-profile-company-in-delhi [R=301,L]
-    RewriteRule ^(?:services|company|service)/ecommerce-(?:management|marketplaces|acceleration)/?$ /ecommerce-management-company-in-delhi [R=301,L]
-    RewriteRule ^(?:services|company|service)/graphic-design/?$ /graphic-design-company-in-delhi [R=301,L]
-    RewriteRule ^(?:services|company|service)/(?:ui-ux-branding|brand-architecture|brand-creative-direction)/?$ /graphic-design-company-in-delhi [R=301,L]
-    RewriteRule ^(?:services|company|service)/seo(?:-services)?/?$ /seo-services-in-delhi [R=301,L]
-    RewriteRule ^(?:services|company|service)/digital-marketing(?:-seo)?/?$ /seo-services-in-delhi [R=301,L]
-    RewriteRule ^(?:services|company|service)/social-media-marketing/?$ /social-media-marketing-company-in-delhi [R=301,L]
-    RewriteRule ^(?:services|company|service)/product-photography/?$ /product-photography-company-in-delhi [R=301,L]
-    RewriteRule ^(?:services|company|service)/(?:video-editing|creative-video-production|creative-production)/?$ /video-editing-company-in-delhi [R=301,L]
-    RewriteRule ^(?:services|company|service)/(?:web-development|web-software-development|strategic-consulting|digital-engineering|ai-automation-workflows)/?$ /web-development-company-in-delhi [R=301,L]
-    RewriteRule ^(?:services|company|service)/cloud-it-consulting/?$ /web-development-company-in-delhi [R=301,L]
+    # 301 Redirect legacy service aliases to the canonical /service/... URLs
+    RewriteRule ^(?:services|company|service)/ppc(?:-paid-ads)?/?$ /service/ppc-company-in-india [R=301,L]
+    RewriteRule ^(?:services|company|service)/smo(?:-services)?/?$ /service/smo-company-in-india [R=301,L]
+    RewriteRule ^(?:services|company|service)/google-business-profile(?:-management)?/?$ /service/google-business-profile-company-in-india [R=301,L]
+    RewriteRule ^(?:services|company|service)/ecommerce-(?:management|marketplaces|acceleration)/?$ /service/ecommerce-management-company-in-india [R=301,L]
+    RewriteRule ^(?:services|company|service)/graphic-design/?$ /service/graphic-design-company-in-india [R=301,L]
+    RewriteRule ^(?:services|company|service)/(?:ui-ux-branding|brand-architecture|brand-creative-direction)/?$ /service/graphic-design-company-in-india [R=301,L]
+    RewriteRule ^(?:services|company|service)/seo(?:-services)?/?$ /service/seo-services-in-india [R=301,L]
+    RewriteRule ^(?:services|company|service)/digital-marketing(?:-seo)?/?$ /service/seo-services-in-india [R=301,L]
+    RewriteRule ^(?:services|company|service)/social-media-marketing/?$ /service/social-media-marketing-company-in-india [R=301,L]
+    RewriteRule ^(?:services|company|service)/product-photography/?$ /service/product-photography-company-in-india [R=301,L]
+    RewriteRule ^(?:services|company|service)/(?:video-editing|creative-video-production|creative-production)/?$ /service/video-editing-company-in-india [R=301,L]
+    RewriteRule ^(?:services|company|service)/(?:web-development|web-software-development|strategic-consulting|digital-engineering|ai-automation-workflows)/?$ /service/web-development-company-in-india [R=301,L]
+    RewriteRule ^(?:services|company|service)/cloud-it-consulting/?$ /service/web-development-company-in-india [R=301,L]
 
-    # 301 Redirect old SEO company variant to seo-services-in-delhi
-    RewriteRule ^seo-company-in-delhi/?$ /seo-services-in-delhi [R=301,L]
+    # 301 Redirect old SEO company variant to /service/seo-services-in-india
+    RewriteRule ^(?:service/)?seo-company-in-india/?$ /service/seo-services-in-india [R=301,L]
 
-    # 301 Redirect old services overview paths to canonical /services
-    RewriteRule ^digital-marketing-company-in-delhi/?$ /services [R=301,L]
-    RewriteRule ^(?:company-in-delhi|company)/?$ /services [R=301,L]
+    # Services overview page: canonical /service/digital-marketing-company-in-india -> service/digital-marketing-company-in-india.php
+    # Legacy /services, /services.php, /company, /company-in-india and /digital-marketing-company-in-india
+    # reach the same file, which 301-redirects them to the canonical URL (done in PHP so the
+    # redirect keeps the correct base path). Must stay ABOVE the generic service rules below.
+    RewriteRule ^(?:service/digital-marketing-company-in-india|digital-marketing-company-in-india|services|services\.php|company|company-in-india)/?$ service/digital-marketing-company-in-india.php [L,QSA]
 
     # 301 Redirect old /insights/{slug} to /blog/{slug}
     RewriteRule ^insights/([a-zA-Z0-9_-]+)/?$ /blog/$1 [R=301,L]
@@ -99,23 +113,21 @@ AddType text/markdown .md
     # 301 Redirect old /insights to /blog
     RewriteRule ^insights/?$ /blog [R=301,L]
 
-    # Clean Canonical Service URL Rewriting
+    # Canonical service pages: /service/{page-name} -> service-detail.php, which renders service/{page-name}.php
+    RewriteRule ^service/([a-zA-Z0-9_-]+)/?$ service-detail.php?slug=service/$1 [L,QSA]
+
+    # Old root service URLs (/seo-services-in-india, /xxx-company-in-india): service-detail.php 301-redirects them to /service/...
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^seo-services-in-delhi/?$ service-detail.php?slug=seo [L,QSA]
+    RewriteRule ^seo-services-in-india/?$ service-detail.php?slug=seo [L,QSA]
 
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^([a-zA-Z0-9_-]+)-company-in-delhi/?$ service-detail.php?slug=$1 [L,QSA]
+    RewriteRule ^([a-zA-Z0-9_-]+)-company-in-india/?$ service-detail.php?slug=$1 [L,QSA]
 
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^([a-zA-Z0-9_-]+)-services-in-delhi/?$ service-detail.php?slug=$1 [L,QSA]
-
-    # Clean Services Overview Rewriting: /services -> services.php
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^services/?$ services.php [L,QSA]
+    RewriteRule ^([a-zA-Z0-9_-]+)-services-in-india/?$ service-detail.php?slug=$1 [L,QSA]
 
     # Clean Blog Listing Rewriting: /blog -> insights.php
     RewriteCond %{REQUEST_FILENAME} !-f

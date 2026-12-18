@@ -26,7 +26,7 @@ $knownFiles = [
     'md/services.md' => [
         'category' => 'Institutional',
         'title' => 'Services Hub & Capabilities',
-        'endpoint' => '/services.md',
+        'endpoint' => '/service/digital-marketing-company-in-india.md',
         'can_reset' => true,
     ],
     'md/contact.md' => [

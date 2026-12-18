@@ -1,19 +1,19 @@
-# Digital Marketing Company in Delhi That Turns Clicks Into Customers
+# Digital Marketing Company in India That Turns Clicks Into Customers
 
-* Original page: https://demo.businesdoctor.com/services
+* Original page: https://demo.businesdoctor.com/service/digital-marketing-company-in-india
 * Page type: Service information
 
 ## Summary
 
-Business Doctor provides digital marketing services in Delhi NCR. We provide services like seo, social media marketing, content marketing, email marketing, lead generation, web development, graphic design, etc.
+Business Doctor provides digital marketing services in India. We provide services like seo, social media marketing, content marketing, email marketing, lead generation, web development, graphic design, etc.
 
 ## Content
 
-DIGITAL MARKETING SERVICES IN DELHI NCR
+DIGITAL MARKETING SERVICES IN INDIA
 
-# Digital Marketing Company in Delhi That Turns Clicks Into Customers
+# Digital Marketing Company in India That Turns Clicks Into Customers
 
-Business Doctor provides digital marketing services in Delhi NCR. We provide services like seo, social media marketing, content marketing, email marketing, lead generation, web development, graphic design, etc. We manage everything from website development to social media marketing. We customize everything according to your needs and your business's needs so that you get quality leads and potential customers.
+Business Doctor provides digital marketing services in India. We provide services like seo, social media marketing, content marketing, email marketing, lead generation, web development, graphic design, etc. We manage everything from website development to social media marketing. We customize everything according to your needs and your business's needs so that you get quality leads and potential customers.
 
 DISCIPLINE // 01 • Social Profile Architecture, Content Velocity & Organic Reach
 
@@ -33,7 +33,7 @@ Keyword-Optimized Social Bios & Hashtag Taxonomies
 
 Engagement Growth & Cross-Platform Viral Frameworks
 
-[View Full SMO Roadmap](https://demo.businesdoctor.com/smo-company-in-delhi) [Request Project Scope](https://demo.businesdoctor.com/contact.php?service=SMO+%E2%80%94+Social+Media+Optimization)
+[View Full SMO Roadmap](https://demo.businesdoctor.com/service/smo-company-in-india) [Request Project Scope](https://demo.businesdoctor.com/contact)
 
 PERFORMANCE BENCHMARKS
 
@@ -65,7 +65,7 @@ Weekly Product & Post Publishing with Direct CTAs
 
 Competitor Spam Invalidation & Category Optimization
 
-[View Full Google Business Profile Roadmap](https://demo.businesdoctor.com/google-business-profile-company-in-delhi) [Request Project Scope](https://demo.businesdoctor.com/contact.php?service=Google+Business+Profile+Management)
+[View Full Google Business Profile Roadmap](https://demo.businesdoctor.com/service/google-business-profile-company-in-india) [Request Project Scope](https://demo.businesdoctor.com/contact)
 
 PERFORMANCE BENCHMARKS
 
@@ -97,7 +97,7 @@ Negative Keyword Scrubbing & Zero-Ad-Waste Architecture
 
 Conversion API (CAPI) & Advanced Server-Side Attribution
 
-[View Full PPC / Paid Ads Roadmap](https://demo.businesdoctor.com/ppc-company-in-delhi) [Request Project Scope](https://demo.businesdoctor.com/contact.php?service=PPC+%2F+Paid+Ads)
+[View Full PPC / Paid Ads Roadmap](https://demo.businesdoctor.com/service/ppc-company-in-india) [Request Project Scope](https://demo.businesdoctor.com/contact)
 
 PERFORMANCE BENCHMARKS
 
@@ -129,7 +129,7 @@ Algorithmic Buy Box Defense & Margin Protection
 
 Multi-Channel Inventory Feed Synchronization & Logistics
 
-[View Full Ecommerce Management Roadmap](https://demo.businesdoctor.com/ecommerce-management-company-in-delhi) [Request Project Scope](https://demo.businesdoctor.com/contact.php?service=Ecommerce+Management)
+[View Full Ecommerce Management Roadmap](https://demo.businesdoctor.com/service/ecommerce-management-company-in-india) [Request Project Scope](https://demo.businesdoctor.com/contact)
 
 PERFORMANCE BENCHMARKS
 
@@ -161,7 +161,7 @@ Investor Pitch Decks, Corporate Brochures & Annual Reports
 
 Custom Vector Illustrations & Iconography Packages
 
-[View Full Graphic Design Roadmap](https://demo.businesdoctor.com/graphic-design-company-in-delhi) [Request Project Scope](https://demo.businesdoctor.com/contact.php?service=Graphic+Design)
+[View Full Graphic Design Roadmap](https://demo.businesdoctor.com/service/graphic-design-company-in-india) [Request Project Scope](https://demo.businesdoctor.com/contact)
 
 PERFORMANCE BENCHMARKS
 
@@ -193,7 +193,7 @@ High-Authority White-Hat Backlink Acquisition
 
 Advanced Schema.org JSON-LD Structured Data Deployment
 
-[View Full SEO Roadmap](https://demo.businesdoctor.com/seo-services-in-delhi) [Request Project Scope](https://demo.businesdoctor.com/contact.php?service=SEO+%E2%80%94+Search+Engine+Optimization)
+[View Full SEO Roadmap](https://demo.businesdoctor.com/service/seo-services-in-india) [Request Project Scope](https://demo.businesdoctor.com/contact)
 
 PERFORMANCE BENCHMARKS
 
@@ -225,7 +225,7 @@ Influencer Sourcing, Briefing & Campaign Management
 
 Performance Retargeting & Direct Messenger Lead Capture
 
-[View Full Social Media Marketing Roadmap](https://demo.businesdoctor.com/social-media-marketing-company-in-delhi) [Request Project Scope](https://demo.businesdoctor.com/contact.php?service=Social+Media+Marketing)
+[View Full Social Media Marketing Roadmap](https://demo.businesdoctor.com/service/social-media-marketing-company-in-india) [Request Project Scope](https://demo.businesdoctor.com/contact)
 
 PERFORMANCE BENCHMARKS
 
@@ -257,7 +257,7 @@ Professional Color Correction, Masking & Retouching
 
 High-Res Print-Ready & Web-Optimized Image Formats
 
-[View Full Product Photography Roadmap](https://demo.businesdoctor.com/product-photography-company-in-delhi) [Request Project Scope](https://demo.businesdoctor.com/contact.php?service=Product+Photography)
+[View Full Product Photography Roadmap](https://demo.businesdoctor.com/service/product-photography-company-in-india) [Request Project Scope](https://demo.businesdoctor.com/contact)
 
 PERFORMANCE BENCHMARKS
 
@@ -289,7 +289,7 @@ Advanced Color Grading, Foley Sound Design & Audio Mastering
 
 High-Converting Paid Social Video Ad Creatives (A/B Variations)
 
-[View Full Video Editing Roadmap](https://demo.businesdoctor.com/video-editing-company-in-delhi) [Request Project Scope](https://demo.businesdoctor.com/contact.php?service=Video+Editing)
+[View Full Video Editing Roadmap](https://demo.businesdoctor.com/service/video-editing-company-in-india) [Request Project Scope](https://demo.businesdoctor.com/contact)
 
 PERFORMANCE BENCHMARKS
 
@@ -321,7 +321,7 @@ Sub-Second Core Web Vitals Engineering (< 0.8s TTFB)
 
 Enterprise Security Hardening (OWASP Top 10 Standards)
 
-[View Full Web Development Roadmap](https://demo.businesdoctor.com/web-development-company-in-delhi) [Request Project Scope](https://demo.businesdoctor.com/contact.php?service=Web+Development)
+[View Full Web Development Roadmap](https://demo.businesdoctor.com/service/web-development-company-in-india) [Request Project Scope](https://demo.businesdoctor.com/contact)
 
 PERFORMANCE BENCHMARKS
 
@@ -337,10 +337,10 @@ MANAGED BY DEDICATED SENIOR TECH LEADS
 
 ## Need a Custom IT or Digital Marketing Solution for Your Business?
 
-Every business has different goals and we customise every project according to your needs because we believe that every business needs a different strategy to grow. Business Doctor is a digital marketing company in delhi that provides you with the best digital marketing services in delhi NCR
+Every business has different goals and we customise every project according to your needs because we believe that every business needs a different strategy to grow. Business Doctor is a digital marketing company in india that provides you with the best digital marketing services in india
 
 [Get a Project Consultation](https://demo.businesdoctor.com/contact) [Request Free Technical Audit](https://demo.businesdoctor.com/audit)
 
 ## Canonical URL
 
-https://demo.businesdoctor.com/services
+https://demo.businesdoctor.com/service/digital-marketing-company-in-india

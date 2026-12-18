@@ -12,6 +12,20 @@ if ($uri === '/md' || $uri === '/md/' || $uri === '/md/index' || $uri === '/md/i
     return true;
 }
 
+// 301 Redirect old "-in-delhi" URLs (HTML + .md) to the new "-in-india" URLs
+if (preg_match('#^/(?:service/)?([a-zA-Z0-9_-]+)-in-delhi(\.md)?/?$#', $uri, $dm)) {
+    $qs = !empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : '';
+    if ($dm[1] === 'seo-company') {
+        $target = '/service/seo-services-in-india' . ($dm[2] ?? '');
+    } elseif ($dm[1] === 'digital-marketing-company' || $dm[1] === 'company') {
+        $target = '/service/digital-marketing-company-in-india';
+    } else {
+        $target = '/service/' . $dm[1] . '-in-india' . ($dm[2] ?? '');
+    }
+    header("Location: " . $target . $qs, true, 301);
+    return true;
+}
+
 // ============================================================
 // Universal Discovery & Markdown Request Interception (*.md, /llms.txt, /sitemap.xml)
 // ============================================================
@@ -48,7 +62,7 @@ if (str_ends_with($uri, '.php') && !str_starts_with($uri, '/admin/') && !str_sta
         exit;
     }
     if ($uri === '/services.php') {
-        header("Location: /services" . $qs, true, 301);
+        header("Location: /service/digital-marketing-company-in-india" . $qs, true, 301);
         exit;
     }
     if ($uri === '/service-detail.php') {
@@ -57,7 +71,7 @@ if (str_ends_with($uri, '.php') && !str_starts_with($uri, '/admin/') && !str_sta
             $target = getServiceUrl($slug);
             header("Location: " . parse_url($target, PHP_URL_PATH), true, 301);
         } else {
-            header("Location: /services", true, 301);
+            header("Location: /service/digital-marketing-company-in-india", true, 301);
         }
         exit;
     }
@@ -102,48 +116,39 @@ if (str_ends_with($uri, '.php') && !str_starts_with($uri, '/admin/') && !str_sta
     exit;
 }
 
+// service/*.php are page content files: never serve them directly (the overview file redirects itself)
+if (preg_match('#^/service/[^/]+\.php$#', $uri) && $uri !== '/service/digital-marketing-company-in-india.php') {
+    http_response_code(404);
+    echo "404 Not Found";
+    return true;
+}
+
 // 3. Static physical files (assets, images, scripts, etc. - excluding .php handled above)
 if ($uri !== '/' && file_exists($file) && !is_dir($file)) {
     return false; // serve directly
 }
 
-// 4. Clean Canonical Individual Service URLs: /{slug}-company-in-delhi, /{slug}-services-in-delhi, /seo-services-in-delhi
-if (preg_match('#^/(seo-services-in-delhi|[a-zA-Z0-9_-]+-(?:company|services)-in-delhi)/?$#', $uri, $matches)) {
-    require_once __DIR__ . '/includes/functions.php';
-    $rawSlug = $matches[1];
-    $targetUrl = getServiceUrl($rawSlug);
-    $targetPath = parse_url($targetUrl, PHP_URL_PATH);
-    if ($uri !== $targetPath) {
-        $qs = !empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : '';
-        header("Location: " . $targetPath . $qs, true, 301);
-        return true;
-    }
-    $_GET['slug'] = $rawSlug;
+// 4. Services overview: canonical /service/digital-marketing-company-in-india (file service/digital-marketing-company-in-india.php).
+//    Legacy /services, /company, /company-in-india, /digital-marketing-company-in-india reach the same
+//    file, which 301-redirects every non-canonical URL itself.
+if (preg_match('#^/(?:service/digital-marketing-company-in-india|digital-marketing-company-in-india|services|company-in-india|company)/?$#', $uri)) {
+    require __DIR__ . '/service/digital-marketing-company-in-india.php';
+    return true;
+}
+
+// 5. Service pages: canonical /service/{page-name} (content file service/{page-name}.php)
+if (preg_match('#^/service/([a-zA-Z0-9_-]+)/?$#', $uri, $matches)) {
+    $_GET['slug'] = 'service/' . $matches[1];
     require __DIR__ . '/service-detail.php';
     return true;
 }
 
-// 5. Service 301 Permanent Redirects: /service/{slug}, /services/{slug}, /company/{slug} -> Canonical Root URL
-if (preg_match('#^/(?:service|services|company)/([a-zA-Z0-9_-]+)/?$#', $uri, $matches)) {
-    require_once __DIR__ . '/includes/functions.php';
-    $rawSlug = $matches[1];
-    $targetUrl = getServiceUrl($rawSlug);
-    $targetPath = parse_url($targetUrl, PHP_URL_PATH);
-    $qs = !empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : '';
-    header("Location: " . $targetPath . $qs, true, 301);
-    return true;
-}
-
-// /digital-marketing-company-in-delhi, /company-in-delhi, /company -> /services
-if (preg_match('#^/(?:digital-marketing-company-in-delhi|company-in-delhi|company)/?$#', $uri)) {
-    $qs = !empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : '';
-    header("Location: /services" . $qs, true, 301);
-    return true;
-}
-
-// Clean Services Overview: /services
-if ($uri === '/services' || $uri === '/services/') {
-    require __DIR__ . '/services.php';
+// Legacy service URLs (/services/{x}, /company/{x}, /{x}-company-in-india, /seo-services-in-india):
+// service-detail.php 301-redirects them to the canonical /service/{page-name}
+if (preg_match('#^/(?:services|company)/([a-zA-Z0-9_-]+)/?$#', $uri, $matches)
+    || preg_match('#^/(seo-services-in-india|[a-zA-Z0-9_-]+-(?:company|services)-in-india)/?$#', $uri, $matches)) {
+    $_GET['slug'] = $matches[1];
+    require __DIR__ . '/service-detail.php';
     return true;
 }
 

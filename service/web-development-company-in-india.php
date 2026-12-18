@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 $serviceName = 'Web Development';
 $serviceSlug = 'web-development';
-$consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
+$consultationUrl = appUrl('contact');
 ?>
 
 <!-- ============================================================
@@ -21,13 +21,13 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
       <div class="srv-col-12 srv-col-lg-6">
         <div class="srv-eyebrow">
           <span class="srv-eyebrow-dot"></span>
-          <span>WEBSITE DEVELOPMENT COMPANY IN DELHI</span>
+          <span>WEBSITE DEVELOPMENT COMPANY IN INDIA</span>
         </div>
         <h1 class="srv-hero-title">
-          Website Development Company in Delhi <span class="text-brand">for High-Performance Websites and Enterprise Software</span>
+          Website Development Company in India <span class="text-brand">for High-Performance Websites and Enterprise Software</span>
         </h1>
         <p class="srv-hero-desc">
-          Looking for a Website Development Company in Delhi specialising in high-Performance Websites and Enterprise Software? Businessdoctor is a company that designs user friendly, fast corporate websites, client portals and secure web applications for companies in Delhi. We build every website from scratch, not just a template. We use modern technologies like PHP 8+ and JavaScript to make your website fast and smooth. A user-friendly website leads to better Google rankings and more leads.
+          Looking for a Website Development Company in India specialising in high-Performance Websites and Enterprise Software? Businessdoctor is a company that designs user friendly, fast corporate websites, client portals and secure web applications for companies in India. We build every website from scratch, not just a template. We use modern technologies like PHP 8+ and JavaScript to make your website fast and smooth. A user-friendly website leads to better Google rankings and more leads.
         </p>
 
         <div class="srv-hero-actions">
@@ -198,7 +198,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>Capabilities</span>
       </div>
       <h2 class="srv-section-title">
-        Website Development Company in Delhi <span class="text-brand">offering High-Quality Solutions</span>
+        Website Development Company in India <span class="text-brand">offering High-Quality Solutions</span>
       </h2>
       <p class="srv-section-subtitle">
         Custom engineering tailored to your operational workflows, performance benchmarks, and commercial growth.
@@ -212,7 +212,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
         </div>
         <h3 class="srv-card-title">Custom Web Applications</h3>
-        <p class="srv-card-desc">Business doctor provides best website development services in Delhi and builds every web application from scratch according to your needs to provide a smooth user experience so that your brand becomes unforgettable.</p>
+        <p class="srv-card-desc">Business doctor provides best website development services in India and builds every web application from scratch according to your needs to provide a smooth user experience so that your brand becomes unforgettable.</p>
         <ul class="srv-card-list">
           <li>Strongly Typed</li>
           <li>Fast Server Execution</li>
@@ -337,7 +337,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         Our 6-Phase Website Development Process, <span class="text-brand">From Blueprint to Launch</span>
       </h2>
       <p class="srv-section-subtitle">
-        As a trusted website development company in Delhi, we follow a six-step process. We start with identifying and planning to understand your goals, then design a clean, mobile-friendly website. Our professional website developers in Delhi can build your website. Before release, we test everything on every device so that we can provide you with a smooth website, and after release, we stay with you to fix issues and help you grow. This is how our custom website development services turn into more leads for your business.
+        As a trusted website development company in India, we follow a six-step process. We start with identifying and planning to understand your goals, then design a clean, mobile-friendly website. Our professional website developers in India can build your website. Before release, we test everything on every device so that we can provide you with a smooth website, and after release, we stay with you to fix issues and help you grow. This is how our custom website development services turn into more leads for your business.
       </p>
     </div>
 
@@ -412,7 +412,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <div class="srv-step-number">06</div>
         <div class="srv-step-content">
           <h3 class="srv-step-title">6. SLA Support and Optimisations</h3>
-          <p class="srv-step-desc">As a website development company in Delhi we’ll continue to provide support to ensure your site runs quickly and securely.</p>
+          <p class="srv-step-desc">As a website development company in India we’ll continue to provide support to ensure your site runs quickly and securely.</p>
           <div class="srv-step-deliverables">
             <span class="srv-deliverable-label">Key Deliverables:</span>
             <span>24/7 Monitoring, Quarterly Security Audits, SLA Priority Support</span>
@@ -434,10 +434,10 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>WHY LEADING COMPANIES CHOOSE US</span>
       </div>
       <h2 class="srv-section-title">
-        Why Leading Companies Choose BusinessDoctor as Their <span class="text-brand">Website Development Company in Delhi</span>
+        Why Leading Companies Choose BusinessDoctor as Their <span class="text-brand">Website Development Company in India</span>
       </h2>
       <p class="srv-section-subtitle">
-        Leading companies choose BusinessDoctor as Their Website Development Company in Delhi. We are experts in bridging the gap between business strategy and technology. You get support from experienced experts without extra costs.
+        Leading companies choose BusinessDoctor as Their Website Development Company in India. We are experts in bridging the gap between business strategy and technology. You get support from experienced experts without extra costs.
       </p>
     </div>
 
@@ -474,8 +474,8 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
 
       <div class="srv-benefit-card">
         <div class="srv-benefit-badge">Direct Senior Engineer Access</div>
-        <h3 class="srv-benefit-title">Direct Access to Senior Website Developers in Delhi</h3>
-        <p class="srv-benefit-desc">You talk straight to the people who build your website. There are no middlemen and no junior developers learning on your project. Our senior website developers in Delhi answer your questions, explain things in simple words and give you quick updates. So you always know what is happening with your website.</p>
+        <h3 class="srv-benefit-title">Direct Access to Senior Website Developers in India</h3>
+        <p class="srv-benefit-desc">You talk straight to the people who build your website. There are no middlemen and no junior developers learning on your project. Our senior website developers in India answer your questions, explain things in simple words and give you quick updates. So you always know what is happening with your website.</p>
       </div>
     </div>
   </div>
@@ -492,10 +492,10 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>TOOL STACK</span>
       </div>
       <h2 class="srv-section-title">
-        Tools and Technologies Used by Our <span class="text-brand">Custom Web Development Company in Delhi</span>
+        Tools and Technologies Used by Our <span class="text-brand">Custom Web Development Company in India</span>
       </h2>
       <p class="srv-section-subtitle">
-        Tools used by Our Custom Web Development company in Delhi.
+        Tools used by Our Custom Web Development company in India.
       </p>
     </div>
 
@@ -554,10 +554,10 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>SECTOR EXPERTISE</span>
       </div>
       <h2 class="srv-section-title">
-        Web Development Company in Delhi for <span class="text-brand">High-Growth Sectors</span>
+        Web Development Company in India for <span class="text-brand">High-Growth Sectors</span>
       </h2>
       <p class="srv-section-subtitle">
-        Web Development Company in Delhi specialising in high growth industries.
+        Web Development Company in India specialising in high growth industries.
       </p>
     </div>
 
@@ -606,7 +606,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
         <span>FAQs</span>
       </div>
       <h2 class="srv-section-title">
-        Common Questions About <span class="text-brand">Website Development Services in Delhi</span>
+        Common Questions About <span class="text-brand">Website Development Services in India</span>
       </h2>
       <p class="srv-section-subtitle">
         Everything you need to know about our web development process, speed, security, and project timelines.
@@ -692,7 +692,7 @@ $consultationUrl = appUrl('contact?service=' . urlencode($serviceName));
               <span>TAKE THE NEXT STEP</span>
             </div>
             <h2 class="srv-cta-title">
-              Ready to Build with the Leading <span class="text-brand">Website Development Company in Delhi?</span>
+              Ready to Build with the Leading <span class="text-brand">Website Development Company in India?</span>
             </h2>
             <p class="srv-cta-lead">
               Schedule a discovery consultation with our senior software architects. We will analyze your system requirements, review existing codebases, and propose an optimal engineering blueprint.
