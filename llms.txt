@@ -36,15 +36,8 @@ This index links to Markdown versions intended for AI/LLM consumption. Listed UR
 - [The Speed Advantage: How Sub-Second Load Times Drive Search Rankings and Sales](https://demo.businesdoctor.com/blog/core-web-vitals-and-enterprise-valuation): An engineering-focused overview of Core Web Vitals, page speed, website architecture, and their relationship with search visibility and conversions.
 - [Why Increasing Ad Spend on a Slow, Broken Website Drains Your Marketing Budget](https://demo.businesdoctor.com/blog/the-symptom-trap-why-ad-spend-fails-broken-funnels): Explores why increasing paid media budgets cannot compensate for broken websites and conversion funnels.
 
-## Case Studies
-
-- [Scaling B2B Acquisition: 240% Demo Booking Growth for PayGuard](https://demo.businesdoctor.com/case-studies/fintech-saas-funnel-resuscitation): A FinTech SaaS case study covering website and funnel improvements, Google Ads and LinkedIn campaign restructuring, and increased demo bookings.
-- [Custom E-Commerce Architecture: Sub-Second Load & 162% Revenue Surge for AURA Atelier](https://demo.businesdoctor.com/case-studies/d2c-apparel-vital-infrastructure-overhaul): An e-commerce case study focused on custom storefront engineering, mobile performance, checkout improvements, and revenue growth.
-- [Marketplace Management & ROAS Scaling: 4.6x Ad Return for Apex Industrial](https://demo.businesdoctor.com/case-studies/multichannel-retail-marketplace-dominance): A marketplace growth case study covering Amazon and Flipkart catalogue optimization, Buy Box protection, and advertising performance.
-
 ## Important Website Links
 
 - [Services](https://demo.businesdoctor.com/service/digital-marketing-company-in-india)
 - [Blog listing](https://demo.businesdoctor.com/blog)
-- [Case studies listing](https://demo.businesdoctor.com/case-studies)
 - [Contact](https://demo.businesdoctor.com/contact)

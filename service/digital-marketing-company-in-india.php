@@ -135,7 +135,6 @@ require_once dirname(__DIR__) . '/includes/header.php';
     </div>
     <div class="final-cta-actions">
       <a class="banner-cta magnetic" href="<?= appUrl('contact') ?>">Get a Project Consultation <i>&nearr;</i></a>
-      <a class="final-secondary magnetic" href="<?= appUrl('case-studies') ?>">View Client Case Studies <span>&nearr;</span></a>
     </div>
   </div>
 </section>

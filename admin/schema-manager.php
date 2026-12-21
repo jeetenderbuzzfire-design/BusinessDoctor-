@@ -37,8 +37,11 @@ $search = trim($_GET['search'] ?? '');
 $filterType = trim($_GET['type'] ?? '');
 $filterStatus = trim($_GET['status'] ?? '');
 
+// Case studies section was removed: keep its old schema rows out of the manager
+$livePagesSql = "page_key NOT IN ('case-studies', 'case-study-detail')";
+
 // Fetch all schemas from DB
-$query = "SELECT * FROM page_schemas WHERE 1=1";
+$query = "SELECT * FROM page_schemas WHERE $livePagesSql";
 $params = [];
 
 if ($search !== '') {
@@ -63,9 +66,9 @@ $stmt->execute($params);
 $schemas = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 // Metrics
-$totalActive = (int)$pdo->query("SELECT COUNT(*) FROM page_schemas WHERE status = 'active'")->fetchColumn();
-$totalDraft = (int)$pdo->query("SELECT COUNT(*) FROM page_schemas WHERE status = 'draft'")->fetchColumn();
-$totalSchemas = (int)$pdo->query("SELECT COUNT(*) FROM page_schemas")->fetchColumn();
+$totalActive = (int)$pdo->query("SELECT COUNT(*) FROM page_schemas WHERE status = 'active' AND $livePagesSql")->fetchColumn();
+$totalDraft = (int)$pdo->query("SELECT COUNT(*) FROM page_schemas WHERE status = 'draft' AND $livePagesSql")->fetchColumn();
+$totalSchemas = (int)$pdo->query("SELECT COUNT(*) FROM page_schemas WHERE $livePagesSql")->fetchColumn();
 
 $supportedPages = getSupportedSchemaPages();
 $totalSupportedPages = count($supportedPages);
@@ -124,18 +127,6 @@ $requiredMatrix = [
         'required' => ['Organization', 'BreadcrumbList', 'Blog', 'FAQPage'],
         'notes' => ['FAQPage' => 'Draft: Auto-activates when question-and-answer pairs exist in article body']
     ],
-    'case-studies' => [
-        'name' => 'Case Studies Listing',
-        'url' => '/case-studies',
-        'required' => ['Organization', 'BreadcrumbList', 'Service'],
-        'notes' => []
-    ],
-    'case-study-detail' => [
-        'name' => 'Individual Case Study',
-        'url' => '/case-studies/{slug}',
-        'required' => ['Organization', 'BreadcrumbList', 'Article'],
-        'notes' => []
-    ],
     'service-detail' => [
         'name' => 'Individual Service',
         'url' => '/service/seo-services-in-india | /service/{slug}-company-in-india',
@@ -145,7 +136,7 @@ $requiredMatrix = [
 ];
 
 // Build audit map of configured types per page_key (Strict exact matching, no cross-type aliasing)
-$allDbSchemas = $pdo->query("SELECT id, page_key, schema_type, status FROM page_schemas")->fetchAll(PDO::FETCH_ASSOC);
+$allDbSchemas = $pdo->query("SELECT id, page_key, schema_type, status FROM page_schemas WHERE $livePagesSql")->fetchAll(PDO::FETCH_ASSOC);
 $configuredByType = [];
 foreach ($allDbSchemas as $ds) {
     $configuredByType[$ds['page_key']][$ds['schema_type']] = $ds;
@@ -176,7 +167,7 @@ foreach ($requiredMatrix as $pk => $mItem) {
         }
     }
 }
-$totalInactive = (int)$pdo->query("SELECT COUNT(*) FROM page_schemas WHERE status = 'inactive'")->fetchColumn();
+$totalInactive = (int)$pdo->query("SELECT COUNT(*) FROM page_schemas WHERE status = 'inactive' AND $livePagesSql")->fetchColumn();
 
 $seoSyncStatus = SeoSyncEngine::getSyncStatus();
 $pageTitle = 'Schema Management CMS';
@@ -369,7 +360,7 @@ require_once __DIR__ . '/includes/header.php';
         <span class="status-pill status-pill-active" style="font-size: 0.72rem; padding: 2px 8px;">Synchronized</span>
       </div>
       <p style="color: var(--adm-text-muted); font-size: 0.84rem; margin: 0; max-width: 760px;">
-        Centrally automates and keeps 100% in sync: <strong>sitemap.xml</strong>, dynamic <strong>Schema.org JSON-LD</strong>, <strong>llms.txt</strong>, and page-level <strong>Markdown mirrors (*.md)</strong>. Triggers automatically on blog or case study creation, edit, publish, or trash operations.
+        Centrally automates and keeps 100% in sync: <strong>sitemap.xml</strong>, dynamic <strong>Schema.org JSON-LD</strong>, <strong>llms.txt</strong>, and page-level <strong>Markdown mirrors (*.md)</strong>. Triggers automatically on blog creation, edit, publish, or trash operations.
       </p>
     </div>
 
@@ -485,8 +476,6 @@ require_once __DIR__ . '/includes/header.php';
       <span style="color: #B8C7D9;"><?= $seoSyncStatus['metrics']['static_pages'] ?> Static</span>
       <span style="color: rgba(255,255,255,0.2);">|</span>
       <span style="color: #B8C7D9;"><?= $seoSyncStatus['metrics']['services'] ?> Services</span>
-      <span style="color: rgba(255,255,255,0.2);">|</span>
-      <span style="color: #B8C7D9;"><?= $seoSyncStatus['metrics']['case_studies'] ?> Cases</span>
       <span style="color: rgba(255,255,255,0.2);">|</span>
       <span style="color: #B8C7D9;"><?= $seoSyncStatus['metrics']['insights'] ?> Insights</span>
     </div>

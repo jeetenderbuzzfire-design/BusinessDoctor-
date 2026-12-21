@@ -86,19 +86,6 @@ $canonicalUrl = getServiceUrl($practice['slug']);
 $pageTitle = $practice['name'] . ' — BusinessDoctor Enterprise Capabilities';
 $pageDescription = $practice['summary'];
 
-// Get related case study if available
-$relatedCase = null;
-try {
-    $pdo = Database::getConnection();
-    $stmt = $pdo->prepare("SELECT * FROM case_studies WHERE practice_area LIKE ? LIMIT 1");
-    $stmt->execute(['%' . $practice['short_title'] . '%']);
-    $relatedCase = $stmt->fetch();
-    if (!$relatedCase) {
-        $stmt = $pdo->query("SELECT * FROM case_studies LIMIT 1");
-        $relatedCase = $stmt->fetch();
-    }
-} catch (Exception $e) {}
-
 // Page content file has the same name as the URL: service/{page-name}.php
 $servicePartial = getServiceContentFile($practice['slug']);
 $serviceHtml = file_exists($servicePartial) ? (string)file_get_contents($servicePartial) : '';

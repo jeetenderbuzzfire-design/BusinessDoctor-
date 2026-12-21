@@ -40,18 +40,6 @@ function getSupportedSchemaPages(): array
             'recommended_types' => ['Service', 'BreadcrumbList', 'Organization'],
             'is_dynamic' => true
         ],
-        'case-studies' => [
-            'name' => 'Case Studies Listing',
-            'url' => '/case-studies',
-            'recommended_types' => ['WebPage', 'BreadcrumbList', 'Organization'],
-            'is_dynamic' => false
-        ],
-        'case-study-detail' => [
-            'name' => 'Individual Case Study Pages',
-            'url' => '/case-studies/{slug}',
-            'recommended_types' => ['Article', 'BreadcrumbList', 'Organization'],
-            'is_dynamic' => true
-        ],
         'insights' => [
             'name' => 'Perspectives & Blog Listing',
             'url' => '/blog',
@@ -99,12 +87,6 @@ function detectCurrentPageKey(): string
         if ($reqPath === '/contact' || $reqPath === '/contact/') {
             return 'contact';
         }
-        if ($reqPath === '/case-studies' || $reqPath === '/case-studies/') {
-            return 'case-studies';
-        }
-        if (preg_match('#^/case-studies/([a-zA-Z0-9_-]+)#', $reqPath)) {
-            return 'case-study-detail';
-        }
         if ($reqPath === '/' || $reqPath === '') {
             return 'home';
         }
@@ -121,10 +103,6 @@ function detectCurrentPageKey(): string
             return 'services';
         case 'service-detail.php':
             return 'service-detail';
-        case 'case-studies.php':
-            return 'case-studies';
-        case 'case-study-detail.php':
-            return 'case-study-detail';
         case 'insights.php':
         case 'blog.php':
             return 'insights';
@@ -631,7 +609,6 @@ function renderPageSchemas(?string $pageKey = null, array $contextData = []): st
             '/insights.php' => '/blog',
             '/about.php' => '/about',
             '/contact.php' => '/contact',
-            '/case-studies.php' => '/case-studies',
             'services.php' => 'service/digital-marketing-company-in-india',
             'insights.php' => 'blog',
             '/company-in-india' => '/service/digital-marketing-company-in-india'
@@ -749,32 +726,12 @@ function renderPageSchemas(?string $pageKey = null, array $contextData = []): st
                     'name' => $articleTitle ?: 'Service Detail',
                     'item' => $canonicalUrl
                 ];
-            } elseif ($pageKey === 'case-study-detail') {
-                $breadcrumbItems[] = [
-                    '@type' => 'ListItem',
-                    'position' => 2,
-                    'name' => 'Case Studies',
-                    'item' => $baseUrl . '/case-studies'
-                ];
-                $breadcrumbItems[] = [
-                    '@type' => 'ListItem',
-                    'position' => 3,
-                    'name' => $articleTitle ?: 'Case Study Detail',
-                    'item' => $canonicalUrl
-                ];
             } elseif ($pageKey === 'services') {
                 $breadcrumbItems[] = [
                     '@type' => 'ListItem',
                     'position' => 2,
                     'name' => 'Services Portfolio',
                     'item' => $baseUrl . '/service/digital-marketing-company-in-india'
-                ];
-            } elseif ($pageKey === 'case-studies') {
-                $breadcrumbItems[] = [
-                    '@type' => 'ListItem',
-                    'position' => 2,
-                    'name' => 'Case Studies',
-                    'item' => $baseUrl . '/case-studies'
                 ];
             } elseif ($pageKey === 'insights') {
                 $breadcrumbItems[] = [

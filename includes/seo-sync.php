@@ -62,14 +62,6 @@ class SeoSyncEngine
                 'description' => 'Targeted growth solutions for businesses in India: SMO, Google Business Profile Management, PPC / Paid Ads, Ecommerce Management, Graphic Design, SEO, Social Media Marketing, Product Photography, Video Editing, and Web Development.'
             ],
             [
-                'loc' => '/case-studies',
-                'file' => 'case-studies.php',
-                'priority' => '0.8',
-                'changefreq' => 'weekly',
-                'title' => 'Client Case Studies & Proven Results',
-                'description' => 'Real-world enterprise case studies showcasing measurable outcomes, revenue growth, and architectural turnarounds.'
-            ],
-            [
                 'loc' => '/blog',
                 'file' => 'insights.php',
                 'priority' => '0.8',
@@ -112,25 +104,6 @@ class SeoSyncEngine
         $path = (string)parse_url(getServiceUrl($slug), PHP_URL_PATH);
         $canonical = basename(trim($path, '/'));
         return $canonical !== '' ? $canonical : $slug;
-    }
-
-    /**
-     * Fetch published case studies from SQLite database
-     */
-    public static function getPublishedCaseStudies(): array
-    {
-        try {
-            $pdo = Database::getConnection();
-            $stmt = $pdo->query("
-                SELECT * FROM case_studies 
-                WHERE status = 'published' AND is_deleted = 0 
-                ORDER BY sort_order ASC, id DESC
-            ");
-            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
-        } catch (Exception $e) {
-            error_log("SeoSyncEngine::getPublishedCaseStudies error: " . $e->getMessage());
-            return [];
-        }
     }
 
     /**
@@ -193,22 +166,6 @@ class SeoSyncEngine
             $xml[] = '  </url>';
         }
 
-        // 3. Case Studies (Canonical URLs: /case-studies/{slug})
-        foreach (self::getPublishedCaseStudies() as $case) {
-            $caseSlug = $case['slug'];
-            $loc = getCaseStudyUrl($caseSlug);
-            if (!str_starts_with($loc, $baseUrl)) {
-                $loc = $baseUrl . parse_url($loc, PHP_URL_PATH);
-            }
-            $lastmod = !empty($case['updated_at']) ? date('Y-m-d', strtotime((string)$case['updated_at'])) : (!empty($case['created_at']) ? date('Y-m-d', strtotime((string)$case['created_at'])) : $today);
-            $xml[] = '  <url>';
-            $xml[] = '    <loc>' . htmlspecialchars($loc) . '</loc>';
-            $xml[] = '    <lastmod>' . $lastmod . '</lastmod>';
-            $xml[] = '    <changefreq>monthly</changefreq>';
-            $xml[] = '    <priority>0.7</priority>';
-            $xml[] = '  </url>';
-        }
-
         // 4. Insights / Blogs (Canonical URLs: /blog/{slug})
         foreach (self::getPublishedInsights() as $insight) {
             $insightSlug = $insight['slug'];
@@ -241,7 +198,6 @@ class SeoSyncEngine
         $tagline = defined('APP_TAGLINE') ? APP_TAGLINE : 'Engineering Technology. Accelerating Digital Growth.';
 
         $insights = self::getPublishedInsights();
-        $cases = self::getPublishedCaseStudies();
 
         $lines = [];
         $lines[] = "# {$appName}";
@@ -286,27 +242,8 @@ class SeoSyncEngine
             }
         }
         $lines[] = "";
-        $lines[] = "## Client Case Studies & Proven Results";
-        if (empty($cases)) {
-            $lines[] = "- No published case studies available at this time.";
-        } else {
-            foreach ($cases as $c) {
-                $title = trim($c['title']);
-                $slug = $c['slug'];
-                $industry = $c['industry'] ?: ($c['client_industry'] ?: 'Enterprise');
-                $baseline = $c['baseline_metric'] ?? '';
-                $outcome = $c['outcome_metric'] ?? '';
-                $metricText = ($baseline && $outcome) ? " ({$baseline} → {$outcome})" : ($outcome ? " ({$outcome})" : "");
-                $desc = !empty($c['challenge']) ? trim(preg_replace('/\s+/', ' ', strip_tags($c['challenge']))) : 'Enterprise implementation and performance turnaround.';
-                if (mb_strlen($desc) > 140) {
-                    $desc = mb_substr($desc, 0, 137) . '...';
-                }
-                $lines[] = "- [{$title}]({$baseUrl}/case-studies/{$slug}): [{$industry}]{$metricText} {$desc}";
-            }
-        }
-        $lines[] = "";
         $lines[] = "## Public Tools & Resources";
-        $lines[] = "- [XML Sitemap]({$baseUrl}/sitemap.xml): Complete search engine index containing verified canonical URLs for all public pages, services, articles, and case studies.";
+        $lines[] = "- [XML Sitemap]({$baseUrl}/sitemap.xml): Complete search engine index containing verified canonical URLs for all public pages, services and articles.";
 
         return implode("\n", $lines) . "\n";
     }
@@ -396,56 +333,6 @@ class SeoSyncEngine
     }
 
     /**
-     * Case study specific diagrams and tech stack metadata
-     */
-    public static function getCaseSpecifics(string $slug): array
-    {
-        static $caseSpecifics = [
-            'fintech-saas-funnel-resuscitation' => [
-                'supp_src' => 'uploads/cases/fintech-payment-pipeline-diagram.svg',
-                'supp_alt' => 'Automated FinTech Onboarding & Payment Architecture (Illustrative Schematic)',
-                'supp_caption' => 'Exhibit B — Zero-friction client provisioning flow replacing legacy manual verification gates.',
-                'supp_badge' => 'INTEGRATION TOPOLOGY',
-                'tech_stack' => ['Next.js 14 App Router', 'Stripe Issuing & Vault API', 'Redis Enterprise Idempotency', 'Cloudflare Edge SSR', 'PostgreSQL Timescale', 'Tailwind CSS Design System', 'Plaid KYC Webhooks'],
-                'workflow' => [
-                    ['step' => '01', 'title' => 'Diagnostic Funnel Telemetry', 'desc' => 'Instrumented full session recordings and micro-latency timers to identify exact user drop-off during payment collection.'],
-                    ['step' => '02', 'title' => 'Decoupled Micro-Auth Engine', 'desc' => 'Architected asynchronous KYC bureau checks and tokenized Stripe vaulting to reduce user friction from 7 screens to 1.'],
-                    ['step' => '03', 'title' => 'Edge Canary Deployment', 'desc' => 'Deployed new conversion funnel on Cloudflare Workers edge nodes with automated rollback thresholds and continuous health checks.'],
-                    ['step' => '04', 'title' => 'Outcome Verification', 'desc' => 'Validated +312% pipeline lift and $908 customer acquisition cost reduction across 90 days of live production traffic.']
-                ]
-            ],
-            'd2c-apparel-vital-infrastructure-overhaul' => [
-                'supp_src' => 'uploads/cases/d2c-inventory-routing-topology.svg',
-                'supp_alt' => 'D2C Edge Distribution & Multi-Warehouse Routing Topology (Illustrative Schematic)',
-                'supp_caption' => 'Exhibit B — Decoupled edge caching and asynchronous inventory routing across regional fulfillment hubs.',
-                'supp_badge' => 'EDGE TOPOLOGY',
-                'tech_stack' => ['Headless Hydrogen React PWA', 'Shopify Storefront API', 'Cloudflare Workers & KV', 'Redis Order Queue', 'Fastly Image Transcoding', 'Kaviyo Event Webhooks', 'ERP Real-Time Inventory Sync'],
-                'workflow' => [
-                    ['step' => '01', 'title' => 'Stress-Testing & Concurrency Audit', 'desc' => 'Simulated 50,000 concurrent checkout sessions to isolate database locks and slow liquid template compilation.'],
-                    ['step' => '02', 'title' => 'Headless Composable Re-Platforming', 'desc' => 'Built ultra-fast React PWA with optimistic cart state and sub-second catalog hydration on global CDN edge.'],
-                    ['step' => '03', 'title' => 'Real-Time Inventory Lock Engine', 'desc' => 'Engineered distributed Redis queuing to synchronize warehouse inventory levels with zero race conditions.'],
-                    ['step' => '04', 'title' => 'Peak Flash Sale Delivery', 'desc' => 'Achieved 99.98% uptime and processed 18,500 transactions per minute during peak BFCM event without a single dropped cart.']
-                ]
-            ],
-            'multichannel-retail-marketplace-dominance' => [
-                'supp_src' => 'uploads/cases/omnichannel-catalog-sync-architecture.svg',
-                'supp_alt' => 'Omnichannel Feed Pipeline & Rate-Limiting Architecture (Illustrative Schematic)',
-                'supp_caption' => 'Exhibit B — Asynchronous data processing pipeline ensuring continuous catalog integrity across merchant APIs.',
-                'supp_badge' => 'PIPELINE SCHEMATIC',
-                'tech_stack' => ['Amazon SP-API v2', 'Walmart Marketplace REST', 'eBay Trading API', 'Node.js Event Bus', 'RabbitMQ Distributed Queue', 'Elasticsearch Master Catalog', 'Automated Margin Repricer'],
-                'workflow' => [
-                    ['step' => '01', 'title' => 'Catalog Synchronization Audit', 'desc' => 'Audited multi-platform SKU drift, out-of-sync inventory feeds, and algorithmic pricing margin discrepancies.'],
-                    ['step' => '02', 'title' => 'Central Master PIM Bus', 'desc' => 'Unified 48,000 SKUs into a canonical master database with automated channel-specific taxonomy formatting.'],
-                    ['step' => '03', 'title' => 'Dynamic Margin Repricing Engine', 'desc' => 'Built algorithmic repricing bot with margin safety floors to continuously win Buy Box placement against third-party sellers.'],
-                    ['step' => '04', 'title' => 'Continuous Automation', 'desc' => 'Reduced catalog sync latency from 4 hours to 8 seconds, capturing 84% Buy Box share across top revenue categories.']
-                ]
-            ]
-        ];
-
-        return $caseSpecifics[$slug] ?? [];
-    }
-
-    /**
      * Generate individual Markdown document for a published blog/insight
      */
     public static function generateBlogMarkdown(array $blog): string
@@ -496,129 +383,6 @@ class SeoSyncEngine
         $lines[] = "";
         $lines[] = "---";
         $lines[] = "*Published by [BusinessDoctor]({$baseUrl}) — Engineering Technology. Accelerating Digital Growth.*";
-        $lines[] = "";
-
-        return implode("\n", $lines);
-    }
-
-    /**
-     * Generate individual Markdown document for a published case study
-     */
-    public static function generateCaseStudyMarkdown(array $case): string
-    {
-        $baseUrl = self::getBaseUrl();
-        $slug = $case['slug'];
-        $title = trim($case['title'] ?? 'Enterprise Client Turnaround');
-        $client = trim($case['client_name'] ?? 'Confidential Enterprise Client');
-        $industry = trim($case['industry'] ?: ($case['client_industry'] ?: 'Enterprise'));
-        $practice = trim($case['service_category'] ?: ($case['practice_area'] ?: 'Digital Practice'));
-        $canonicalUrl = $baseUrl . '/case-studies/' . urlencode($slug);
-        $cleanMdUrl = $baseUrl . '/case-studies/' . urlencode($slug) . '.md';
-        $mdUrl = $baseUrl . '/md/case-studies/' . urlencode($slug) . '.md';
-        $summary = trim($case['project_summary'] ?? '');
-        $baseline = trim($case['baseline_metric'] ?? '');
-        $outcome = trim($case['outcome_metric'] ?? '');
-        $metricLabel = trim($case['metric_label'] ?? '');
-
-        $spec = self::getCaseSpecifics($slug);
-
-        $lines = [];
-        $lines[] = "# {$title}";
-        $lines[] = "";
-        if (!empty($summary)) {
-            $lines[] = "> " . trim(preg_replace('/\s+/', ' ', strip_tags($summary)));
-            $lines[] = "";
-        }
-        $lines[] = "## Case Study Overview";
-        $lines[] = "- **Client**: {$client}";
-        $lines[] = "- **Industry**: {$industry}";
-        $lines[] = "- **Practice Area**: {$practice}";
-        if ($baseline || $outcome) {
-            $lines[] = "- **Quantifiable Metric Shift**: `{$baseline}` → `{$outcome}`" . ($metricLabel ? " ({$metricLabel})" : "");
-        }
-        $lines[] = "- **Canonical Web URL**: [{$canonicalUrl}]({$canonicalUrl})";
-        $lines[] = "- **Clean Markdown URL**: [{$cleanMdUrl}]({$cleanMdUrl})";
-        $lines[] = "- **Central Markdown URL**: [{$mdUrl}]({$mdUrl})";
-        $lines[] = "";
-
-        if (!empty($case['featured_image'])) {
-            $imgSrc = $case['featured_image'];
-            $imgUrl = str_starts_with($imgSrc, 'http') ? $imgSrc : ($baseUrl . '/' . ltrim($imgSrc, '/'));
-            $alt = !empty($case['cover_image_alt']) ? $case['cover_image_alt'] : $title;
-            $lines[] = "![{$alt}]({$imgUrl})";
-            $lines[] = "";
-        }
-        $lines[] = "---";
-        $lines[] = "";
-
-        if (!empty($case['challenge'])) {
-            $lines[] = "## 01 // Challenge & Operational Bottlenecks";
-            $lines[] = "### Critical Operational & Revenue Roadblocks";
-            $lines[] = self::htmlToMarkdown($case['challenge']);
-            $lines[] = "";
-        }
-
-        if (!empty($case['solution']) || !empty($case['prescription'])) {
-            $lines[] = "## 02 // Strategic Solution & Engineering Execution";
-            $lines[] = "### Prescribed Engineering Architecture";
-            $lines[] = self::htmlToMarkdown($case['solution'] ?: $case['prescription']);
-            $lines[] = "";
-        }
-
-        if (!empty($spec['supp_src'])) {
-            $lines[] = "## 03 // Supporting Architectural Blueprint";
-            $lines[] = "### Deployed System Topology";
-            $diagUrl = str_starts_with($spec['supp_src'], 'http') ? $spec['supp_src'] : ($baseUrl . '/' . ltrim($spec['supp_src'], '/'));
-            $lines[] = "![{$spec['supp_alt']}]({$diagUrl})";
-            $lines[] = "";
-            $lines[] = "*{$spec['supp_caption']}* `[Badge: {$spec['supp_badge']}]`";
-            $lines[] = "";
-        }
-
-        if (!empty($spec['tech_stack'])) {
-            $lines[] = "## 04 // Technical Stack Deployed";
-            $lines[] = "### Tools & Technologies Deployed";
-            foreach ($spec['tech_stack'] as $t) {
-                $lines[] = "- `{$t}`";
-            }
-            $lines[] = "";
-        }
-
-        if (!empty($spec['workflow'])) {
-            $lines[] = "## 05 // Project Delivery Workflow";
-            $lines[] = "### Execution & Delivery Methodology";
-            foreach ($spec['workflow'] as $wf) {
-                $lines[] = "#### Stage {$wf['step']}: {$wf['title']}";
-                $lines[] = $wf['desc'];
-                $lines[] = "";
-            }
-        }
-
-        if (!empty($case['implementation'])) {
-            $lines[] = "## 06 // Implementation & Hardening Notes";
-            $lines[] = self::htmlToMarkdown($case['implementation']);
-            $lines[] = "";
-        }
-
-        if (!empty($case['results']) || !empty($case['result_description'])) {
-            $lines[] = "## 07 // Quantifiable Business Outcomes";
-            $lines[] = "### Long-Term Business & Technical Impact";
-            $lines[] = self::htmlToMarkdown($case['results'] ?: $case['result_description']);
-            $lines[] = "";
-        }
-
-        if (!empty($case['quote_text'])) {
-            $quoteAuthor = $case['quote_author'] ?? 'Executive Sponsor';
-            $quoteTitle = !empty($case['quote_title']) ? ', ' . $case['quote_title'] : '';
-            $lines[] = "## Executive Client Verification";
-            $lines[] = "> \"{$case['quote_text']}\"";
-            $lines[] = "> ";
-            $lines[] = "> — **{$quoteAuthor}**{$quoteTitle}";
-            $lines[] = "";
-        }
-
-        $lines[] = "---";
-        $lines[] = "*Documented by [BusinessDoctor]({$baseUrl}) Client Turnaround Practice.*";
         $lines[] = "";
 
         return implode("\n", $lines);
@@ -1053,63 +817,6 @@ MD;
                 $iLines[] = "*Published by [BusinessDoctor]({$baseUrl}) Editorial & Engineering Staff.*";
                 return implode("\n", $iLines);
 
-            case 'case-studies':
-                $cases = self::getPublishedCaseStudies();
-                $cLines = [];
-                $cLines[] = "# Client Case Studies & Proven Results";
-                $cLines[] = "";
-                $cLines[] = "> Measurable outcomes, revenue acceleration, and architectural turnarounds for enterprise clients across FinTech, D2C Apparel, and Multichannel Retail.";
-                $cLines[] = "";
-                $cLines[] = "## Case Studies Index & Digital Resources";
-                $cLines[] = "- **Canonical Web URL**: [{$baseUrl}/case-studies]({$baseUrl}/case-studies)";
-                $cLines[] = "- **Clean Markdown URL**: [{$baseUrl}/case-studies.md]({$baseUrl}/case-studies.md)";
-                $cLines[] = "- **Central Markdown URL**: [{$baseUrl}/md/case-studies.md]({$baseUrl}/md/case-studies.md)";
-                $cLines[] = "- **Master Markdown Index**: [{$baseUrl}/md]({$baseUrl}/md)";
-                $cLines[] = "- **Published Case Studies**: " . count($cases) . " documented client turnarounds";
-                $cLines[] = "";
-                $cLines[] = "---";
-                $cLines[] = "";
-                $cLines[] = "## Documented Enterprise Transformations";
-                $cLines[] = "";
-
-                if (empty($cases)) {
-                    $cLines[] = "No client case studies are currently published.";
-                } else {
-                    foreach ($cases as $c) {
-                        $title = trim($c['title']);
-                        $slug = $c['slug'];
-                        $client = $c['client_name'] ?? 'Confidential Enterprise Client';
-                        $industry = $c['industry'] ?: ($c['client_industry'] ?: 'Enterprise');
-                        $practice = $c['service_category'] ?: ($c['practice_area'] ?: 'Digital Practice');
-                        $baseline = $c['baseline_metric'] ?? '';
-                        $outcome = $c['outcome_metric'] ?? '';
-                        $metricLabel = $c['metric_label'] ?? '';
-                        $webUrl = "{$baseUrl}/case-studies/{$slug}";
-                        $cleanMdUrl = "{$baseUrl}/case-studies/{$slug}.md";
-                        $centralMdUrl = "{$baseUrl}/md/case-studies/{$slug}.md";
-
-                        $cLines[] = "### {$title}";
-                        $cLines[] = "- **Client**: {$client}";
-                        $cLines[] = "- **Industry**: {$industry} | **Discipline**: {$practice}";
-                        if ($baseline || $outcome) {
-                            $cLines[] = "- **Quantifiable Metric Shift**: `{$baseline}` → `{$outcome}`" . ($metricLabel ? " ({$metricLabel})" : "");
-                        }
-                        $cLines[] = "- **Canonical Web URL**: [{$webUrl}]({$webUrl})";
-                        $cLines[] = "- **Clean Markdown URL**: [{$cleanMdUrl}]({$cleanMdUrl})";
-                        $cLines[] = "- **Central Markdown URL**: [{$centralMdUrl}]({$centralMdUrl})";
-                        if (!empty($c['project_summary'])) {
-                            $cLines[] = "";
-                            $cLines[] = "**Project Executive Summary:**";
-                            $cLines[] = trim(preg_replace('/\s+/', ' ', strip_tags($c['project_summary'])));
-                        }
-                        $cLines[] = "";
-                    }
-                }
-
-                $cLines[] = "---";
-                $cLines[] = "*Documented by [BusinessDoctor]({$baseUrl}) Client Turnaround Practice.*";
-                return implode("\n", $cLines);
-
             case 'home':
             default:
                 return <<<MD
@@ -1234,16 +941,6 @@ At Business Doctor, a trusted digital marketing company in India, we provide eve
 
 ---
 
-## 08 // Real Results: Documented Enterprise Case Studies
-- **[FinTech SaaS Funnel Resuscitation]({$baseUrl}/case-studies/fintech-saas-funnel-resuscitation)**: Replaced a broken 7-step onboarding process with asynchronous micro-auth and Stripe vaulting.
-  - *Metric Shift*: `1.2% Conversion` → `4.8% Conversion (+312% pipeline lift)`
-- **[D2C Apparel Vital Infrastructure Overhaul]({$baseUrl}/case-studies/d2c-apparel-vital-infrastructure-overhaul)**: Re-platformed a slow Shopify store into a headless React PWA with Redis inventory locking.
-  - *Metric Shift*: `4.6s Page Load` → `0.78s Page Load (18,500 peak transactions/min)`
-- **[Multichannel Retail Marketplace Dominance]({$baseUrl}/case-studies/multichannel-retail-marketplace-dominance)**: Unified 48,000 SKUs across Amazon, Walmart, and eBay with an algorithmic dynamic repricing bot.
-  - *Metric Shift*: `22% Buy Box Share` → `84% Buy Box Share (+$2.1M monthly GMV)`
-
----
-
 ## 09 // Tools & Technologies That Power Our Work
 We deploy battle-tested enterprise technologies:
 - **Languages & Frameworks**: PHP 8+, JavaScript (ES6+), React, Next.js, Node.js, Python, Tailwind CSS.
@@ -1296,7 +993,6 @@ MD;
         $tagline = defined('APP_TAGLINE') ? APP_TAGLINE : 'Engineering Technology. Accelerating Digital Growth.';
 
         $services = self::getActiveServices();
-        $cases = self::getPublishedCaseStudies();
         $insights = self::getPublishedInsights();
 
         $lines = [];
@@ -1321,7 +1017,6 @@ MD;
         $lines[] = "- [Services Overview Hub]({$baseUrl}/md/services.md) ([Clean URL]({$baseUrl}/service/digital-marketing-company-in-india.md) | [Web Page]({$baseUrl}/service/digital-marketing-company-in-india)): Multi-disciplinary capability catalog.";
         $lines[] = "- [Executive Advisory & Inquiries]({$baseUrl}/md/contact.md) ([Clean URL]({$baseUrl}/contact.md) | [Web Page]({$baseUrl}/contact)): Direct engagement and consulting channels.";
         $lines[] = "- [Technical Blog & Perspectives Catalog]({$baseUrl}/md/insights.md) ([Clean URL]({$baseUrl}/blog.md) | [Web Page]({$baseUrl}/blog)): Index of published technical essays.";
-        $lines[] = "- [Enterprise Case Studies Catalog]({$baseUrl}/md/case-studies.md) ([Clean URL]({$baseUrl}/case-studies.md) | [Web Page]({$baseUrl}/case-studies)): Index of verified client turnarounds.";
         $lines[] = "";
 
         // 2. Services
@@ -1335,27 +1030,6 @@ MD;
             $cleanUrl = getMarkdownUrl($webUrl);
             $repoUrl = "{$baseUrl}/md/services/{$canonicalSlug}.md";
             $lines[] = "- [{$name}]({$repoUrl}) ([Clean URL]({$cleanUrl}) | [Web Page]({$webUrl})): {$tag}.";
-        }
-        $lines[] = "";
-
-        // 3. Case Studies
-        $lines[] = "## 3. Client Case Studies & Proven Results";
-        $lines[] = "";
-        if (empty($cases)) {
-            $lines[] = "- No client case studies are currently published.";
-        } else {
-            foreach ($cases as $c) {
-                $title = trim($c['title']);
-                $slug = $c['slug'];
-                $cleanUrl = "{$baseUrl}/case-studies/{$slug}.md";
-                $repoUrl = "{$baseUrl}/md/case-studies/{$slug}.md";
-                $webUrl = "{$baseUrl}/case-studies/{$slug}";
-                $industry = $c['industry'] ?: ($c['client_industry'] ?: 'Enterprise');
-                $baseline = $c['baseline_metric'] ?? '';
-                $outcome = $c['outcome_metric'] ?? '';
-                $metricText = ($baseline && $outcome) ? " ({$baseline} → {$outcome})" : ($outcome ? " ({$outcome})" : "");
-                $lines[] = "- [{$title}]({$repoUrl}) ([Clean URL]({$cleanUrl}) | [Web Page]({$webUrl})): [{$industry}]{$metricText}";
-            }
         }
         $lines[] = "";
 
@@ -1445,10 +1119,9 @@ MD;
     {
         $mdBaseDir = ROOT_PATH . '/md';
         $insightsDir = $mdBaseDir . '/insights';
-        $casesDir = $mdBaseDir . '/case-studies';
         $servicesDir = $mdBaseDir . '/services';
 
-        foreach ([$mdBaseDir, $insightsDir, $casesDir, $servicesDir] as $dir) {
+        foreach ([$mdBaseDir, $insightsDir, $servicesDir] as $dir) {
             if (!is_dir($dir)) {
                 @mkdir($dir, 0755, true);
             }
@@ -1484,7 +1157,7 @@ MD;
         }
 
         // Static Pages & Section Catalogs (home.md and retired audit.md excluded)
-        $staticDocs = ['about', 'contact', 'services', 'insights', 'case-studies'];
+        $staticDocs = ['about', 'contact', 'services', 'insights'];
         foreach ($staticDocs as $doc) {
             $rel = "md/{$doc}.md";
             if (self::isCustomMarkdown($rel)) {
@@ -1521,32 +1194,6 @@ MD;
             if (!in_array($fileSlug, $validServiceSlugs, true) && !self::isCustomMarkdown("md/services/{$fileSlug}.md")) {
                 @unlink($file);
                 $purged[] = "md/services/{$fileSlug}.md";
-            }
-        }
-
-        // 4. Published Case Studies
-        $cases = self::getPublishedCaseStudies();
-        $validCaseSlugs = [];
-        foreach ($cases as $c) {
-            $slug = $c['slug'];
-            $validCaseSlugs[] = $slug;
-            $rel = "md/case-studies/{$slug}.md";
-            if (self::isCustomMarkdown($rel)) {
-                $written[] = "{$rel} (custom preserved)";
-                continue;
-            }
-            $path = $casesDir . "/{$slug}.md";
-            $content = self::generateCaseStudyMarkdown($c);
-            if (self::writeFileAtomic($path, $content)) {
-                $written[] = $rel;
-            }
-        }
-        // Purge unpublished, draft, or deleted case studies (preserving custom ones)
-        foreach (glob($casesDir . '/*.md') ?: [] as $file) {
-            $fileSlug = basename($file, '.md');
-            if (!in_array($fileSlug, $validCaseSlugs, true) && !self::isCustomMarkdown("md/case-studies/{$fileSlug}.md")) {
-                @unlink($file);
-                $purged[] = "md/case-studies/{$fileSlug}.md";
             }
         }
 
@@ -1591,12 +1238,10 @@ MD;
         $baseUrl = self::getBaseUrl();
         $services = self::getActiveServices();
         $insights = self::getPublishedInsights();
-        $cases = self::getPublishedCaseStudies();
 
         $map = [
             'services' => [],
             'blogs' => [],
-            'case_studies' => [],
             'static_pages' => []
         ];
 
@@ -1633,24 +1278,6 @@ MD;
                 'generator' => 'SeoSyncEngine::generateBlogMarkdown',
                 'manifests' => ['sitemap.xml', 'llms.txt', 'md/insights.md'],
                 'schemas' => ['Article', 'BreadcrumbList'],
-            ];
-        }
-
-        foreach ($cases as $c) {
-            $slug = $c['slug'];
-            $webUrl = getCaseStudyUrl($slug);
-            $cleanMd = getMarkdownUrl($webUrl);
-            $map['case_studies'][$slug] = [
-                'source_type' => 'database',
-                'source_table' => 'case_studies',
-                'source_id' => $c['id'] ?? null,
-                'name' => $c['title'],
-                'public_web_url' => $webUrl,
-                'clean_md_url' => $cleanMd,
-                'repo_md_path' => "md/case-studies/{$slug}.md",
-                'generator' => 'SeoSyncEngine::generateCaseStudyMarkdown',
-                'manifests' => ['sitemap.xml', 'llms.txt', 'md/case-studies.md'],
-                'schemas' => ['CaseStudy', 'BreadcrumbList'],
             ];
         }
 
@@ -1842,9 +1469,8 @@ MD;
         // Metrics calculation
         $staticCount = count(self::getStaticPages());
         $servicesCount = count(self::getActiveServices());
-        $casesCount = count(self::getPublishedCaseStudies());
         $insightsCount = count(self::getPublishedInsights());
-        $totalSitemapUrls = $staticCount + $servicesCount + $casesCount + $insightsCount;
+        $totalSitemapUrls = $staticCount + $servicesCount + $insightsCount;
         $totalMdFiles = count($mdSyncResult['written']);
 
         $syncRecord = [
@@ -1857,7 +1483,6 @@ MD;
             'metrics' => [
                 'static_pages' => $staticCount,
                 'services' => $servicesCount,
-                'case_studies' => $casesCount,
                 'insights' => $insightsCount,
                 'total_urls_in_sitemap' => $totalSitemapUrls,
                 'total_md_files' => $totalMdFiles
@@ -1889,10 +1514,9 @@ MD;
 
         $staticCount = count(self::getStaticPages());
         $servicesCount = count(self::getActiveServices());
-        $casesCount = count(self::getPublishedCaseStudies());
         $insightsCount = count(self::getPublishedInsights());
-        $totalSitemapUrls = $staticCount + $servicesCount + $casesCount + $insightsCount;
-        $totalMdFiles = $logData['metrics']['total_md_files'] ?? ($staticCount + $servicesCount + $casesCount + $insightsCount);
+        $totalSitemapUrls = $staticCount + $servicesCount + $insightsCount;
+        $totalMdFiles = $logData['metrics']['total_md_files'] ?? ($staticCount + $servicesCount + $insightsCount);
 
         return [
             'last_sync_timestamp' => $logData['last_sync_timestamp'] ?? 'Never',
@@ -1904,7 +1528,6 @@ MD;
             'metrics' => [
                 'static_pages' => $staticCount,
                 'services' => $servicesCount,
-                'case_studies' => $casesCount,
                 'insights' => $insightsCount,
                 'total_urls_in_sitemap' => $totalSitemapUrls,
                 'total_md_files' => $totalMdFiles

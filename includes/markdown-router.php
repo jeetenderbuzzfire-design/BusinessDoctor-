@@ -126,15 +126,6 @@ class MarkdownRouter
             self::sendNotFound("The requested Markdown document '{$path}' does not exist in the md/ folder.");
         }
 
-        // B. Case study detail: /case-studies/{slug}.md -> md/case-studies/{slug}.md
-        if (preg_match('#^/case-studies/([a-zA-Z0-9_-]+)$#', $cleanRoute, $m)) {
-            $candidate = ROOT_PATH . '/md/case-studies/' . $m[1] . '.md';
-            if (file_exists($candidate) && is_file($candidate)) {
-                self::sendResponse(file_get_contents($candidate));
-            }
-            self::sendNotFound("The requested Markdown document '{$path}' does not exist in the md/ folder.");
-        }
-
         // B2. Service pages: /service/{page-name}.md -> md/services/{page-name}.md
         //     Services overview: /service/digital-marketing-company-in-india.md -> md/services.md
         if (preg_match('#^/service/([a-zA-Z0-9_-]+)$#', $cleanRoute, $m)) {

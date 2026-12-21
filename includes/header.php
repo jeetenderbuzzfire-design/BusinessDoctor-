@@ -29,9 +29,6 @@ if ($cleanPath === '/about.php') {
 if ($cleanPath === '/contact.php') {
     $cleanPath = '/contact';
 }
-if ($cleanPath === '/case-studies.php') {
-    $cleanPath = '/case-studies';
-}
 
 $canonicalBase = defined('CANONICAL_BASE_URL') ? rtrim(CANONICAL_BASE_URL, '/') : 'https://demo.businesdoctor.com';
 if (!empty($canonicalUrl)) {
@@ -49,7 +46,7 @@ if (!empty($canonicalUrl)) {
     $canonicalUrl = $canonicalBase . '/' . ltrim($cleanPath, '/') . $canonicalParams;
 }
 // Ensure canonicalUrl uses clean URL without .php
-$canonicalUrl = preg_replace('/(?<!admin|api)\/(about|contact|audit|diagnostic|case-studies|insights|blog)\.php(\b|\?|$)/', '/$1$2', $canonicalUrl);
+$canonicalUrl = preg_replace('/(?<!admin|api)\/(about|contact|audit|diagnostic|insights|blog)\.php(\b|\?|$)/', '/$1$2', $canonicalUrl);
 // Old services overview URLs -> canonical /service/digital-marketing-company-in-india
 $canonicalUrl = preg_replace('#(?<!/service)/(?:services(?:\.php)?|digital-marketing-company-in-india)(?=$|\?)#', '/service/digital-marketing-company-in-india', $canonicalUrl);
 ?>

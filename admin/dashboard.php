@@ -38,12 +38,9 @@ $contactCount = (int)$pdo->query("SELECT COUNT(*) FROM contact_inquiries")->fetc
 $subCount = (int)$pdo->query("SELECT COUNT(*) FROM newsletter_subscribers WHERE is_active = 1")->fetchColumn();
 $blogCount = (int)$pdo->query("SELECT COUNT(*) FROM insights WHERE is_deleted = 0")->fetchColumn();
 $publishedBlogCount = (int)$pdo->query("SELECT COUNT(*) FROM insights WHERE is_deleted = 0 AND status = 'published'")->fetchColumn();
-$caseCount = (int)$pdo->query("SELECT COUNT(*) FROM case_studies WHERE is_deleted = 0")->fetchColumn();
-$publishedCaseCount = (int)$pdo->query("SELECT COUNT(*) FROM case_studies WHERE is_deleted = 0 AND status = 'published'")->fetchColumn();
 
 // Fetch Recent Records
 $recentBlogs = $pdo->query("SELECT id, title, category, author_name, status, published_at FROM insights WHERE is_deleted = 0 ORDER BY id DESC LIMIT 5")->fetchAll();
-$recentCases = $pdo->query("SELECT id, title, client_name, industry, status, is_featured FROM case_studies WHERE is_deleted = 0 ORDER BY id DESC LIMIT 5")->fetchAll();
 $diagnostics = $pdo->query("SELECT * FROM diagnostic_requests ORDER BY created_at DESC LIMIT 15")->fetchAll();
 $contacts = $pdo->query("SELECT * FROM contact_inquiries ORDER BY created_at DESC LIMIT 10")->fetchAll();
 
@@ -68,10 +65,6 @@ require_once __DIR__ . '/includes/header.php';
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       <span>New Blog Post</span>
     </a>
-    <a href="case-study-create.php" class="btn-adm btn-adm-secondary">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      <span>New Case Study</span>
-    </a>
     <a href="media.php" class="btn-adm btn-adm-secondary">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
       <span>Upload Media</span>
@@ -88,16 +81,6 @@ require_once __DIR__ . '/includes/header.php';
     <div>
       <div class="admin-stat-val"><?= $blogCount ?></div>
       <div class="admin-stat-lbl">Blogs (<?= $publishedBlogCount ?> live)</div>
-    </div>
-  </div>
-
-  <div class="admin-stat-box">
-    <div class="admin-stat-icon" style="background-color: rgba(59, 130, 246, 0.15); color: #60A5FA;">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-    </div>
-    <div>
-      <div class="admin-stat-val"><?= $caseCount ?></div>
-      <div class="admin-stat-lbl">Case Studies (<?= $publishedCaseCount ?> live)</div>
     </div>
   </div>
 
@@ -160,53 +143,6 @@ require_once __DIR__ . '/includes/header.php';
                 </td>
                 <td style="text-align: right; white-space: nowrap;">
                   <a href="blog-edit.php?id=<?= $rb['id'] ?>" class="btn-adm btn-adm-secondary btn-adm-sm">Edit</a>
-                </td>
-              </tr>
-            <?php endforeach; ?>
-          </tbody>
-        </table>
-      </div>
-    <?php endif; ?>
-  </div>
-
-  <!-- Recent Case Studies -->
-  <div class="admin-card">
-    <div class="admin-card-header">
-      <h3 class="admin-card-title">Recent Case Studies</h3>
-      <a href="case-studies.php" class="btn-adm btn-adm-secondary btn-adm-sm">View All &rarr;</a>
-    </div>
-    <?php if (empty($recentCases)): ?>
-      <p style="color: var(--adm-text-dim); text-align: center; padding: 2rem 0;">No case studies found.</p>
-    <?php else: ?>
-      <div class="admin-table-wrapper">
-        <table class="admin-table">
-          <thead>
-            <tr>
-              <th>Title / Client</th>
-              <th>Industry</th>
-              <th>Status</th>
-              <th style="text-align: right;">Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            <?php foreach ($recentCases as $rc): ?>
-              <tr>
-                <td>
-                  <a href="case-study-edit.php?id=<?= $rc['id'] ?>" style="color: #ffffff; text-decoration: none; font-weight: 600;">
-                    <?= e(mb_strimwidth($rc['title'], 0, 36, '...')) ?>
-                  </a>
-                  <?php if (!empty($rc['client_name'])): ?>
-                    <div style="font-size: 0.74rem; color: var(--adm-teal);"><?= e($rc['client_name']) ?></div>
-                  <?php endif; ?>
-                </td>
-                <td><span style="font-size: 0.8rem; color: var(--adm-text-muted);"><?= e($rc['industry'] ?? 'Enterprise') ?></span></td>
-                <td>
-                  <span class="status-pill status-<?= $rc['status'] === 'published' ? 'published' : 'draft' ?>">
-                    <?= e($rc['status']) ?>
-                  </span>
-                </td>
-                <td style="text-align: right; white-space: nowrap;">
-                  <a href="case-study-edit.php?id=<?= $rc['id'] ?>" class="btn-adm btn-adm-secondary btn-adm-sm">Edit</a>
                 </td>
               </tr>
             <?php endforeach; ?>

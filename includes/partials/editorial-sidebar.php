@@ -1,7 +1,7 @@
 <?php
 /**
  * Shared Editorial Right Sidebar (Consultation Form + Dynamic TOC)
- * Reused across Blog Article detail pages and Case Study detail pages.
+ * Used on Blog Article detail pages.
  */
 
 $sidebarSource = $sidebarSource ?? 'editorial_sidebar';

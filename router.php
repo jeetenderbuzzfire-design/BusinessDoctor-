@@ -1,6 +1,12 @@
 <?php
 // BusinessDoctor PHP Built-in Server Router for Local Development
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+
+// Case studies section was removed: send old case-study URLs (page, .php, .md) to the home page
+if (preg_match('#^/(?:case-studies|case-study-detail)(?:\.php|\.md)?(?:/[a-zA-Z0-9_-]+(?:\.md)?)?/?$#', $uri)) {
+    header('Location: /', true, 301);
+    exit;
+}
 $file = __DIR__ . $uri;
 
 // Block /md, /audit, /diagnostic, /home.md, /md/home.md, /.md, dotfiles inside /md/, and retired /llms.md
@@ -88,38 +94,6 @@ if (str_ends_with($uri, '.php') && !str_starts_with($uri, '/admin/') && !str_sta
         }
         exit;
     }
-    if ($uri === '/case-studies.php') {
-        header("Location: /case-studies" . $qs, true, 301);
-        exit;
-    }
-    if ($uri === '/case-study-detail.php') {
-        $slug = trim($_GET['slug'] ?? '');
-        if ($slug !== '') {
-            header("Location: /case-studies/" . rawurlencode($slug), true, 301);
-        } else {
-            header("Location: /case-studies", true, 301);
-        }
-        exit;
-    }
-    if ($uri === '/about.php') {
-        header("Location: /about" . $qs, true, 301);
-        exit;
-    }
-    if ($uri === '/contact.php') {
-        header("Location: /contact" . $qs, true, 301);
-        exit;
-    }
-
-    // Generic public .php -> clean URL
-    $cleanPath = substr($uri, 0, -4);
-    header("Location: " . $cleanPath . $qs, true, 301);
-    exit;
-}
-
-// service/*.php are page content files: never serve them directly (the overview file redirects itself)
-if (preg_match('#^/service/[^/]+\.php$#', $uri) && $uri !== '/service/digital-marketing-company-in-india.php') {
-    http_response_code(404);
-    echo "404 Not Found";
     return true;
 }
 
@@ -173,17 +147,6 @@ if (preg_match('#^/insights/([a-zA-Z0-9_-]+)/?$#', $uri, $matches)) {
 if ($uri === '/insights' || $uri === '/insights/') {
     $qs = !empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : '';
     header("Location: /blog" . $qs, true, 301);
-    return true;
-}
-
-// 7. Clean Case Study URLs: /case-studies and /case-studies/{slug}
-if (preg_match('#^/case-studies/([a-zA-Z0-9_-]+)/?$#', $uri, $matches)) {
-    $_GET['slug'] = $matches[1];
-    require __DIR__ . '/case-study-detail.php';
-    return true;
-}
-if ($uri === '/case-studies' || $uri === '/case-studies/') {
-    require __DIR__ . '/case-studies.php';
     return true;
 }
 

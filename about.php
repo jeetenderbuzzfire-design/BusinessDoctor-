@@ -33,7 +33,7 @@ require_once __DIR__ . '/includes/header.php';
     <h1 class="page-title split-lines">Business Doctor - <br><em>Digital Marketing company in India</em></h1>
     <p class="page-lede reveal-up">Business Doctor is a digital marketing company in India that provides seo services in india , ppc services, social media marketing in India, website development services and graphic design services in India, which helps your business to grow and reach its full potential. We personalize every strategy according to your business needs. We aim to increase your brand visibility and get you quality leads.</p>
     <div class="service-hero-actions reveal-up">
-      <a class="bd-cta-btn magnetic" href="/contact">Schedule a Project Consultation <span class="btn-arrow" aria-hidden="true">&nearr;</span></a>
+      <a class="bd-cta-btn magnetic" href="<?= appUrl('contact') ?>">Schedule a Project Consultation <span class="btn-arrow" aria-hidden="true">&nearr;</span></a>
       <a class="bd-cta-secondary magnetic" href="<?= getServicesOverviewUrl() ?>">Explore Our Services <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
     </div>
     <div class="bd-pill-row bd-hero-trust reveal-up" aria-label="Key highlights">
@@ -157,7 +157,7 @@ require_once __DIR__ . '/includes/header.php';
       </p>
     </div>
     <div class="final-cta-actions">
-      <a class="banner-cta magnetic" href="/contact">Schedule a Project Consultation <i>&nearr;</i></a>
+      <a class="banner-cta magnetic" href="<?= appUrl('contact') ?>">Schedule a Project Consultation <i>&nearr;</i></a>
       <a class="final-secondary magnetic" href="<?= getServicesOverviewUrl() ?>">Explore Our Services <span>&nearr;</span></a>
     </div>
   </div>

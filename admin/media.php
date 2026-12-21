@@ -131,7 +131,7 @@ require_once __DIR__ . '/includes/header.php';
       Media Library
     </h2>
     <p style="margin: 0; color: var(--adm-text-muted); font-size: 0.85rem;">
-      Upload and manage high-resolution featured images, case study visuals, and brand assets.
+      Upload and manage high-resolution featured images, page visuals, and brand assets.
     </p>
   </div>
   <div style="font-family: var(--adm-font-mono); font-size: 0.85rem; color: var(--adm-teal);">
@@ -212,7 +212,7 @@ require_once __DIR__ . '/includes/header.php';
             </div>
 
             <div class="admin-media-actions">
-              <button type="button" class="btn-adm btn-adm-secondary btn-adm-sm" style="flex: 1;" data-copy="<?= e($item['file_path']) ?>" title="Copy Path for use in Blog / Case Study">
+              <button type="button" class="btn-adm btn-adm-secondary btn-adm-sm" style="flex: 1;" data-copy="<?= e($item['file_path']) ?>" title="Copy Path for use in Blog">
                 Copy Path
               </button>
 

@@ -29,8 +29,8 @@ AddType text/markdown .md
     RewriteCond %{THE_REQUEST} \s/+index\.php[\s\?] [NC]
     RewriteRule ^index\.php$ / [R=301,L]
 
-    RewriteCond %{THE_REQUEST} \s/+(about|contact|case-studies)\.php[\s\?] [NC]
-    RewriteRule ^(about|contact|case-studies)\.php$ /$1 [R=301,L]
+    RewriteCond %{THE_REQUEST} \s/+(about|contact)\.php[\s\?] [NC]
+    RewriteRule ^(about|contact)\.php$ /$1 [R=301,L]
     # (/services.php is handled by service/digital-marketing-company-in-india.php, which 301-redirects to the clean URL)
 
     RewriteCond %{THE_REQUEST} \s/+(insights|blog)\.php[\s\?] [NC]
@@ -48,11 +48,8 @@ AddType text/markdown .md
     RewriteCond %{THE_REQUEST} \s/+insight-detail(?:\.php)?(\s|\?) [NC]
     RewriteRule ^ /blog? [R=301,L]
 
-    RewriteCond %{THE_REQUEST} \s/+case-study-detail(?:\.php)?\?slug=([a-zA-Z0-9_-]+) [NC]
-    RewriteRule ^ /case-studies/%1? [R=301,L]
-
-    RewriteCond %{THE_REQUEST} \s/+case-study-detail(?:\.php)?(\s|\?) [NC]
-    RewriteRule ^ /case-studies? [R=301,L]
+    # Case studies section was removed: send every old case-study URL (page, .php, .md) to the home page
+    RewriteRule ^(?:case-studies|case-study-detail)(?:\.php|\.md)?(?:/[a-zA-Z0-9_-]+(?:\.md)?)?/?$ /? [R=301,L]
 
     # 301 Redirect old "-in-delhi" URLs (HTML + .md) straight to the new /service/...-in-india URLs
     RewriteRule ^(?:service/)?seo-company-in-delhi(\.md)?/?$ /service/seo-services-in-india$1 [R=301,L]
@@ -138,15 +135,6 @@ AddType text/markdown .md
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^blog/([a-zA-Z0-9_-]+)/?$ insight-detail.php?slug=$1 [L,QSA]
-
-    # Clean Case Study URLs: /case-studies/{slug} -> case-study-detail.php?slug={slug}
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^case-studies/([a-zA-Z0-9_-]+)/?$ case-study-detail.php?slug=$1 [L,QSA]
-
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^case-studies/?$ case-studies.php [L,QSA]
 
     # Clean Core Pages: /about, /contact
     RewriteCond %{REQUEST_FILENAME} !-f

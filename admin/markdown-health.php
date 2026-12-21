@@ -72,15 +72,6 @@ $pagesInventory = [
         'source' => 'filesystem: insights.php',
         'deps' => 'sitemap.xml, llms.txt',
     ],
-    [
-        'section' => 'Institutional',
-        'title' => 'Case Studies & Results Hub',
-        'web_url' => '/case-studies',
-        'clean_md' => '/case-studies.md',
-        'repo_file' => 'md/case-studies.md',
-        'source' => 'filesystem: case-studies.php',
-        'deps' => 'sitemap.xml, llms.txt',
-    ],
 ];
 
 // Add 10 Active Services
@@ -97,20 +88,6 @@ foreach ($services as $slug => $s) {
         'repo_file' => 'md/services/' . $canonicalSlug . '.md',
         'source' => 'services table (id: ' . ($s['id'] ?? $slug) . ')',
         'deps' => 'sitemap.xml, llms.txt, Schema',
-    ];
-}
-
-// Add 3 Case Studies
-$cases = SeoSyncEngine::getPublishedCaseStudies();
-foreach ($cases as $c) {
-    $pagesInventory[] = [
-        'section' => 'Case Study',
-        'title' => $c['title'] ?? $c['slug'],
-        'web_url' => '/case-studies/' . $c['slug'],
-        'clean_md' => '/case-studies/' . $c['slug'] . '.md',
-        'repo_file' => 'md/case-studies/' . $c['slug'] . '.md',
-        'source' => 'case_studies table (id: ' . ($c['id'] ?? $c['slug']) . ')',
-        'deps' => 'sitemap.xml, llms.txt',
     ];
 }
 
@@ -184,7 +161,7 @@ foreach ($pagesInventory as $item) {
         $lastMod = date('M d, H:i', filemtime($filePath));
 
         // Stale URL detector: flags legacy .php links or obsolete /services/{slug} & /company/{slug} routes
-        if (preg_match('#(?<!/md)/services/[a-zA-Z0-9_-]+(?!\.md)|(?<!/md)/company/[a-zA-Z0-9_-]+(?!\.md)|/(?:about|contact|audit|case-studies|case-study-detail|services|service-detail|insights|insight-detail)\.php#', $content)) {
+        if (preg_match('#(?<!/md)/services/[a-zA-Z0-9_-]+(?!\.md)|(?<!/md)/company/[a-zA-Z0-9_-]+(?!\.md)|/(?:about|contact|audit|services|service-detail|insights|insight-detail)\.php#', $content)) {
             $hasStaleUrl = true;
         }
     }
@@ -244,7 +221,7 @@ foreach ($pagesInventory as $item) {
       <?= count($pagesInventory) ?> Pages
     </div>
     <div style="font-size: 0.8rem; color: var(--adm-text-muted); margin-top: 0.2rem;">
-      6 Static + <?= count($services) ?> Services + <?= count($cases) ?> Cases + <?= count($blogs) ?> Blogs
+      <?= count($pagesInventory) - count($services) - count($blogs) ?> Static + <?= count($services) ?> Services + <?= count($blogs) ?> Blogs
     </div>
   </div>
 

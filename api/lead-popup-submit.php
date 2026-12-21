@@ -113,7 +113,6 @@ try {
     $sourceType = trim((string)($_POST['source'] ?? ''));
     $leadSourceLabels = [
         'blog_detail_sidebar' => 'Blog Detail Sidebar',
-        'case_study_detail_sidebar' => 'Case Study Sidebar',
         'service_detail_sidebar' => 'Service Page Sidebar',
         'service_hero_form' => 'Service Page Hero Form',
     ];

@@ -90,7 +90,6 @@ $navIcon = static function (string $svg): string {
           </div>
         </div>
       </div>
-      <a class="nav-link" data-page-link="case-studies" href="<?= appUrl('case-studies') ?>">Case Studies</a>
       <a class="nav-link" data-page-link="blog" href="<?= getBlogListingUrl() ?>">Blog</a>
       <a class="nav-link" data-page-link="contact" href="<?= appUrl('contact') ?>">Contact</a>
       <a class="nav-cta magnetic" href="<?= appUrl('contact') ?>">Start a Project <span aria-hidden="true">&nearr;</span></a>

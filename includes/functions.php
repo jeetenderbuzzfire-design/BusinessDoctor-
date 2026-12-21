@@ -426,7 +426,6 @@ function appUrl(string $path = ''): string
     $publicPages = [
         'about.php' => 'about',
         'contact.php' => 'contact',
-        'case-studies.php' => 'case-studies',
         'services.php' => 'services',
         'insights.php' => 'blog',
         'blog.php' => 'blog',
@@ -590,22 +589,6 @@ function getBlogUrl(string $slug): string
 function getInsightUrl(string $slug): string
 {
     return getBlogUrl($slug);
-}
-
-/**
- * Return clean SEO-friendly URL for case study listing
- */
-function getCaseStudyListingUrl(): string
-{
-    return appUrl('case-studies');
-}
-
-/**
- * Return clean SEO-friendly URL for a client case study
- */
-function getCaseStudyUrl(string $slug): string
-{
-    return appUrl('case-studies/' . rawurlencode(trim($slug, '/')));
 }
 
 /**
@@ -1332,7 +1315,7 @@ function generateUniqueSlug(string $title, string $table, ?int $excludeId = null
     }
 
     // Protect allowed table names
-    $allowedTables = ['insights', 'case_studies'];
+    $allowedTables = ['insights'];
     if (!in_array($table, $allowedTables, true)) {
         throw new InvalidArgumentException('Invalid table name for slug generation.');
     }

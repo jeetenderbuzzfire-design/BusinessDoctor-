@@ -281,27 +281,17 @@ class CentralizedSyncRegressionTest
     }
 
     /**
-     * Scenario 6: Case study change propagation
+     * Scenario 6: Case studies section was removed — nothing may still point to it
      */
     private function testScenario6_CaseStudyChange(): void
     {
-        echo "--- Scenario 6: Case Study Change Propagation ---\n";
-        $cases = SeoSyncEngine::getPublishedCaseStudies();
-        if (empty($cases)) {
-            echo " [SKIP] No published case study\n";
-            return;
-        }
-        $c = $cases[0];
-        $slug = $c['slug'];
-        $expectedUrl = "https://demo.businesdoctor.com/case-studies/{$slug}";
-
+        echo "--- Scenario 6: Case Studies Removed ---\n";
         $sitemap = file_get_contents(ROOT_PATH . '/sitemap.xml');
         $llmsTxt = file_get_contents(ROOT_PATH . '/llms.txt');
-        $mdFile = ROOT_PATH . "/md/case-studies/{$slug}.md";
 
-        $this->assert("Case study URL pattern in sitemap", str_contains($sitemap, "<loc>{$expectedUrl}</loc>"));
-        $this->assert("Case study URL pattern in llms.txt", str_contains($llmsTxt, "({$expectedUrl})"));
-        $this->assert("Case study physical markdown exists", file_exists($mdFile));
+        $this->assert("No case-study URL in sitemap", !str_contains($sitemap, '/case-studies'));
+        $this->assert("No case-study URL in llms.txt", !str_contains($llmsTxt, '/case-studies'));
+        $this->assert("No case-study markdown mirrors", !file_exists(ROOT_PATH . '/md/case-studies.md') && empty(glob(ROOT_PATH . '/md/case-studies/*.md') ?: []));
         echo "\n";
     }
 

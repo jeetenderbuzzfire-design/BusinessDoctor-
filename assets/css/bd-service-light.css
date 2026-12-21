@@ -4748,6 +4748,46 @@ body {
   margin-top: 3.5rem;
 }
 
+/* ==== bd-service-overrides: card alignment ==== */
+/* Content stacks from the top so titles/text line up across a row;
+   only footer-type blocks (outcome, CTA, metric) sit at the card bottom. */
+.srv-card {
+  justify-content: flex-start;
+}
+.srv-card > .mt-3:last-child,
+.srv-card > .pt-3:last-child,
+.srv-card > .srv-sector-outcome:last-child,
+.srv-card > .srv-metric-highlight:last-child,
+.srv-card > div[style*="border-top"]:last-child {
+  margin-top: auto;
+}
+.srv-card > .srv-badge {
+  align-self: flex-start;
+}
+.srv-industry-card {
+  justify-content: flex-start;
+}
+.srv-industry-card > .srv-industry-outcome:last-child {
+  margin-top: auto;
+}
 
-
-
+/* ==== bd-service-overrides: section spacing ==== */
+/* Badge is inline-flex, so the h2's default top margin (~0.83em) stacked on the badge gap. */
+.srv-section-title,
+.srv-cta-title {
+  margin-top: 0;
+}
+/* Why Choose Us: badge is the first item, so it must not push the content down. */
+.srv-benefit-card > .srv-benefit-badge:first-child {
+  margin-top: 0 !important;
+  align-self: flex-start;
+}
+/* Closing note under a grid: breathing room + centred like the section header. */
+.srv-container > .text-center.mt-4 {
+  margin-top: 2.25rem;
+  text-align: center;
+}
+/* CTA glow: fade fully inside its box instead of ending on a hard edge. */
+.srv-cta-glow {
+  background: radial-gradient(closest-side, rgba(37, 150, 190, 0.22), transparent);
+}

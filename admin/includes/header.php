@@ -76,20 +76,6 @@ $flash = getFlashMessage();
         </a>
       </li>
 
-      <li class="admin-menu-header">CASE STUDIES</li>
-      <li class="admin-menu-item">
-        <a href="case-studies.php" class="admin-menu-link <?= isNavActive('case-studies.php', 'case-study-edit.php') ?>">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-          <span>All Case Studies</span>
-        </a>
-      </li>
-      <li class="admin-menu-item">
-        <a href="case-study-create.php" class="admin-menu-link <?= isNavActive('case-study-create.php') ?>">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          <span>Create Case Study</span>
-        </a>
-      </li>
-
       <li class="admin-menu-header">SEO &amp; STRUCTURED DATA</li>
       <li class="admin-menu-item">
         <a href="schema-manager.php" class="admin-menu-link <?= isNavActive('schema-manager.php', 'schema-edit.php') ?>">

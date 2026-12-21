@@ -923,7 +923,7 @@ require_once __DIR__ . '/includes/header.php';
     <div class="adm-modal-body">
       <div class="adm-form-group">
         <label class="adm-label">Destination URL <span class="required">*</span></label>
-        <input type="text" id="linkModalUrl" class="adm-input" placeholder="https://example.com or /case-studies.php">
+        <input type="text" id="linkModalUrl" class="adm-input" placeholder="https://example.com or /contact">
       </div>
       <div class="adm-form-group">
         <label class="adm-label">Link Text</label>

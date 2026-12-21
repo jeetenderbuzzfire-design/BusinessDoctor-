@@ -64,8 +64,6 @@ businessdoctor/
 ├── service-detail.php                # Detailed View for Each IT Service (?slug=...)
 ├── audit.php                         # Free Website & Digital Growth Audit Tool (Interactive Intake)
 ├── diagnostic.php                    # Seamless alias / forwarder to audit.php
-├── case-studies.php                  # Client Case Studies & Success Stories Directory
-├── case-study-detail.php             # Individual Case Study Deep-Dive (?slug=...)
 ├── insights.php                      # Tech & Digital Growth Insights / Blog
 ├── insight-detail.php                # Individual Tech Article Reader (?slug=...)
 ├── contact.php                       # Contact & Project Proposal Intake Desk (2-Hour SLA)

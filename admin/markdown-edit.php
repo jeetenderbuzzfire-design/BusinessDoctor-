@@ -41,12 +41,6 @@ $knownFiles = [
         'endpoint' => '/blog.md',
         'can_reset' => true,
     ],
-    'md/case-studies.md' => [
-        'category' => 'Institutional',
-        'title' => 'Client Turnarounds & Case Studies Hub',
-        'endpoint' => '/case-studies.md',
-        'can_reset' => true,
-    ],
 ];
 
 // Add 10 Active Services
@@ -61,19 +55,6 @@ foreach ($services as $slug => $s) {
         'can_reset' => true,
     ];
 }
-
-// Add Published Case Studies
-$cases = SeoSyncEngine::getPublishedCaseStudies();
-foreach ($cases as $c) {
-    $knownFiles['md/case-studies/' . $c['slug'] . '.md'] = [
-        'category' => 'Case Studies',
-        'title' => $c['title'] ?? $c['slug'],
-        'endpoint' => '/case-studies/' . $c['slug'] . '.md',
-        'case_slug' => $c['slug'],
-        'can_reset' => true,
-    ];
-}
-
 // Add Published Blogs
 $blogs = SeoSyncEngine::getPublishedInsights();
 foreach ($blogs as $b) {
@@ -176,16 +157,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $defaultContent = SeoSyncEngine::generateStaticPageMarkdown('services');
         } elseif ($selectedFile === 'md/insights.md') {
             $defaultContent = SeoSyncEngine::generateStaticPageMarkdown('insights');
-        } elseif ($selectedFile === 'md/case-studies.md') {
-            $defaultContent = SeoSyncEngine::generateStaticPageMarkdown('case-studies');
         } elseif (!empty($fileMeta['service_slug'])) {
             $sData = getPracticeBySlug($fileMeta['service_slug']);
             $defaultContent = SeoSyncEngine::generateServiceMarkdown($fileMeta['service_slug'], $sData);
-        } elseif (!empty($fileMeta['case_slug'])) {
-            $cStmt = $pdo->prepare("SELECT * FROM case_studies WHERE slug = ? LIMIT 1");
-            $cStmt->execute([$fileMeta['case_slug']]);
-            $cData = $cStmt->fetch(PDO::FETCH_ASSOC);
-            $defaultContent = $cData ? SeoSyncEngine::generateCaseStudyMarkdown($cData) : '';
         } elseif (!empty($fileMeta['blog_slug'])) {
             $bStmt = $pdo->prepare("SELECT * FROM insights WHERE slug = ? LIMIT 1");
             $bStmt->execute([$fileMeta['blog_slug']]);

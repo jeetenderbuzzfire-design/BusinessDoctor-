@@ -29,7 +29,6 @@ $practices = getPracticeAreas();
     <div class="footer-column">
       <h2>Enterprise</h2>
       <a href="<?= appUrl('about') ?>">About BusinessDoctor</a>
-      <a href="<?= appUrl('case-studies') ?>">Client Case Studies</a>
       <a href="<?= getBlogListingUrl() ?>">Blogs &amp; Resources</a>
       <a href="<?= appUrl('contact') ?>">Consultation &amp; Contact</a>
     </div>
